@@ -326,6 +326,19 @@ if SHEETS and DOCS:
     um,imap=build_icons(SHEETS,DOCS,order)
     out['siteIcons']=um;out['siteItems']=imap;out['site']=True
     print('Icons:',len(um),'Units,',len(imap),'Items')
+# ===== EUW Live: was die Top-Spieler auf EU West spielen (lolchess / dakgg) =====
+try:
+    sys.path.insert(0,HERE)
+    import euw
+    out['euw']=euw.build(out)
+    out['euw']['updated']=out['updated']
+    print('EUW:',out['euw']['games'],'Spiele,',len(out['euw']['comps']),'Comps')
+except Exception as e:
+    print('EUW fehlgeschlagen, behalte alte Daten:',e)
+    try:
+        old=json.load(open(os.path.join(DOCS or os.path.dirname(OUT),'data.json'))).get('euw')
+        if old: out['euw']=old
+    except Exception: pass
 json.dump(out,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
 import os;print(os.path.getsize('data.json'))
 if DOCS:

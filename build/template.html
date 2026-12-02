@@ -528,6 +528,38 @@ body.sideopen .layout.drawer .lside{transform:none}
 .vsc .lbl2{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .vsc .mbw{display:flex;justify-content:center}
 .vshare{margin-top:14px;padding:12px 14px}
+
+/* ===== EUW Live ===== */
+.euwhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin:4px 0 12px}
+.euwhead h2{margin:0}.euwhead .src{color:var(--muted);font-size:12.5px}
+.euwnote{font-size:12.5px;color:var(--muted);background:var(--panel-2);border-radius:10px;padding:8px 12px;margin-bottom:14px;line-height:1.45}
+.euwtr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.euwtr span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12.5px}.euwtr b{color:var(--gold)}
+.euwg{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1000px){.euwg{grid-template-columns:1fr}}
+.euwl{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1001px){.euwl{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}}
+.ec{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;text-align:left;color:inherit;cursor:pointer;padding:9px 11px;border:1px solid var(--line);border-left:3px solid var(--tc);border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 13%,var(--panel)),var(--panel) 60%)}
+.ec[aria-selected="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.ec .rk{font-weight:800;font-size:16px;color:var(--muted);text-align:center}
+.ec .nm{font-weight:600}.ec small{color:var(--muted);font-size:11.5px}
+.ec .urow{flex-wrap:nowrap;gap:2px;overflow:hidden}.ec .urow .tile{--s:22px;flex:none}.ec .urow .tile .lock{display:none}
+.ec .num{text-align:right;font-size:11px;color:var(--muted)}.ec .num b{display:block;font-size:17px;color:var(--ink)}
+.ed{border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:14px;background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:16px}
+.ed .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.ed .k div{background:var(--panel-2);border-radius:10px;padding:8px 10px}.ed .k b{display:block;font-size:20px}.ed .k small{color:var(--muted);font-size:11.5px}
+.edb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.ed{container-type:inline-size}
+@container (max-width:720px){.edb{grid-template-columns:1fr}}
+.eit{display:flex;flex-direction:column;gap:10px}
+.eitr{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:var(--panel-2);border-radius:12px;padding:10px}
+.eitr .tile{--s:50px}.eitr b{font-size:15px}.eitr .ii{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.eitr .ii>span{display:flex;align-items:center;gap:6px;font-size:13px}.eitr .ii .it{width:22px;height:22px}
+.eitr small{color:var(--muted);font-size:11.5px}
+.eother{display:flex;flex-wrap:wrap;gap:8px}
+.eother>div{display:flex;align-items:center;gap:6px;background:var(--panel-2);border-radius:10px;padding:5px 8px;font-size:12px}
+.eother .tile{--s:30px}.eother .it{width:20px;height:20px}
+.efreq{display:flex;flex-wrap:wrap;gap:8px}.efreq>div{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;font-size:11px;color:var(--muted)}.efreq .tile{--s:40px}
 </style>
 </head>
 <body>
@@ -541,6 +573,7 @@ body.sideopen .layout.drawer .lside{transform:none}
     <nav class="views" aria-label="Bereiche">
       <a href="#start" data-v="start">Start</a>
       <a href="#comps" data-v="comps">Comps</a>
+      <a href="#euw" data-v="euw">EUW Live</a>
       <a href="#early" data-v="early">Early Game</a>
       <a href="#mid" data-v="mid">Mid Game</a>
       <a href="#late" data-v="late">Late Game</a>
@@ -633,6 +666,7 @@ body.sideopen .layout.drawer .lside{transform:none}
       <div class="panel sbox"><h3>Shop-Chancen pro Level</h3><div class="notebox" id="rl-note"></div><div style="overflow-x:auto"><table class="rtab odds" id="rl-odds"></table></div></div>
     </div>
   </section>
+  <section id="view-euw" class="hidden"><div id="euw-root"></div></section>
   <section id="view-lobby" class="hidden"><div id="lobby-root"></div></section>
   <section id="view-vs" class="hidden"><div id="vs-root"></div></section>
   <section id="view-quiz" class="hidden"><div class="qwrap">
@@ -1603,8 +1637,45 @@ function renderVs(){
 $("#vs-root").addEventListener("change",e=>{const s=e.target.closest("[data-vs]");if(!s)return;VS[+s.dataset.vs]=s.value;store.set("tft19-vs",VS);renderVs()});
 $("#vs-root").addEventListener("click",e=>{if(e.target.closest("#vsswap")){VS=[VS[1],VS[0]];store.set("tft19-vs",VS);renderVs();return}const o=e.target.closest("[data-open]");if(o)openComp(o.dataset.open)});
 
-const VIEWS=["start","lobby","vs","comps","early","mid","late","champs","augs","unlocks","assist","items","roll","builder","overlay","quiz"];
-const FULL=new Set(["start","lobby","vs","assist","items","roll","overlay","quiz"]);
+/* ===== EUW Live ===== */
+const EUW=DATA.euw||null;
+const EUWC=EUW?EUW.comps.map(c=>({...c,tier:c.avg<=3.3?"S":c.avg<=3.8?"A":c.avg<=4.3?"B":"C",opts:{},core:c.final,lv:[]})):[];
+function renderEuw(){
+  const root=$("#euw-root");
+  if(!EUW||!EUWC.length){root.innerHTML='<div class="empty">Noch keine EUW-Daten. Der nächste Update-Lauf holt sie.</div>';return}
+  if(!st.euw||!EUWC.some(c=>c.id===st.euw))st.euw=EUWC[0].id;
+  const c=EUWC.find(x=>x.id===st.euw);
+  const cut=EUW.cut||{};const tc=traitColor({name:c.trait+" "});
+  const fmtR=x=>`${esc(x.tier?x.tier[0]+x.tier.slice(1).toLowerCase():"")} ${esc(x.rank||"")}`;
+  const list=EUWC.map((x,i)=>`<button class="ec" role="tab" data-euw="${esc(x.id)}" aria-selected="${x.id===c.id}" style="--tc:${traitColor({name:x.trait+" "})}"><span class="rk">${i+1}</span>
+     <div><div class="nm">${esc(x.name)}</div><small>${x.n} Boards · Level ${num(x.lvl)}</small><div class="urow">${x.final.slice(0,9).map(u=>tile(u)).join("")}</div></div>
+     <div class="num"><b>${num(x.avg)}</b>Ø Platz<br>${pct(x.top4)} Top 4</div></button>`).join("");
+  const H=holders(c);
+  const hold=[...H].filter(u=>c.items[u]);
+  const others=Object.keys(c.items).filter(u=>!H.has(u));
+  const iRow=u=>{const x=c.items[u];const r=roleIn(c,u);return `<div class="eitr">${tile(u,{stars:c.stars[u]||0})}<div><b>${esc(u)}</b>${roleTag(r)}
+      <div class="ii">${x.i.map(i=>`<span>${itemBadge(i)}${esc(i)}${recipeHtml(i)}</span>`).join("")}</div>
+      <small>Hat Items in ${Math.round(100*x.n/c.n)} % der Boards${x.avgBest?` · mit mind. 2 dieser Items Ø ${num(x.avgBest)}`:""}${x.alt&&x.alt.length?` · auch gut: ${x.alt.map(esc).join(", ")}`:""}</small></div></div>`};
+  root.innerHTML=`<div class="euwhead"><h2>EUW Live</h2><span class="src">Was die Top ${EUW.players} auf EU West gerade spielen · ${EUW.games} Ranked-Spiele, ${EUW.boards.toLocaleString("de-DE")} Boards · Patch ${esc(EUW.patch||"")} · Stand ${esc(String(EUW.updated||DATA.updated).replace("T"," ").slice(0,16))} UTC</span></div>
+  <div class="euwnote">Live-Server, nicht PBE. Quelle sind die letzten Ranked-Spiele der Top ${EUW.players} im EUW-Leaderboard (Platz ${EUW.players}: ${fmtR(cut)} ${cut.lp!=null?cut.lp+" LP":""}) und alle Boards aus ihren Lobbys. Ein Board zählt zu einer Comp, wenn sein stärkster Trait passt und der Carry 3 Items hat. Riot speichert keine Positionen, die Aufstellung kommt deshalb aus den PBE-Comps der Seite.</div>
+  ${EUW.topTraits&&EUW.topTraits.length?`<div class="euwtr"><span class="muted" style="border:0;background:none;padding-left:0">Das spielen die Top ${EUW.players} selbst:</span>${EUW.topTraits.slice(0,8).map(t=>`<span>${esc(t.t)} <b>${t.n}×</b> · Ø ${num(t.avg)}</span>`).join("")}</div>`:""}
+  <div class="euwg"><div class="euwl" role="tablist" aria-label="EUW Comps">${list}</div>
+  <div class="ed" style="--tc:${tc}">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="tier ${c.tier}" style="min-width:42px;height:42px;font-size:24px">${c.tier}</span><div><h2 style="margin:0">${esc(c.name)}</h2><small class="muted">EUW Live · Ø Level ${num(c.lvl)} am Ende</small></div><button class="btn" data-share style="margin-left:auto">🔗 Teilen</button></div>
+    <div class="k"><div><b>${num(c.avg)}</b><small>Ø Platz</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div><div><b>${pct(c.win)}</b><small>Sieg</small></div><div><b>${c.n}</b><small>Boards</small></div>${c.topN?`<div><b>${num(c.topAvg)}</b><small>Ø der Top ${EUW.players} (${c.topN}×)</small></div>`:""}</div>
+    <div class="edb"><div><div class="lbl" style="margin-bottom:6px">Aufstellung (oben = vorne)</div>${miniBoard(c.final,c,{withItems:true,stars:true,lg:true})}</div>
+      <div><div class="lbl" style="margin-bottom:6px">Wie oft jede Unit drin ist</div><div class="efreq">${c.final.map(u=>`<div>${tile(u,{stars:c.stars[u]||0})}${Math.round(100*(c.freq[u]||0))} %</div>`).join("")}</div>
+      ${c.flex&&c.flex.length?`<div class="lbl" style="margin:12px 0 6px">Oft auch dabei</div><div class="efreq">${c.flex.map(u=>`<div>${tile(u)}${esc(u)}</div>`).join("")}</div>`:""}
+      <div class="lbl" style="margin:12px 0 6px">Traits</div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${traitChips(c.final.map(n=>({n,s:c.stars[n]||1})))}</div></div></div>
+    ${posTips(c,c.final)}
+    <div><h3 style="margin:0 0 8px">Beste Items</h3><div class="eit">${hold.map(iRow).join("")}</div>${compPrio(c)}</div>
+    ${others.length?`<div><div class="lbl" style="margin-bottom:6px">Items auf den anderen Units</div><div class="eother">${others.map(u=>`<div>${tile(u)}${c.items[u].i.map(itemBadge).join("")}</div>`).join("")}</div></div>`:""}
+  </div></div>`;
+}
+$("#euw-root").addEventListener("click",e=>{const b=e.target.closest("[data-euw]");if(b){st.euw=b.dataset.euw;syncHash();renderEuw();if(innerWidth<1001)document.querySelector(".ed").scrollIntoView({behavior:"smooth"})}});
+
+const VIEWS=["start","euw","lobby","vs","comps","early","mid","late","champs","augs","unlocks","assist","items","roll","builder","overlay","quiz"];
+const FULL=new Set(["start","euw","lobby","vs","assist","items","roll","overlay","quiz"]);
 const DRAWER=new Set(["comps","early","mid","late"]);
 function openSide(on){document.body.classList.toggle("sideopen",on)}
 function renderView(h){
@@ -1620,6 +1691,7 @@ function renderView(h){
   if(h==="overlay")renderOverlay();
   if(h==="quiz")renderQuiz();
   if(h==="lobby")renderLobby();
+  if(h==="euw")renderEuw();
   if(h==="vs")renderVs();
   if(h==="builder"){renderBoard();renderPool()}
   if(h!=="builder"&&!FULL.has(h))renderSide();
@@ -1627,18 +1699,18 @@ function renderView(h){
 function rerender(){renderView(st.view||"comps")}
 function route(){
   let [h,sub]=(location.hash.slice(1)||"start").split("/");sub=sub?decodeURIComponent(sub):"";if(!VIEWS.includes(h))h="start";st.view=h;
-  if(sub){if(h==="comps"&&COMPS.some(c=>c.id===sub)){if(st.comp!==sub){st.comp=sub;detailPick={lvl:null,i:0}}}else if(h==="champs"&&U[sub])st.champ=sub;else if(h==="augs"&&AUGMAP[sub])st.aug=sub}
+  if(sub){if(h==="comps"&&COMPS.some(c=>c.id===sub)){if(st.comp!==sub){st.comp=sub;detailPick={lvl:null,i:0}}}else if(h==="champs"&&U[sub])st.champ=sub;else if(h==="augs"&&AUGMAP[sub])st.aug=sub;else if(h==="euw")st.euw=sub}
   document.querySelectorAll(".views a").forEach(a=>a.dataset.v===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   const show=(id,on)=>$(id).classList.toggle("hidden",!on);
   show("#view-comps",h==="comps");show("#view-start",h==="start");show("#view-phase",h in PH);show("#view-builder",h==="builder");show("#view-champs",h==="champs");show("#view-augs",h==="augs");
-  show("#view-unlocks",h==="unlocks");show("#view-assist",h==="assist");show("#view-items",h==="items");show("#view-roll",h==="roll");show("#view-overlay",h==="overlay");show("#view-quiz",h==="quiz");show("#view-lobby",h==="lobby");show("#view-vs",h==="vs");
+  show("#view-unlocks",h==="unlocks");show("#view-assist",h==="assist");show("#view-items",h==="items");show("#view-roll",h==="roll");show("#view-overlay",h==="overlay");show("#view-quiz",h==="quiz");show("#view-lobby",h==="lobby");show("#view-euw",h==="euw");show("#view-vs",h==="vs");
   $("#layout").classList.toggle("hidden",h==="builder");$("#layout").classList.toggle("full",FULL.has(h));$("#layout").classList.toggle("drawer",DRAWER.has(h));openSide(false);
   document.body.classList.toggle("ov",h==="overlay");
   renderView(h);syncHash();
   window.scrollTo(0,0);
 }
 /* Teilbare Links: #comps/<id>, #champs/<Name>, #augs/<Name> */
-function syncHash(){const v=st.view;const sub=v==="comps"?st.comp:v==="champs"?st.champ:v==="augs"?st.aug:"";const want="#"+v+(sub?"/"+encodeURIComponent(sub):"");if(location.hash!==want)history.replaceState(null,"",want)}
+function syncHash(){const v=st.view;const sub=v==="comps"?st.comp:v==="champs"?st.champ:v==="augs"?st.aug:v==="euw"?st.euw:"";const want="#"+v+(sub?"/"+encodeURIComponent(sub):"");if(location.hash!==want)history.replaceState(null,"",want)}
 function shareLink(){const url=location.href;const done=()=>toast("Link kopiert, schick ihn deinen Freunden");
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:document.title,url}).catch(()=>{});return}
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,()=>prompt("Link kopieren:",url));else prompt("Link kopieren:",url)}
