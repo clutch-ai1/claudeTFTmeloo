@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Fünf Bereiche oben (Comps, Early, Mid, Late, Builder). In jedem Bereich zuerst Filter-Buttons, dann Karten oder Boards. Nur dunkel. */
+/* Fünf Bereiche oben (Comps, Early, Mid, Late, Builder). In jedem Bereich zuerst Filter-Buttons, dann Karten oof boards. Nur dunkel. */
 :root{
   --stage:#11101a; --panel:#1a1928; --panel-2:#232136; --line:#33304d;
   --ink:#ecebf5; --muted:#9d9bba; --accent:#f2c14e;
@@ -425,7 +425,7 @@ body.sideopen .layout.drawer .lside{transform:none}
   .pitem .info .urow{--s:30px!important}
 }
 
-/* ===== Start: Was spiele ich jetzt? ===== */
+/* ===== Start: What should I play? ===== */
 .hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
 @media (max-width:1000px){.hero{grid-template-columns:1fr}}
 .hcard{position:relative;cursor:pointer;text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(140deg,color-mix(in srgb,var(--tc,#888) 26%,var(--panel)) 0%,var(--panel) 62%);display:flex;flex-direction:column;gap:10px;transition:transform .12s,border-color .12s}
@@ -494,7 +494,7 @@ body.sideopen .layout.drawer .lside{transform:none}
 .ir{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .ir .it{width:34px;height:34px;flex:none}.ir b{display:block;font-size:13.5px}.ir small{color:var(--muted);font-size:11.5px}
 
-/* ===== Lobby-Check ===== */
+/* ===== Lobby Check ===== */
 .lob{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:1050px){.lob{grid-template-columns:1fr}}
 .lob .panel{padding:14px}
@@ -516,7 +516,7 @@ body.sideopen .layout.drawer .lside{transform:none}
 .lr .num{text-align:right;font-size:12px;color:var(--muted)}.lr .num b{display:block;font-size:18px;color:var(--ink)}
 .pill{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:1px}
 .pill.free{background:#1f4d35;color:#7ff0b0}.pill.mid{background:#4d421f;color:#ffd77a}.pill.hot{background:#4d1f25;color:#ff9a9a}
-/* ===== Vergleich ===== */
+/* ===== Compare ===== */
 .vsbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .vsbar select{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;min-width:220px}
 .vsg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -622,7 +622,7 @@ table.st .tile{--s:30px}
       <h1>Set 19 Comp-Planer</h1>
       <div class="meta" id="meta"></div>
     </div>
-    <div class="gsearch"><input id="q" type="search" placeholder="Suchen … (Strg+K)" aria-label="Champions, Comps, Items und Augments suchen" autocomplete="off"><div class="gres hidden" id="qres" role="listbox"></div></div>
+    <div class="gsearch"><input id="q" type="search" placeholder="Search … (Ctrl+K)" aria-label="Search champions, comps, items and augments" autocomplete="off"><div class="gres hidden" id="qres" role="listbox"></div></div>
     <nav class="views" aria-label="Bereiche">
       <a href="#start" data-v="start">Start</a>
       <a href="#comps" data-v="comps">Comps</a>
@@ -631,16 +631,16 @@ table.st .tile{--s:30px}
       <a href="#mid" data-v="mid">Mid Game</a>
       <a href="#late" data-v="late">Late Game</a>
       <a href="#champs" data-v="champs">Champions</a>
-      <a href="#itemx" data-v="itemx">Items &amp; Artefakte</a>
+      <a href="#itemx" data-v="itemx">Items &amp; Artifacts</a>
       <a href="#augs" data-v="augs">Augments</a>
       <a href="#unlocks" data-v="unlocks">Unlocks</a>
-      <a href="#assist" data-v="assist">Assistent</a>
-      <a href="#items" data-v="items">Item-Rechner</a>
-      <a href="#roll" data-v="roll">Reroll-Rechner</a>
+      <a href="#assist" data-v="assist">Assistant</a>
+      <a href="#items" data-v="items">Item calculator</a>
+      <a href="#roll" data-v="roll">Reroll calculator</a>
       <a href="#builder" data-v="builder">Builder</a>
       <a href="#overlay" data-v="overlay">Overlay</a>
-      <a href="#lobby" data-v="lobby">Lobby-Check</a>
-      <a href="#vs" data-v="vs">Vergleich</a>
+      <a href="#lobby" data-v="lobby">Lobby Check</a>
+      <a href="#vs" data-v="vs">Compare</a>
       <a href="#quiz" data-v="quiz">Quiz</a>
     </nav>
   </div>
@@ -650,10 +650,10 @@ table.st .tile{--s:30px}
   <section id="view-comps">
     <div class="cleft">
     <div class="filters">
-      <div class="frow"><span class="flabel">Anzeigen</span><span id="f-show"></span></div>
+      <div class="frow"><span class="flabel">Show</span><span id="f-show"></span></div>
       <div class="frow"><span class="flabel">Tier</span><span id="f-tier"></span></div>
-      <div class="frow"><span class="flabel">Spielweise</span><span id="f-style"></span></div>
-      <div class="frow"><span class="flabel">Sortieren</span><span id="f-sort"></span></div>
+      <div class="frow"><span class="flabel">Playstyle</span><span id="f-style"></span></div>
+      <div class="frow"><span class="flabel">Sort</span><span id="f-sort"></span></div>
     </div>
     <div class="cards" id="cards" role="tablist" aria-label="Comps"></div>
     </div>
@@ -664,8 +664,8 @@ table.st .tile{--s:30px}
     <p class="intro" id="phase-intro"></p>
     <div class="filters">
       <div class="frow"><span class="flabel">Level</span><span id="ph-level"></span></div>
-      <div class="frow"><span class="flabel">Tier der Comp</span><span id="ph-tier"></span></div>
-      <div class="frow"><span class="flabel">Spielweise</span><span id="ph-style"></span></div>
+      <div class="frow"><span class="flabel">Comp tier</span><span id="ph-tier"></span></div>
+      <div class="frow"><span class="flabel">Playstyle</span><span id="ph-style"></span></div>
     </div>
     <div class="plist" id="plist"></div>
   </section>
@@ -673,9 +673,9 @@ table.st .tile{--s:30px}
   <section id="view-start" class="hidden"><div id="start-root"></div></section>
   <section id="view-champs" class="hidden">
     <div class="filters">
-      <div class="frow"><span class="flabel">Kosten</span><span id="ch-cost"></span></div>
-      <div class="frow"><span class="flabel">Rolle</span><span id="ch-role"></span></div>
-      <div class="frow"><span class="flabel">Suchen</span><input id="ch-search" class="inp" placeholder="Name oder Trait" aria-label="Champion suchen"><select id="ch-trait" class="inp" aria-label="Trait"><option value="">Alle Traits</option></select><span class="flabel" style="min-width:auto;margin-left:10px">Sortieren</span><span id="ch-sort"></span></div>
+      <div class="frow"><span class="flabel">Cost</span><span id="ch-cost"></span></div>
+      <div class="frow"><span class="flabel">Role</span><span id="ch-role"></span></div>
+      <div class="frow"><span class="flabel">Search</span><input id="ch-search" class="inp" placeholder="Name or trait" aria-label="Search champion"><select id="ch-trait" class="inp" aria-label="Trait"><option value="">All traits</option></select><span class="flabel" style="min-width:auto;margin-left:10px">Sort</span><span id="ch-sort"></span></div>
     </div>
     <div class="chx"><div class="chgrid" id="chgrid"></div><div id="chpage"></div></div>
   </section>
@@ -683,41 +683,41 @@ table.st .tile{--s:30px}
     <p class="intro" id="aug-intro"></p>
     <div class="filters">
       <div class="frow"><span class="flabel">Seltenheit</span><span id="au-rar"></span></div>
-      <div class="frow"><span class="flabel">Kategorie</span><span id="au-cat"></span></div>
-      <div class="frow"><span class="flabel">Suchen</span><input id="au-search" class="inp" placeholder="Name, Trait oder Champion" aria-label="Augment suchen"></div>
+      <div class="frow"><span class="flabel">Category</span><span id="au-cat"></span></div>
+      <div class="frow"><span class="flabel">Search</span><input id="au-search" class="inp" placeholder="Name, trait or champion" aria-label="Search augment"></div>
     </div>
     <div class="auglist" id="auglist"></div>
   </section>
   <section id="view-unlocks" class="hidden">
-    <p class="intro">Alle Champions, die du erst freischalten musst, mit der genauen Bedingung aus den offiziellen Set-Daten. „Ab Level“ heißt: Die Unit taucht erst ab diesem Level im Shop auf.</p>
+    <p class="intro">All champions you have to unlock first, with the exact condition from the official set data. “From level” means the unit only shows up in the shop from that level on.</p>
     <div class="filters">
-      <div class="frow"><span class="flabel">Kosten</span><span id="ul-cost"></span></div>
-      <div class="frow"><span class="flabel">Sortieren</span><span id="ul-sort"></span></div>
+      <div class="frow"><span class="flabel">Cost</span><span id="ul-cost"></span></div>
+      <div class="frow"><span class="flabel">Sort</span><span id="ul-sort"></span></div>
     </div>
     <div class="ulist" id="ulist"></div>
   </section>
   <section id="view-assist" class="hidden">
-    <p class="intro">Trag ein, was du gerade hast. Der Assistent sucht die Comps, die am besten zu deinen Items, Units und Augment-Optionen passen, und sagt dir, was du jetzt bauen solltest. Deine Eingaben bleiben gespeichert, bis du sie zurücksetzt.</p>
+    <p class="intro">Enter what you have right now. The assistant finds the comps that fit your items, units and augment options best and tells you what to build now. Your inputs stay saved until you reset them.</p>
     <div class="asplit"><div><div class="agrid">
-      <div class="panel sbox"><div class="thead"><h3>1. Deine Komponenten</h3><button class="btn small" id="as-reset">Alles zurücksetzen</button></div><div class="compsel" id="as-comps"></div></div>
-      <div class="panel sbox"><h3>2. Deine Units</h3><input class="inp" id="as-uq" placeholder="Unit suchen und anklicken" aria-label="Unit suchen"><div class="sgrid" id="as-ugrid"></div><div class="lbl">Ausgewählt</div><div class="urow" id="as-upicked" style="--s:38px;gap:10px 6px"></div></div>
-      <div class="panel sbox"><h3>3. Augment-Auswahl</h3><p class="muted" style="font-size:12.5px;margin:0">Bis zu 3 Augments eintragen, die dir gerade angeboten werden.</p><div id="as-augs" style="display:flex;flex-direction:column;gap:6px"></div><datalist id="auglistdl"></datalist></div>
+      <div class="panel sbox"><div class="thead"><h3>1. Your components</h3><button class="btn small" id="as-reset">Reset everything</button></div><div class="compsel" id="as-comps"></div></div>
+      <div class="panel sbox"><h3>2. Your units</h3><input class="inp" id="as-uq" placeholder="Search and click a unit" aria-label="Search unit"><div class="sgrid" id="as-ugrid"></div><div class="lbl">Selected</div><div class="urow" id="as-upicked" style="--s:38px;gap:10px 6px"></div></div>
+      <div class="panel sbox"><h3>3. Augment choice</h3><p class="muted" style="font-size:12.5px;margin:0">Enter up to 3 augments you’re being offered right now.</p><div id="as-augs" style="display:flex;flex-direction:column;gap:6px"></div><datalist id="auglistdl"></datalist></div>
     </div></div>
     <div id="as-result" style="margin-top:14px"></div>
     </div>
   </section>
   <section id="view-items" class="hidden">
-    <p class="intro">Klick deine Komponenten an. Du siehst sofort, welche fertigen Items du bauen kannst und welche Carrys in den aktuellen Comps genau diese Items wollen. Darunter steht die komplette Rezept-Tabelle.</p>
-    <div class="panel sbox"><div class="thead"><h3>Deine Komponenten</h3><button class="btn small" id="it-reset">Zurücksetzen</button></div><div class="compsel" id="it-comps"></div></div>
+    <p class="intro">Click your components. You instantly see which finished items you can build and which carries in the current comps want exactly those items. The full recipe table is below.</p>
+    <div class="panel sbox"><div class="thead"><h3>Your components</h3><button class="btn small" id="it-reset">Reset</button></div><div class="compsel" id="it-comps"></div></div>
     <div id="it-result" style="margin-top:14px"></div>
-    <div class="panel sbox" style="margin-top:14px"><h3>Alle Rezepte</h3><div style="overflow-x:auto"><table class="rtab" id="rtab"></table></div></div>
+    <div class="panel sbox" style="margin-top:14px"><h3>All recipes</h3><div style="overflow-x:auto"><table class="rtab" id="rtab"></table></div></div>
   </section>
   <section id="view-roll" class="hidden">
-    <p class="intro">Wie wahrscheinlich findest du die Kopien, die du brauchst? Der Rechner simuliert 4.000 Rolldowns mit deinem Gold, inklusive Kaufkosten und Pool-Größe aus den Set-19-Daten.</p>
+    <p class="intro">How likely are you to hit the copies you need? The calculator simulates 4,000 rolldowns with your gold, including buy costs and pool sizes from the set 19 data.</p>
     <div class="agrid">
-      <div class="panel sbox"><h3>Eingaben</h3><div class="form" id="rl-form"></div><button class="btn primary" id="rl-run">Berechnen</button></div>
-      <div class="panel sbox"><h3>Ergebnis</h3><div id="rl-out"><p class="muted" style="margin:0">Eingaben wählen und „Berechnen“ klicken.</p></div></div>
-      <div class="panel sbox"><h3>Shop-Chancen pro Level</h3><div class="notebox" id="rl-note"></div><div style="overflow-x:auto"><table class="rtab odds" id="rl-odds"></table></div></div>
+      <div class="panel sbox"><h3>Eingaben</h3><div class="form" id="rl-form"></div><button class="btn primary" id="rl-run">Calculate</button></div>
+      <div class="panel sbox"><h3>Result</h3><div id="rl-out"><p class="muted" style="margin:0">Pick your inputs and click “Calculate”.</p></div></div>
+      <div class="panel sbox"><h3>Shop odds per level</h3><div class="notebox" id="rl-note"></div><div style="overflow-x:auto"><table class="rtab odds" id="rl-odds"></table></div></div>
     </div>
   </section>
   <section id="view-itemx" class="hidden"><div id="itemx-root"></div></section>
@@ -727,10 +727,10 @@ table.st .tile{--s:30px}
   <section id="view-quiz" class="hidden"><div class="qwrap">
     <div class="qtop"><div class="qscore" id="qz-score"></div><div style="display:flex;gap:6px;flex-wrap:wrap" id="qz-set"></div></div>
     <div class="panel qcard" id="qz-card"></div>
-    <div class="qhint">Tasten: 1 bis 5 und 7 für die Kosten, Enter zum Prüfen und Weiter.</div>
+    <div class="qhint">Keys: 1 to 5 and 7 for the cost, Enter to check and continue.</div>
   </div></section>
   <section id="view-overlay" class="hidden">
-    <div class="ovbar"><select class="inp" id="ov-comp" aria-label="Comp für das Overlay"></select><a href="#comps" class="btn small">Zur vollen Seite</a></div>
+    <div class="ovbar"><select class="inp" id="ov-comp" aria-label="Comp for the overlay"></select><a href="#comps" class="btn small">Go to full page</a></div>
     <div id="ov-body"></div>
   </section>
   </div>
@@ -742,14 +742,14 @@ table.st .tile{--s:30px}
       <div class="panel traits" id="traits"></div>
       <div class="panel bwrap">
         <div class="bbar">
-          <span class="lvlinfo" id="lvlinfo">0 Units</span>
-          <input id="bname" placeholder="Name der Comp" aria-label="Name der Comp">
-          <button class="btn primary" id="bsave">Speichern</button>
+          <span class="lvlinfo" id="lvlinfo">0 units</span>
+          <input id="bname" placeholder="Comp name" aria-label="Comp name">
+          <button class="btn primary" id="bsave">Save</button>
           <button class="btn" id="bcopy">Kopieren</button>
-          <button class="btn" id="bitems">Beste Items für alle</button>
+          <button class="btn" id="bitems">Best items for all</button>
           <button class="btn" id="bclear">Leeren</button>
         </div>
-        <div class="rowlbl">Vorne (zum Gegner)</div>
+        <div class="rowlbl">Front (toward the enemy)</div>
         <div class="board" id="board"></div>
         <div class="rowlbl">Hinten</div>
       </div>
@@ -758,34 +758,34 @@ table.st .tile{--s:30px}
     <div class="panel pool">
       <div class="pfilters">
         <h3 style="margin:0 8px 0 0">Units</h3>
-        <input id="psearch" placeholder="Suchen" aria-label="Unit suchen">
+        <input id="psearch" placeholder="Search" aria-label="Search unit">
         <span id="pcost"></span>
-        <select id="ptrait" aria-label="Trait hervorheben"><option value="">Alle Traits</option></select>
+        <select id="ptrait" aria-label="Highlight trait"><option value="">All traits</option></select>
       </div>
       <div class="pgrid" id="pgrid"></div>
-      <p class="muted" style="font-size:12.5px;margin:12px 0 0">Klick auf eine Unit setzt sie an ihre beste Position, oder zieh sie auf ein Feld. Klick auf eine Unit im Board öffnet rechts Sterne und Items. Klick links auf einen Trait hebt die passenden Units hervor.</p>
+      <p class="muted" style="font-size:12.5px;margin:12px 0 0">Click a unit to place it on its best hex, or drag it onto a hex. Clicking a unit on the board opens stars and items on the right. Clicking a trait on the left highlights the matching units.</p>
     </div>
   </section>
 
   <div class="note">
     <div class="iconbar" id="ownimg">
-      <span>Eigene Bilder:</span>
-      <label class="btn primary" for="sheetfile">Unit-Screenshot importieren</label>
+      <span>Own images:</span>
+      <label class="btn primary" for="sheetfile">Import unit screenshot</label>
       <input type="file" id="sheetfile" accept="image/*" class="hidden">
-      <label class="btn primary" for="itemsheetfile">Item-Screenshot importieren</label>
+      <label class="btn primary" for="itemsheetfile">Import item screenshot</label>
       <input type="file" id="itemsheetfile" accept="image/*" class="hidden">
-      <label class="btn" for="iconfile">Einzelne Bilder laden</label>
+      <label class="btn" for="iconfile">Load single images</label>
       <input type="file" id="iconfile" accept="image/*" multiple class="hidden">
-      <button class="btn" id="iconclear">Bilder entfernen</button>
+      <button class="btn" id="iconclear">Remove images</button>
       <span id="iconinfo"></span>
     </div>
-    <div id="ownimghelp">Bilder einzeln: Rechtsklick auf ein Icon → „Bild kopieren“, hier mit der Maus über die Kachel und Strg+V. Oder Bilddatei direkt auf eine Kachel ziehen. Die Bilder bleiben nur in deinem Browser.</div>
-    <div>Dieser Planer ist ein privates Fan-Projekt und wird nicht von Riot Games unterstützt oder befürwortet. Teamfight Tactics und alle zugehörigen Inhalte gehören Riot Games, Inc.</div>
-    <div>Alle Zahlen: MetaTFT, Live Ranked (alle Ränge), Patch 19.1, letzte 3 Tage. Positionen sind die Felder, auf denen die Unit in dieser Comp am häufigsten steht. Items sind der Build mit dem besten Ergebnis bei genug Spielen. Unit-Daten und Unlock-Bedingungen aus den offiziellen Set-Daten. <a href="https://www.metatft.com/pbe-comps">MetaTFT Comps</a></div>
+    <div id="ownimghelp">Single images: right-click an icon → “Copy image”, hover the tile here and press Ctrl+V. Or drag an image file onto a tile. The images stay in your browser only.</div>
+    <div>This planner is a private fan project and is not endorsed or supported by Riot Games. Teamfight Tactics and all related content belong to Riot Games, Inc.</div>
+    <div>All numbers: MetaTFT, Live Ranked (all ranks), patch 19.1, last 3 days. Positions are the hexes where the unit stands most often in this comp. Items are the build with the best result over enough games. Unit data and unlock conditions from the official set data. <a href="https://www.metatft.com/pbe-comps">MetaTFT Comps</a></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<div class="utip" id="utip" role="tooltip"></div><button class="totop" id="totop" aria-label="Nach oben">↑</button>
+<div class="utip" id="utip" role="tooltip"></div><button class="totop" id="totop" aria-label="Back to top">↑</button>
 
 <script>
 const DATA=__DATA__;
@@ -793,7 +793,7 @@ const DATA=__DATA__;
 /* ---------- Grunddaten ---------- */
 const UL=DATA.units;const U={};UL.forEach(u=>U[u.n]=u);
 const TB=DATA.traits;const COMPS=DATA.comps;const BEST=DATA.best;
-const TNOTE={"K/DA":"zählt Sterne"};
+const TNOTE={"K/DA":"counts stars"};
 const IKIND={};
 [["ad",["B.F. Sword","Recurve Bow","Infinity Edge","Guinsoo's Rageblade","Last Whisper","Deathblade","Bloodthirster","Edge of Night","Giant Slayer","Kraken's Fury","Red Buff","Sterak's Gage","Titan's Resolve","Statikk Shiv"]],
  ["ap",["Needlessly Large Rod","Tear of the Goddess","Jeweled Gauntlet","Rabadon's Deathcap","Spear of Shojin","Morellonomicon","Void Staff","Archangel's Staff","Blue Buff","Striker's Flail","Nashor's Tooth","Hextech Gunblade"]],
@@ -806,14 +806,14 @@ const ITEM_SHEET=["Protector's Vow","Steadfast Heart","Gargoyle Stoneplate","Bra
 "B.F. Sword","Recurve Bow","Needlessly Large Rod","Tear of the Goddess","Chain Vest","Negatron Cloak","Giant's Belt","Spatula","Sparring Gloves","Frying Pan"];
 const ITEMS=(()=>{const seen=new Set(),out=[];[...DATA.items,...ITEM_SHEET].forEach(n=>{const k=ikey(n);if(!seen.has(k)){seen.add(k);out.push(n)}});return out})();
 const FRONT=new Set(["Frontman","Bodyguard","Juggernaut"]);
-const STYLE_LABEL=s=>({"lvl 5":"Reroll Level 5","lvl 6":"Reroll Level 6","lvl 7":"Reroll Level 7","Standard":"Standard leveln","Fast 8":"Schnell auf 8","Fast 9":"Schnell auf 9"}[s]||s);
+const STYLE_LABEL=s=>({"lvl 5":"Reroll Level 5","lvl 6":"Reroll Level 6","lvl 7":"Reroll Level 7","Standard":"Standard leveling","Fast 8":"Fast 8","Fast 9":"Fast 9"}[s]||s);
 const STYLE_GROUP=s=>s.startsWith("lvl")?"reroll":s==="Standard"?"standard":"fast";
 
 /* ---------- Hilfen ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pct=v=>(v*100).toFixed(1).replace(".",",")+" %";
-const num=v=>String(v).replace(".",",");
+const pct=v=>(v*100).toFixed(1)+"%";
+const num=v=>String(v);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let ICONS=DATA.site?{}:store.get("tft19-icons",{});
 const SITEICONS=DATA.siteIcons||{};const SITEITEMS={};Object.entries(DATA.siteItems||{}).forEach(([k,v])=>SITEITEMS[ikey(k)]=v);
@@ -825,7 +825,7 @@ const MTI={};const ICAT={};
 const mtIcon=ic=>ic?`https://cdn.metatft.com/file/metatft/items/${String(ic).toLowerCase()}.png`:"";
 function itemBadge(i){const k=ikey(i);if(ICAT[k]==="radiant"||ICAT[k]==="artifact"){const im=MTI[k];if(im)return `<img class="it img ${ICAT[k]==="radiant"?"rad":"art"}" src="${im}" alt="${esc(i)}" title="${esc(i)}" draggable="false" loading="lazy">`}
   const im=IICONS[k]||SITEITEMS[k]||MTI[k];const kd=IKIND[k]||(/emblem/i.test(i)?"util":"comp");return im?`<img class="it img" src="${im}" alt="${esc(i)}" title="${esc(i)}" draggable="false" loading="lazy">`:`<span class="it ${kd}" title="${esc(i)}">${iab(i)}</span>`}
-const LOCK=`<span class="lock" title="Muss freigeschaltet werden"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="#c9c6ff"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="#c9c6ff" stroke-width="1.8"/></svg></span>`;
+const LOCK=`<span class="lock" title="Must be unlocked"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="#c9c6ff"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="#c9c6ff" stroke-width="1.8"/></svg></span>`;
 function tile(name,{stars=0,items=[]}={}){
   const u=U[name]||{c:1,l:0,t:[]};const img=ICONS[name]||SITEICONS[name];
   return `<div class="tile" style="--cc:var(--c${u.c})" data-u="${esc(name)}" aria-label="${esc(name)}">${img?`<img src="${img}" alt="" draggable="false">`:`<span class="ini">${esc(initials(name))}</span>`}${stars?`<span class="stars">${"★".repeat(stars)}</span>`:""}${u.l?LOCK:""}${items&&items.length?`<span class="its">${items.map(itemBadge).join("")}</span>`:""}</div>`;
@@ -850,30 +850,30 @@ function placeUnits(names,comp){
   order.forEach(n=>{let [r,c]=want(n);if(occ[r+"-"+c]){let best=null,bd=99;for(let rr=0;rr<4;rr++)for(let cc=0;cc<7;cc++){if(occ[rr+"-"+cc])continue;const d=Math.abs(rr-r)*2.2+Math.abs(cc-c);if(d<bd){bd=d;best=[rr,cc]}}[r,c]=best}occ[r+"-"+c]=n;out[n]=[r,c]});
   return out;
 }
-/* Items nur auf die Units, die sie in der Comp wirklich tragen: Main Carry (+ zweiter Carry) und Main Tank */
+/* Items nur auf die Units, die sie in der Comp wirklich tragen: Main carry (+ zweiter Carry) und Main tank */
 function holders(c){if(!c)return new Set();const h=new Set();(c.carry||[]).slice(0,2).forEach(u=>h.add(u));(c.tank||[]).slice(0,1).forEach(u=>h.add(u));return h}
 function miniBoard(names,comp,{withItems=false,stars=false,lg=false}={}){
   const H=holders(comp);
   const p=placeUnits(names,comp);const grid={};Object.entries(p).forEach(([n,[r,c]])=>grid[r+"-"+c]=n);
-  let h=`<div class="mb${lg?" lg":""}" aria-label="Board mit Positionen">`;
+  let h=`<div class="mb${lg?" lg":""}" aria-label="Board with positions">`;
   for(let r=0;r<4;r++){h+=`<div class="r${r%2?" o":""}">`;for(let c=0;c<7;c++){const n=grid[r+"-"+c];h+=`<div class="hx">${n?tile(n,{stars:stars&&comp?comp.stars[n]||0:0,items:withItems&&comp&&H.has(n)&&comp.items[n]?comp.items[n].i:[]}):""}</div>`}h+="</div>"}
   return h+"</div>";
 }
 
 /* ---------- Comps ---------- */
-const st={tier:"Alle",style:"alle",sort:"avg",comp:COMPS[0].id,phase:"late",lvl:"",ptier:"Alle",pstyle:"alle",view:"comps",champ:null,aug:null};
+const st={tier:"All",style:"alle",sort:"avg",comp:COMPS[0].id,phase:"late",lvl:"",ptier:"All",pstyle:"alle",view:"comps",champ:null,aug:null};
 const chipRow=(id,opts,cur,attr)=>{$(id).innerHTML=opts.map(([v,l])=>`<button class="chip" data-${attr}="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}</button>`).join(" ")};
-const TIERS=[["Alle","Alle"],["S","S"],["A","A"],["B","B"],["C","C"]];
-const STYLES=[["alle","Alle"],["reroll","Reroll"],["standard","Standard"],["fast","Schnell auf 8/9"]];
-function filteredComps(tier,style){return COMPS.filter(c=>(tier==="Alle"||c.tier===tier)&&(style==="alle"||STYLE_GROUP(c.style)===style))}
+const TIERS=[["All","All"],["S","S"],["A","A"],["B","B"],["C","C"]];
+const STYLES=[["alle","All"],["reroll","Reroll"],["standard","Standard"],["fast","Fast 8/9"]];
+function filteredComps(tier,style){return COMPS.filter(c=>(tier==="All"||c.tier===tier)&&(style==="alle"||STYLE_GROUP(c.style)===style))}
 let FAV=store.get("tft19-fav",[]);let NOTES=store.get("tft19-notes",{});
 const isFav=c=>FAV.includes(c.name);
 function toggleFav(name){FAV=FAV.includes(name)?FAV.filter(x=>x!==name):[...FAV,name];store.set("tft19-fav",FAV)}
-const trendHtml=(tr,suffix="")=>tr==null||Math.abs(tr)<0.02?"":`<span class="trend ${tr<0?"up":"down"}" title="Veränderung Ø Platz seit ${DATA.trendH||24} Std.${suffix}">${tr<0?"▲":"▼"}${num(Math.abs(tr).toFixed(2))}</span>`;
+const trendHtml=(tr,suffix="")=>tr==null||Math.abs(tr)<0.02?"":`<span class="trend ${tr<0?"up":"down"}" title="Change in avg place over the last ${DATA.trendH||24} h${suffix}">${tr<0?"▲":"▼"}${num(Math.abs(tr).toFixed(2))}</span>`;
 function renderFilters(){
-  chipRow("#f-show",[["alle","Alle"],["fav","Nur Favoriten"+(FAV.length?" ("+FAV.length+")":"")]],st.show||"alle","show");
+  chipRow("#f-show",[["alle","All"],["fav","Favorites only"+(FAV.length?" ("+FAV.length+")":"")]],st.show||"alle","show");
   chipRow("#f-tier",TIERS,st.tier,"tier");chipRow("#f-style",STYLES,st.style,"style");
-  chipRow("#f-sort",[["avg","Ø Platz"],["top4","Top 4"],["win","Win Rate"],["pick","Beliebtheit"]],st.sort,"sort");
+  chipRow("#f-sort",[["avg","Avg place"],["top4","Top 4"],["win","Win Rate"],["pick","Popularity"]],st.sort,"sort");
 }
 function renderCards(){
   let list=filteredComps(st.tier,st.style);if(st.show==="fav")list=list.filter(isFav);
@@ -881,8 +881,8 @@ function renderCards(){
   if(list.length&&!list.some(c=>c.id===st.comp))st.comp=list[0].id;
   $("#cards").innerHTML=list.map(c=>`<div class="panel card" role="tab" tabindex="0" data-id="${c.id}" aria-selected="${c.id===st.comp}" style="--tc:${traitColor(c)}">
   <div class="row1"><span class="tier ${c.tier}">${c.tier}</span><div><div class="nm">${esc(c.name)}</div><div class="sty">${esc(STYLE_LABEL(c.style))}</div></div>
-  <div class="kpis"><div><b>${num(c.avg)}${trendHtml(c.tr)}</b><small>Ø Platz</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div></div><button class="favbtn" data-fav="${esc(c.name)}" aria-pressed="${isFav(c)}" aria-label="Favorit">${isFav(c)?"★":"☆"}</button></div>
-  <div class="urow">${c.core.map(n=>tile(n)).join("")}</div></div>`).join("")||`<div class="empty">${st.show==="fav"?"Noch keine Favoriten. Klick bei einer Comp auf den Stern.":"Keine Comp passt zu diesen Filtern."}</div>`;
+  <div class="kpis"><div><b>${num(c.avg)}${trendHtml(c.tr)}</b><small>Avg place</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div></div><button class="favbtn" data-fav="${esc(c.name)}" aria-pressed="${isFav(c)}" aria-label="Favorit">${isFav(c)?"★":"☆"}</button></div>
+  <div class="urow">${c.core.map(n=>tile(n)).join("")}</div></div>`).join("")||`<div class="empty">${st.show==="fav"?"No favorites yet. Click the star on a comp.":"No comp matches these filters."}</div>`;
 }
 const PH={early:{lv:["4","5","6"],label:"Early",src:"early"},mid:{lv:["7","8"],label:"Mid",src:"opts"},late:{lv:["9","10"],label:"Late",src:"opts"}};
 function boardsFor(c,lvl){const src=PH[phaseOf(lvl)].src;return (c[src][lvl]||[])}
@@ -891,11 +891,11 @@ let detailPick={lvl:null,i:0};
 function firstLvl(c,phase){return PH[phase].lv.find(l=>boardsFor(c,l).length)}
 
 function roleCard(c,u,kind,i){const it=c.items[u]?c.items[u].i:(BEST[u]||[]);
-  return `<div class="rolecard ${kind}"><button data-champ="${esc(u)}" title="Infos zu ${esc(u)}">${tile(u)}</button><div><span class="rl">${kind==="carry"?(i?"Zweiter Carry":"Main Carry"):"Main Tank"}</span><b>${esc(u)}</b><div class="ilist">${it.map(x=>`<span>${itemBadge(x)}${esc(x)}</span>`).join("")}</div></div></div>`}
+  return `<div class="rolecard ${kind}"><button data-champ="${esc(u)}" title="Info on ${esc(u)}">${tile(u)}</button><div><span class="rl">${kind==="carry"?(i?"Second carry":"Main carry"):"Main tank"}</span><b>${esc(u)}</b><div class="ilist">${it.map(x=>`<span>${itemBadge(x)}${esc(x)}</span>`).join("")}</div></div></div>`}
 function augSection(c){const r=augsForComp(c);
-  if(!r.list.length)return '<p class="muted" style="font-size:13px;margin:0">Keine passenden Augments gefunden.</p>';
-  return `${r.real?"":'<p class="muted" style="font-size:12.5px;margin:0 0 8px">Für diese Comp gibt es noch keine Augment-Platzierungen. Hier stehen Augments, die über Trait oder Champion zu dieser Comp passen. Mit echten Daten werden sie automatisch nach Platzierung sortiert.</p>'}
-  <div class="auglist" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${r.list.map(x=>`<button class="aug" data-goaug="${esc(x.a.n)}"><span class="an"><span>${esc(x.a.n)}</span><span class="rar ${x.a.r}">${RAR_DE[x.a.r]||x.a.r}</span></span><span class="ad">${esc(de(x.a.d||""))}</span>${x.avg!=null?`<span class="am"><span>Ø ${num(x.avg)} in dieser Comp · ${x.n.toLocaleString("de-DE")} Spiele</span></span>`:""}</button>`).join("")}</div>`}
+  if(!r.list.length)return '<p class="muted" style="font-size:13px;margin:0">No matching augments found.</p>';
+  return `${r.real?"":'<p class="muted" style="font-size:12.5px;margin:0 0 8px">No augment placements for this comp yet. These are augments that fit the comp through a trait or champion. With real data they are sorted by placement automatically.</p>'}
+  <div class="auglist" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${r.list.map(x=>`<button class="aug" data-goaug="${esc(x.a.n)}"><span class="an"><span>${esc(x.a.n)}</span><span class="rar ${x.a.r}">${RAR_DE[x.a.r]||x.a.r}</span></span><span class="ad">${esc(de(x.a.d||""))}</span>${x.avg!=null?`<span class="am"><span>avg ${num(x.avg)} in this comp · ${x.n.toLocaleString("en-GB")} games</span></span>`:""}</button>`).join("")}</div>`}
 function renderDetail(){if(typeof syncHash==="function")syncHash();
   const c=COMPS.find(x=>x.id===st.comp);const d=$("#detail");
   if(!c){d.innerHTML="";return}
@@ -904,27 +904,27 @@ function renderDetail(){if(typeof syncHash==="function")syncHash();
   const isEarly=phase==="early";
   const bar=["early","mid","late"].map((p,pi)=>(pi?'<span class="sep"></span>':"")+PH[p].lv.map(l=>{const has=boardsFor(c,l).length;return `<button class="chip${has?"":" dim"}" data-dlvl="${l}" aria-pressed="${l===lvl}" ${has?"":"disabled"}>${PH[p].label} · Level ${l}</button>`}).join(" ")).join("");
   const lvTimes=c.lv.map(x=>`<div class="tl"><b>Level ${x.l}</b>${esc(x.s)}</div>`).join("");
-  const finals=c.final.map(x=>`<div class="tl"><b>Level ${x.l}</b>${pct(x.pct)} · Ø ${num(x.avg)}</div>`).join("");
+  const finals=c.final.map(x=>`<div class="tl"><b>Level ${x.l}</b>${pct(x.pct)} · avg ${num(x.avg)}</div>`).join("");
   const H=holders(c);const carries=[...H].filter(u=>c.items[u]).map(u=>[u,c.items[u]]);
-  d.innerHTML=`<div class="dnav"><button data-dgo="d-board">Board</button><button data-dgo="d-level">Leveln</button><button data-dgo="d-augs">Augments</button><button data-dgo="d-items">Items</button><button data-dgo="d-notes">Notizen</button></div><div class="dhead" style="--tc:${traitColor(c)}"><span class="tier ${c.tier}" style="min-width:42px;height:42px;font-size:24px">${c.tier}</span>
-  <div><h2>${esc(c.name)}</h2><div class="sty">${esc(STYLE_LABEL(c.style))} · ${num(c.pick)} pro Lobby gespielt</div></div>
-  <div class="kpis"><div><b>${num(c.avg)}${trendHtml(c.tr)}</b><small>Ø Platz</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div><div><b>${pct(c.win)}</b><small>Win Rate</small></div></div>
-  <button class="favbtn" data-dfav="${esc(c.name)}" aria-pressed="${isFav(c)}" aria-label="Favorit" style="font-size:24px">${isFav(c)?"★":"☆"}</button><button class="btn" data-share title="Link zu dieser Comp kopieren">🔗 Teilen</button><a class="btn" href="#overlay" data-ovsel="${c.id}">Overlay</a><button class="btn primary" id="toBuilder">Im Builder öffnen</button></div>
+  d.innerHTML=`<div class="dnav"><button data-dgo="d-board">Board</button><button data-dgo="d-level">Leveling</button><button data-dgo="d-augs">Augments</button><button data-dgo="d-items">Items</button><button data-dgo="d-notes">Notes</button></div><div class="dhead" style="--tc:${traitColor(c)}"><span class="tier ${c.tier}" style="min-width:42px;height:42px;font-size:24px">${c.tier}</span>
+  <div><h2>${esc(c.name)}</h2><div class="sty">${esc(STYLE_LABEL(c.style))} · ${num(c.pick)} played per lobby</div></div>
+  <div class="kpis"><div><b>${num(c.avg)}${trendHtml(c.tr)}</b><small>Avg place</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div><div><b>${pct(c.win)}</b><small>Win Rate</small></div></div>
+  <button class="favbtn" data-dfav="${esc(c.name)}" aria-pressed="${isFav(c)}" aria-label="Favorit" style="font-size:24px">${isFav(c)?"★":"☆"}</button><button class="btn" data-share title="Copy link to this comp">🔗 Share</button><a class="btn" href="#overlay" data-ovsel="${c.id}">Overlay</a><button class="btn primary" id="toBuilder">Open in Builder</button></div>
   <div class="roles">${(c.carry||[]).map((u,i)=>roleCard(c,u,"carry",i)).join("")}${(c.tank||[]).slice(0,1).map((u,i)=>roleCard(c,u,"tank",i)).join("")}</div>
-  <div class="phasebar sect" id="d-board" role="group" aria-label="Phase und Level">${bar}</div>
+  <div class="phasebar sect" id="d-board" role="group" aria-label="Phase and level">${bar}</div>
   <div class="dgrid">
-    <div><div class="boardwrap-s">${b?miniBoard(b.u,c,{withItems:!isEarly,stars:!isEarly,lg:true}):""}</div><div class="legend-front">Oben = vorne, zum Gegner</div></div>
+    <div><div class="boardwrap-s">${b?miniBoard(b.u,c,{withItems:!isEarly,stars:!isEarly,lg:true}):""}</div><div class="legend-front">Top = front, toward the enemy</div></div>
     <div class="alts"><div class="sect"><h3>${PH[phase].label} Game · Level ${lvl}</h3></div>
       ${b?`<div class="tchips">${traitChips(b.u.map(n=>({n,s:isEarly?1:(c.stars[n]||1)})))}</div>`:""}
-      ${boards.map((o,i)=>`<button class="alt" data-alt="${i}" aria-pressed="${i===detailPick.i}"><div class="urow">${o.u.map(n=>tile(n)).join("")}</div><div class="num">${num(o.avg)}<small>Ø Platz</small></div>${o.win!=null?`<div class="num">${pct(o.win)}<small>Runden gewonnen</small></div>`:""}<div class="num">${o.n.toLocaleString("de-DE")}<small>Spiele</small></div></button>`).join("")}
-      ${isEarly?`<p class="muted" style="font-size:12.5px;margin:0">Early-Boards: Ø Platz am Spielende, wenn du so auf Level ${lvl} stehst. „Runden gewonnen“ zeigt, wie oft dieses Board seine Kämpfe gewinnt.</p>`:""}
+      ${boards.map((o,i)=>`<button class="alt" data-alt="${i}" aria-pressed="${i===detailPick.i}"><div class="urow">${o.u.map(n=>tile(n)).join("")}</div><div class="num">${num(o.avg)}<small>Avg place</small></div>${o.win!=null?`<div class="num">${pct(o.win)}<small>Rounds won</small></div>`:""}<div class="num">${o.n.toLocaleString("en-GB")}<small>Games</small></div></button>`).join("")}
+      ${isEarly?`<p class="muted" style="font-size:12.5px;margin:0">Early boards: avg place at the end of the game when you stand like this at level ${lvl} . “Rounds won” shows how often this board wins its fights.</p>`:""}
     </div>
   </div>
   ${b&&!isEarly?posTips(c,b.u):""}
-  <div class="sect" id="d-level"><h3>Wann leveln</h3><div class="timeline">${lvTimes}</div><p class="muted" style="font-size:12.5px;margin:8px 0 6px">So verteilen sich die End-Level:</p><div class="timeline">${finals}</div></div>
-  <div class="sect" id="d-augs"><h3>${(()=>{const r=augsForComp(c);return r.real?"Beste Augments":"Passende Augments"})()}</h3>${augSection(c)}</div>
-  <div class="sect" id="d-items"><h3>Beste Items</h3><div class="carries">${carries.map(([u,x])=>`<div class="carry"><button data-champ="${esc(u)}" style="all:unset;cursor:pointer">${tile(u)}</button><div><b>${esc(u)}${roleTag(roleIn(c,u))}</b><div class="ilist">${x.i.map(i=>`<div class="irow"><span>${itemBadge(i)}${esc(i)}</span>${recipeHtml(i)}</div>`).join("")}</div><small class="muted">Ø ${num(x.avg)} · ${x.n.toLocaleString("de-DE")} Spiele</small></div></div>`).join("")}</div>${compPrio(c)}</div>
-  <div class="sect" id="d-notes"><h3>Meine Notizen</h3><textarea class="notes" id="cnote" placeholder="Eigene Notizen zu dieser Comp, z. B. gegen wen sie schwach ist. Wird in deinem Browser gespeichert.">${esc(NOTES[c.name]||"")}</textarea></div>`;
+  <div class="sect" id="d-level"><h3>When to level</h3><div class="timeline">${lvTimes}</div><p class="muted" style="font-size:12.5px;margin:8px 0 6px">End levels are distributed like this:</p><div class="timeline">${finals}</div></div>
+  <div class="sect" id="d-augs"><h3>${(()=>{const r=augsForComp(c);return r.real?"Best augments":"Matching augments"})()}</h3>${augSection(c)}</div>
+  <div class="sect" id="d-items"><h3>Best items</h3><div class="carries">${carries.map(([u,x])=>`<div class="carry"><button data-champ="${esc(u)}" style="all:unset;cursor:pointer">${tile(u)}</button><div><b>${esc(u)}${roleTag(roleIn(c,u))}</b><div class="ilist">${x.i.map(i=>`<div class="irow"><span>${itemBadge(i)}${esc(i)}</span>${recipeHtml(i)}</div>`).join("")}</div><small class="muted">avg ${num(x.avg)} · ${x.n.toLocaleString("en-GB")} games</small></div></div>`).join("")}</div>${compPrio(c)}</div>
+  <div class="sect" id="d-notes"><h3>My notes</h3><textarea class="notes" id="cnote" placeholder="Your own notes on this comp, e.g. what it struggles against. Saved in your browser.">${esc(NOTES[c.name]||"")}</textarea></div>`;
   $("#cnote").oninput=e=>{NOTES[c.name]=e.target.value;store.set("tft19-notes",NOTES)};
   $("#toBuilder").onclick=()=>{loadBoard(b?b.u:c.core,c,c.name+" · Level "+lvl);location.hash="builder"};
 }
@@ -940,20 +940,20 @@ $("#detail").addEventListener("click",e=>{const go=e.target.closest("[data-dgo]"
 /* Übersetzung über Claude (sample-Fähigkeit), Ergebnis im Browser gespeichert */
 let SAMPLE=null;let DE=store.get("tft19-de",{});const TRQ={};
 try{if(window.claude&&window.claude.use)window.claude.use("sample").then(s=>{SAMPLE=s;if(st.view==="augs"||st.champ)renderSide()}).catch(()=>{})}catch(e){}
-const de=t=>DE[t]||t;
-const trBtn=t=>!t||DE[t]||!SAMPLE?"":`<button class="btn small" data-tr="${esc(t)}">${TRQ[t]?"Übersetze …":"Auf Deutsch übersetzen"}</button>`;
+const de=t=>t;
+const trBtn=t=>"";
 async function translate(t){if(!SAMPLE||TRQ[t])return;TRQ[t]=1;renderSide();
   try{const r=await SAMPLE(`Übersetze diesen Text aus dem Spiel Teamfight Tactics ins Deutsche. Formuliere natürlich und locker, ohne Gedankenstriche. Lass Zahlen und Werte wie 40/60/500 genau so stehen. Namen von Champions, Traits und Items bleiben auf Englisch. Gib nur die Übersetzung aus, ohne Einleitung.\n\nText:\n${t}`,{modelTier:"quick"});
     const out=(r&&r.text||"").trim();if(out){DE[t]=out;store.set("tft19-de",DE)}}
-  catch(e){toast(e&&e.code==="rate_limited"?"Gerade zu viele Anfragen, bitte kurz warten":"Übersetzung ging gerade nicht")}
+  catch(e){toast(e&&e.code==="rate_limited"?"Too many requests right now, please wait a moment":"Translation failed")}
   delete TRQ[t];renderSide();if(st.view==="augs")renderAugs()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(b){e.stopPropagation();translate(b.dataset.tr)}},true);
 
 const AUGS=DATA.augs||[];const AUGMAP={};AUGS.forEach(a=>AUGMAP[a.n]=a);
-const RAR_DE={Silver:"Silber",Gold:"Gold",Prismatic:"Prismatisch"};
+const RAR_DE={Silver:"Silver",Gold:"Gold",Prismatic:"Prismatic"};
 const lateBoard=c=>{for(const l of ["9","8","10","7"]){if((c.opts[l]||[]).length)return c.opts[l][0].u}return c.core};
 const activeTraits=names=>traitTiers(traitCountsOf(names.map(n=>({n,s:1})))).filter(x=>x.lvl).map(x=>x.t);
-const statLine=s=>s?`<div class="statrow"><div class="stat"><b>${num(s.avg)}</b><small>Ø Platz</small></div><div class="stat"><b>${pct(s.top4)}</b><small>Top 4</small></div><div class="stat"><b>${pct(s.win)}</b><small>Win Rate</small></div><div class="stat"><b>${s.freq!=null?pct(s.freq):s.n.toLocaleString("de-DE")}</b><small>${s.freq!=null?"der Boards":"Spiele"}</small></div></div>`:"";
+const statLine=s=>s?`<div class="statrow"><div class="stat"><b>${num(s.avg)}</b><small>Avg place</small></div><div class="stat"><b>${pct(s.top4)}</b><small>Top 4</small></div><div class="stat"><b>${pct(s.win)}</b><small>Win Rate</small></div><div class="stat"><b>${s.freq!=null?pct(s.freq):s.n.toLocaleString("en-GB")}</b><small>${s.freq!=null?"of boards":"Games"}</small></div></div>`:"";
 function roleIn(c,n){return c.carry&&c.carry.includes(n)?"carry":c.tank&&c.tank.includes(n)?"tank":""}
 const roleTag=r=>r==="carry"?'<span class="role carry">Carry</span>':r==="tank"?'<span class="role tank">Tank</span>':"";
 function compsWithUnit(n){
@@ -972,7 +972,7 @@ function compsForAug(a){
   const list=COMPS.filter(c=>{const lb=lateBoard(c);const tr=activeTraits(lb);return a.t.some(t=>tr.includes(t))||(a.h.length&&lb.includes(a.h[0]))}).sort((x,y)=>x.avg-y.avg);
   return {real:false,list:list.map(c=>({c}))};
 }
-const compRow=(c,extra="")=>`<button class="crow" data-gocomp="${c.id}"><span class="tier ${c.tier}" style="min-width:24px;height:24px;font-size:14px">${c.tier}</span><span><span class="nm">${esc(c.name)}</span>${extra}<span class="sub" style="display:block">${esc(STYLE_LABEL(c.style))}</span></span><span class="av">${num(c.avg)}<small>Ø Platz</small></span></button>`;
+const compRow=(c,extra="")=>`<button class="crow" data-gocomp="${c.id}"><span class="tier ${c.tier}" style="min-width:24px;height:24px;font-size:14px">${c.tier}</span><span><span class="nm">${esc(c.name)}</span>${extra}<span class="sub" style="display:block">${esc(STYLE_LABEL(c.style))}</span></span><span class="av">${num(c.avg)}<small>Avg place</small></span></button>`;
 
 function champDetail(n){
   const u=U[n];if(!u)return "";
@@ -982,27 +982,27 @@ function champDetail(n){
   return `<div class="panel sbox">
     <div class="chead">${tile(n)}<div><h3>${esc(n)}</h3><small>${u.c} Gold${u.role?" · "+esc(u.role.label):""}</small></div></div>
     <div class="tchips">${u.t.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div>
-    ${u.l?`<div class="unlocktxt">Freischalten: ${esc(u.u||"muss freigeschaltet werden")}</div>`:""}
-    ${u.st?`<div class="lbl">Stats (Live Ranked, letzte 3 Tage) ${trendHtml(u.st.tr)}</div>${statLine(u.st)}`:""}
-    ${u.ab?`<div class="abil"><b>${esc(u.ab)}</b>${esc(u.abdde||de(u.abd||""))}</div>${u.abdde?"":trBtn(u.abd)}`:""}
-    ${best.length?`<div class="lbl">Beste Items</div><div class="ilist">${best.map(i=>`<span>${itemBadge(i)}${esc(i)}</span>`).join("")}</div>`:""}
-    <div class="lbl">Comps mit ${esc(n)} (${comps.length})</div>
-    <div class="clist">${comps.slice(0,10).map(c=>compRow(c,roleTag(roleIn(c,n)))).join("")||'<span class="muted" style="font-size:12.5px">In keiner der aktuellen Comps.</span>'}</div>
-    ${heroAugs.length||trAugs.length?`<div class="lbl">Passende Augments</div><div class="augrows">${[...heroAugs,...trAugs].map(a=>`<button class="augrow" data-goaug="${esc(a.n)}"><span><b style="font-size:13px">${esc(a.n)}</b> <span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span><span class="ad" style="display:block">${esc(a.c.join(", "))}</span></span>${a.st?`<span class="av">${num(a.st.avg)}</span>`:""}</button>`).join("")}</div>`:""}
-    <button class="btn" data-addb="${esc(n)}">Im Builder aufs Board setzen</button>
+    ${u.l?`<div class="unlocktxt">Unlock: ${esc(u.u||"must be unlocked")}</div>`:""}
+    ${u.st?`<div class="lbl">Stats (Live Ranked, last 3 days) ${trendHtml(u.st.tr)}</div>${statLine(u.st)}`:""}
+    ${u.ab?`<div class="abil"><b>${esc(u.ab)}</b>${esc(u.abd||"")}</div>`:""}
+    ${best.length?`<div class="lbl">Best items</div><div class="ilist">${best.map(i=>`<span>${itemBadge(i)}${esc(i)}</span>`).join("")}</div>`:""}
+    <div class="lbl">Comps with ${esc(n)} (${comps.length})</div>
+    <div class="clist">${comps.slice(0,10).map(c=>compRow(c,roleTag(roleIn(c,n)))).join("")||'<span class="muted" style="font-size:12.5px">Not in any of the current comps.</span>'}</div>
+    ${heroAugs.length||trAugs.length?`<div class="lbl">Matching augments</div><div class="augrows">${[...heroAugs,...trAugs].map(a=>`<button class="augrow" data-goaug="${esc(a.n)}"><span><b style="font-size:13px">${esc(a.n)}</b> <span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span><span class="ad" style="display:block">${esc(a.c.join(", "))}</span></span>${a.st?`<span class="av">${num(a.st.avg)}</span>`:""}</button>`).join("")}</div>`:""}
+    <button class="btn" data-addb="${esc(n)}">Put on the board in the Builder</button>
   </div>`;
 }
 function augDetail(a){
   const r=compsForAug(a);
   return `<div class="panel sbox">
-    <div><h3>${esc(a.n)}</h3><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span>${a.c.map(c=>`<span class="tchip">${esc(c)}</span>`).join("")}${a.rd.length?`<span class="muted" style="font-size:12px">Runde ${esc(a.rd.join(", "))}</span>`:""}</div></div>
-    <div class="abil">${esc(de(a.d)||"Keine Beschreibung.")}</div>${trBtn(a.d)}
+    <div><h3>${esc(a.n)}</h3><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span>${a.c.map(c=>`<span class="tchip">${esc(c)}</span>`).join("")}${a.rd.length?`<span class="muted" style="font-size:12px">Round ${esc(a.rd.join(", "))}</span>`:""}</div></div>
+    <div class="abil">${esc(de(a.d)||"No description.")}</div>${trBtn(a.d)}
     ${a.t.length?`<div class="lbl">Trait</div><div class="tchips">${a.t.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div>`:""}
     ${a.h.length?`<div class="lbl">Champion</div><button class="crow" data-champ="${esc(a.h[0])}" style="grid-template-columns:auto 1fr">${tile(a.h[0])}<span class="nm">${esc(a.h[0])}</span></button>`:""}
     <div class="lbl">Platzierung</div>
-    ${a.st?statLine(a.st):`<div class="notebox">Für dieses Augment gibt es noch keine Platzierungen. Sobald Daten da sind, erscheinen sie hier automatisch.</div>`}
-    <div class="lbl">${r.real?"Beste Comps mit diesem Augment":"Passende Comps (über Trait oder Champion)"}</div>
-    <div class="clist">${r.list.slice(0,10).map(x=>compRow(x.c,x.s?` <span class="muted" style="font-size:11.5px">· mit Augment Ø ${num(x.s.avg)}</span>`:"")).join("")||'<span class="muted" style="font-size:12.5px">Passt zu keiner bestimmten Comp, ist eher allgemein nutzbar.</span>'}</div>
+    ${a.st?statLine(a.st):`<div class="notebox">No placements for this augment yet. They show up here automatically once there is data.</div>`}
+    <div class="lbl">${r.real?"Best comps with this augment":"Matching comps (via trait or champion)"}</div>
+    <div class="clist">${r.list.slice(0,10).map(x=>compRow(x.c,x.s?` <span class="muted" style="font-size:11.5px">· with augment avg ${num(x.s.avg)}</span>`:"")).join("")||'<span class="muted" style="font-size:12.5px">Doesn’t fit a specific comp, it’s more of a general pick.</span>'}</div>
   </div>`;
 }
 
@@ -1010,8 +1010,8 @@ function augDetail(a){
 const side={cost:0,q:""};
 function sidePicker(){
   return `<div class="panel sbox"><h3>Champions</h3>
-    <input class="inp" id="s-q" placeholder="Champion oder Trait suchen" aria-label="Champion suchen" value="${esc(side.q)}">
-    <div class="frow" id="s-cost">${[0,1,2,3,4,5,7].map(c=>`<button class="chip" data-scost="${c}" aria-pressed="${c===side.cost}">${c?c:"Alle"}</button>`).join("")}</div>
+    <input class="inp" id="s-q" placeholder="Search champion or trait" aria-label="Search champion" value="${esc(side.q)}">
+    <div class="frow" id="s-cost">${[0,1,2,3,4,5,7].map(c=>`<button class="chip" data-scost="${c}" aria-pressed="${c===side.cost}">${c?c:"All"}</button>`).join("")}</div>
     <div class="sgrid" id="s-grid"></div></div>`;
 }
 function renderSideGrid(){
@@ -1021,21 +1021,21 @@ function renderSideGrid(){
 }
 function renderSide(){if(typeof syncHash==="function")syncHash();
   const s=$("#side");
-  if(st.view==="augs"){const a=AUGMAP[st.aug]||null;s.innerHTML=a?augDetail(a):`<div class="panel sbox"><h3>Augment wählen</h3><p class="muted" style="margin:0;font-size:13px">Klick links auf ein Augment, dann siehst du hier Beschreibung, Platzierung und passende Comps.</p></div>`;return}
+  if(st.view==="augs"){const a=AUGMAP[st.aug]||null;s.innerHTML=a?augDetail(a):`<div class="panel sbox"><h3>Pick an augment</h3><p class="muted" style="margin:0;font-size:13px">Click an augment on the left to see its description, placement and matching comps here.</p></div>`;return}
   const det=st.champ?champDetail(st.champ):"";
-  if(st.view==="champs"){s.innerHTML=det||`<div class="panel sbox"><h3>Champion wählen</h3><p class="muted" style="margin:0;font-size:13px">Klick links auf einen Champion für Stats, Fähigkeit, beste Items, Comps und passende Augments.</p></div>`;return}
-  s.innerHTML=(DRAWER.has(st.view)?'<button class="btn small sclose" data-sclose>Schließen ✕</button>':"")+det+sidePicker();renderSideGrid();
+  if(st.view==="champs"){s.innerHTML=det||`<div class="panel sbox"><h3>Pick a champion</h3><p class="muted" style="margin:0;font-size:13px">Click a champion on the left for stats, ability, best items, comps and matching augments.</p></div>`;return}
+  s.innerHTML=(DRAWER.has(st.view)?'<button class="btn small sclose" data-sclose>Close ✕</button>':"")+det+sidePicker();renderSideGrid();
 }
 $("#side").addEventListener("input",e=>{if(e.target.id==="s-q"){side.q=e.target.value;renderSideGrid()}});
 $("#side").addEventListener("click",e=>{if(e.target.closest("[data-sclose]")){openSide(false);return}const c=e.target.closest("[data-scost]");if(c){side.cost=+c.dataset.scost;document.querySelectorAll("#s-cost .chip").forEach(b=>b.setAttribute("aria-pressed",b===c));renderSideGrid()}});
 
-/* Champions-Ansicht */
+/* Champions-View */
 const chf={cost:0,role:"alle",q:"",trait:"",sort:"avg"};
 $("#ch-trait").innerHTML+=[...new Set(UL.flatMap(u=>u.t))].sort((a,b)=>a.localeCompare(b)).map(t=>`<option>${esc(t)}</option>`).join("");
 function renderChamps(){
-  chipRow("#ch-cost",[[0,"Alle"],[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[7,"7"]].map(([v,l])=>[String(v),l]),String(chf.cost),"chcost");
-  chipRow("#ch-role",[["alle","Alle"],["carry","Schaden"],["tank","Tank"],["unlock","Nur Unlocks"]],chf.role,"chrole");
-  chipRow("#ch-sort",[["avg","Ø Platz"],["freq","Beliebtheit"],["cost","Kosten"],["name","Name"]],chf.sort,"chsort");
+  chipRow("#ch-cost",[[0,"All"],[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[7,"7"]].map(([v,l])=>[String(v),l]),String(chf.cost),"chcost");
+  chipRow("#ch-role",[["alle","All"],["carry","Damage"],["tank","Tank"],["unlock","Unlocks only"]],chf.role,"chrole");
+  chipRow("#ch-sort",[["avg","Avg place"],["freq","Popularity"],["cost","Cost"],["name","Name"]],chf.sort,"chsort");
   const q=chf.q.toLowerCase();
   let list=UL.filter(u=>(!chf.cost||u.c===chf.cost)&&(!chf.trait||u.t.includes(chf.trait))&&(!q||u.n.toLowerCase().includes(q)||u.t.some(t=>t.toLowerCase().includes(q)))
     &&(chf.role==="alle"||(chf.role==="tank"&&u.role&&u.role.tank)||(chf.role==="carry"&&u.role&&!u.role.tank)||(chf.role==="unlock"&&u.l)));
@@ -1051,17 +1051,17 @@ $("#view-champs").addEventListener("click",e=>{const t=e.target.closest("[data-c
 $("#ch-search").oninput=e=>{chf.q=e.target.value;renderChamps()};
 $("#ch-trait").onchange=e=>{chf.trait=e.target.value;renderChamps()};
 
-/* Augments-Ansicht */
+/* Augments-View */
 const auf={rar:"alle",cat:"alle",q:""};
 const AUGCATS=[...new Set(AUGS.flatMap(a=>a.c))].sort((a,b)=>a.localeCompare(b));
 function renderAugs(){if(typeof syncHash==="function")syncHash();
-  $("#aug-intro").textContent=`Alle ${AUGS.length} Augments aus Set 19. ${DATA.augstats?"Mit Platzierungen von MetaTFT.":"MetaTFT liefert gerade keine Augment-Platzierungen. Sie erscheinen hier automatisch, sobald es Daten gibt. Bis dahin siehst du, welche Comps über Trait oder Champion zum Augment passen."} Die Beschreibungen stammen aus den offiziellen Set-Daten und sind auf Englisch. Klick ein Augment an und dann „Auf Deutsch übersetzen“, die Übersetzung bleibt in deinem Browser gespeichert.`;
-  chipRow("#au-rar",[["alle","Alle"],["Silver","Silber"],["Gold","Gold"],["Prismatic","Prismatisch"]],auf.rar,"aurar");
-  chipRow("#au-cat",[["alle","Alle"],...AUGCATS.map(c=>[c,c])],auf.cat,"aucat");
+  $("#aug-intro").textContent=`All ${AUGS.length} augments from set 19. ${DATA.augstats?"With placements from MetaTFT.":"MetaTFT currently has no augment placements. They appear here automatically once there is data. Until then you see which comps fit the augment through a trait or champion."} Descriptions come from the official set data.`;
+  chipRow("#au-rar",[["alle","All"],["Silver","Silver"],["Gold","Gold"],["Prismatic","Prismatic"]],auf.rar,"aurar");
+  chipRow("#au-cat",[["alle","All"],...AUGCATS.map(c=>[c,c])],auf.cat,"aucat");
   const q=auf.q.toLowerCase();
   let list=AUGS.filter(a=>(auf.rar==="alle"||a.r===auf.rar)&&(auf.cat==="alle"||a.c.includes(auf.cat))&&(!q||a.n.toLowerCase().includes(q)||a.d.toLowerCase().includes(q)||a.t.some(t=>t.toLowerCase().includes(q))||a.h.some(h=>h.toLowerCase().includes(q))));
   if(DATA.augstats)list.sort((x,y)=>(x.st?x.st.avg:9)-(y.st?y.st.avg:9));
-  $("#auglist").innerHTML=list.map(a=>`<button class="aug" data-goaug="${esc(a.n)}" aria-pressed="${st.aug===a.n}"><span class="an"><span>${esc(a.n)}</span><span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span></span><span class="ad">${esc(de(a.d))}</span><span class="am"><span>${esc(a.c.join(" · "))}</span>${a.t.length?`<span>Trait: ${esc(a.t.join(", "))}</span>`:""}${a.h.length?`<span>Champion: ${esc(a.h[0])}</span>`:""}${a.st?`<span>Ø ${num(a.st.avg)}</span>`:""}</span></button>`).join("")||`<div class="empty">Kein Augment gefunden.</div>`;
+  $("#auglist").innerHTML=list.map(a=>`<button class="aug" data-goaug="${esc(a.n)}" aria-pressed="${st.aug===a.n}"><span class="an"><span>${esc(a.n)}</span><span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span></span><span class="ad">${esc(de(a.d))}</span><span class="am"><span>${esc(a.c.join(" · "))}</span>${a.t.length?`<span>Trait: ${esc(a.t.join(", "))}</span>`:""}${a.h.length?`<span>Champion: ${esc(a.h[0])}</span>`:""}${a.st?`<span>avg ${num(a.st.avg)}</span>`:""}</span></button>`).join("")||`<div class="empty">No augment found.</div>`;
 }
 $("#view-augs").addEventListener("click",e=>{const t=e.target.closest("[data-aurar],[data-aucat]");if(!t)return;if(t.dataset.aurar)auf.rar=t.dataset.aurar;if(t.dataset.aucat)auf.cat=t.dataset.aucat;renderAugs()});
 $("#au-search").oninput=e=>{auf.q=e.target.value;renderAugs()};
@@ -1076,9 +1076,9 @@ document.addEventListener("click",e=>{
 
 /* ---------- Early / Mid / Late ---------- */
 const INTRO={
- early:"Die besten Boards für den Spielstart. Wähl dein Level, dann siehst du, welche Units du stellen solltest, wie oft das Board seine Runden gewinnt und in welche Comp es führt. Dazu die Items, die du früh für den späteren Carry baust.",
- mid:"Die besten Boards für Stage 4. Hier entscheidet sich, ob du rerollst oder weiter levelst. Items und Positionen sind direkt eingezeichnet.",
- late:"Die stärksten fertigen Boards für das Endgame, mit Positionierung, Sternen und den besten Items pro Unit."};
+ early:"The best boards for the early game. Pick your level to see which units to field, how often the board wins its rounds and which comp it leads into. Plus the items to slam early for your later carry.",
+ mid:"The best boards for stage 4. This is where you decide whether to reroll or keep leveling. Items and positions are drawn right in.",
+ late:"The strongest finished boards for the endgame, with positioning, stars and the best items per unit."};
 function renderPhase(){
   const ph=st.phase,lvs=PH[ph].lv;if(!lvs.includes(st.lvl))st.lvl=lvs[0];
   $("#phase-intro").textContent=INTRO[ph];
@@ -1095,11 +1095,11 @@ function renderPhase(){
       <div class="boardwrap-s">${miniBoard(o.u,c,{withItems:!isEarly,stars:false})}</div>
       <div class="info"><div class="urow" style="--s:34px;gap:12px 6px">${o.u.map(n=>ucell(n,{})).join("")}</div>
         <div class="tchips">${traitChips(o.u.map(n=>({n,s:1})))}</div>
-        <div class="to">Führt zu <button data-goto="${c.id}" data-lvl="${st.lvl}" data-i="${i}">${esc(c.name)}</button> <span class="tier ${c.tier}" style="display:inline-grid;min-width:20px;height:20px;font-size:13px;vertical-align:middle">${c.tier}</span> <span class="muted">· ${esc(STYLE_LABEL(c.style))}</span></div>
-        ${isEarly&&carries.length?`<div class="prio">Items früh bauen für: ${carries.map(([u,x])=>`<span><b>${esc(u)}</b> ${x.i.map(itemBadge).join("")}</span>`).join(" ")}</div>`:""}
+        <div class="to">Leads to <button data-goto="${c.id}" data-lvl="${st.lvl}" data-i="${i}">${esc(c.name)}</button> <span class="tier ${c.tier}" style="display:inline-grid;min-width:20px;height:20px;font-size:13px;vertical-align:middle">${c.tier}</span> <span class="muted">· ${esc(STYLE_LABEL(c.style))}</span></div>
+        ${isEarly&&carries.length?`<div class="prio">Slam items early for: ${carries.map(([u,x])=>`<span><b>${esc(u)}</b> ${x.i.map(itemBadge).join("")}</span>`).join(" ")}</div>`:""}
       </div>
-      <div class="acts"><div class="nums"><div><b>${num(o.avg)}</b><small>Ø Platz</small></div>${o.win!=null?`<div><b>${pct(o.win)}</b><small>Runden gew.</small></div>`:""}<div><b>${o.n.toLocaleString("de-DE")}</b><small>Spiele</small></div></div>
-      <button class="btn small" data-build="${c.id}" data-lvl="${st.lvl}" data-i="${i}">Im Builder öffnen</button></div></div>`}).join("")||`<div class="empty panel">Für diese Filter gibt es auf Level ${st.lvl} noch keine Boards mit genug Spielen.</div>`;
+      <div class="acts"><div class="nums"><div><b>${num(o.avg)}</b><small>Avg place</small></div>${o.win!=null?`<div><b>${pct(o.win)}</b><small>Rounds won</small></div>`:""}<div><b>${o.n.toLocaleString("en-GB")}</b><small>Games</small></div></div>
+      <button class="btn small" data-build="${c.id}" data-lvl="${st.lvl}" data-i="${i}">Open in Builder</button></div></div>`}).join("")||`<div class="empty panel">For these filters at level there are ${st.lvl} no boards with enough games yet.</div>`;
 }
 $("#view-phase").addEventListener("click",e=>{
   const t=e.target.closest("[data-plvl],[data-ptier],[data-pstyle],[data-goto],[data-build]");if(!t)return;
@@ -1124,9 +1124,9 @@ function loadBoard(names,comp,label,withItems=true){
 function renderTraits(){
   const list=traitTiers(traitCountsOf(Object.values(board)));const cnt={};list.forEach(x=>cnt[x.t]=1);
   const row=x=>`<button class="tr ${x.lvl?"b"+x.rank:"off"}${poolTrait===x.t?" pick":""}" data-trait="${esc(x.t)}" aria-pressed="${poolTrait===x.t}"><span class="cnt">${x.n}</span><div><div class="tn">${esc(x.t)}${TNOTE[x.t]?` <span class="muted" style="font-weight:400;font-size:11px">(${TNOTE[x.t]})</span>`:""}</div><div class="bp">${x.bp.map((b,i)=>i+1===x.lvl?`<b>${b}</b>`:b).join(" / ")}</div></div></button>`;
-  $("#traits").innerHTML=`<div class="thead"><h3>Traits</h3>${poolTrait?`<button class="btn small" data-clear="1">Auswahl aufheben</button>`:""}</div>`+
-    (list.length?list.map(row).join(""):`<p class="muted" style="font-size:13px;margin:0">Setz Units aufs Board, dann siehst du hier deine Traits.</p>`)+
-    `<div class="tsub">Alle Traits</div><div class="tall">${ALLTRAITS.filter(t=>!cnt[t]).map(t=>`<button class="tchip pickable${poolTrait===t?" on":""}" data-trait="${esc(t)}" aria-pressed="${poolTrait===t}">${esc(t)}</button>`).join("")}</div>`;
+  $("#traits").innerHTML=`<div class="thead"><h3>Traits</h3>${poolTrait?`<button class="btn small" data-clear="1">Clear selection</button>`:""}</div>`+
+    (list.length?list.map(row).join(""):`<p class="muted" style="font-size:13px;margin:0">Put units on the board to see your traits here.</p>`)+
+    `<div class="tsub">All traits</div><div class="tall">${ALLTRAITS.filter(t=>!cnt[t]).map(t=>`<button class="tchip pickable${poolTrait===t?" on":""}" data-trait="${esc(t)}" aria-pressed="${poolTrait===t}">${esc(t)}</button>`).join("")}</div>`;
 }
 function pickTrait(t){poolTrait=poolTrait===t?"":t;$("#ptrait").value=poolTrait;renderTraits();renderPool();renderBoard(true)}
 $("#traits").addEventListener("click",e=>{const b=e.target.closest("[data-trait],[data-clear]");if(b)pickTrait(b.dataset.clear?poolTrait:b.dataset.trait)});
@@ -1141,22 +1141,22 @@ function renderBoard(only){
 function renderEditor(){
   const b=sel&&board[sel];const saved=store.get("tft19-saved",[]);
   let h=`<h3>Unit</h3>`;
-  if(!b)h+=`<p class="muted" style="font-size:13px;margin:0">Klick auf eine Unit im Board, um Sterne und Items einzustellen.</p>`;
+  if(!b)h+=`<p class="muted" style="font-size:13px;margin:0">Click a unit on the board to set stars and items.</p>`;
   else{const u=U[b.n];const best=BEST[b.n]||[];
     h+=`<div class="ehead">${tile(b.n,{stars:b.s})}<div><b>${esc(b.n)}</b><small>${u.c} Gold</small><small>${esc(u.t.join(", "))}</small></div></div>
-    ${u.l?`<div class="unlocktxt">Unlock: ${esc(u.u||"muss freigeschaltet werden")}</div>`:""}
-    <div class="seg" role="group" aria-label="Sterne">${[1,2,3].map(s=>`<button data-star="${s}" aria-pressed="${b.s===s}">${"★".repeat(s)}</button>`).join("")}</div>
-    <div class="slots">${[0,1,2].map(i=>`<select data-slot="${i}" aria-label="Item ${i+1}"><option value="">Item ${i+1}: leer</option>${ITEMS.map(n=>`<option${b.i[i]&&ikey(b.i[i])===ikey(n)?" selected":""}>${esc(n)}</option>`).join("")}</select>`).join("")}</div>
-    ${best.length?`<div class="prio">Beste Items: ${best.map(itemBadge).join("")} <button class="btn small" id="ebest">Einsetzen</button></div>`:""}
-    <button class="btn" id="eremove">Vom Board nehmen</button>`}
-  h+=`<h3 style="margin-top:8px">Comps laden</h3><div class="saved">${COMPS.slice(0,12).map(c=>`<div><span><span class="tier ${c.tier}" style="display:inline-grid;min-width:18px;height:18px;font-size:12px;margin-right:6px">${c.tier}</span>${esc(c.name)}</span><button class="btn small" data-load="${c.id}">Laden</button></div>`).join("")}</div>`;
-  if(saved.length)h+=`<h3 style="margin-top:8px">Gespeichert</h3><div class="saved">${saved.map((s,i)=>`<div><span>${esc(s.name)}</span><button class="btn small" data-own="${i}">Laden</button><button class="btn small" data-del="${i}" aria-label="${esc(s.name)} löschen">×</button></div>`).join("")}</div>`;
+    ${u.l?`<div class="unlocktxt">Unlock: ${esc(u.u||"must be unlocked")}</div>`:""}
+    <div class="seg" role="group" aria-label="stars">${[1,2,3].map(s=>`<button data-star="${s}" aria-pressed="${b.s===s}">${"★".repeat(s)}</button>`).join("")}</div>
+    <div class="slots">${[0,1,2].map(i=>`<select data-slot="${i}" aria-label="Item ${i+1}"><option value="">Item ${i+1}: empty</option>${ITEMS.map(n=>`<option${b.i[i]&&ikey(b.i[i])===ikey(n)?" selected":""}>${esc(n)}</option>`).join("")}</select>`).join("")}</div>
+    ${best.length?`<div class="prio">Best items: ${best.map(itemBadge).join("")} <button class="btn small" id="ebest">Apply</button></div>`:""}
+    <button class="btn" id="eremove">Remove from board</button>`}
+  h+=`<h3 style="margin-top:8px">Load comps</h3><div class="saved">${COMPS.slice(0,12).map(c=>`<div><span><span class="tier ${c.tier}" style="display:inline-grid;min-width:18px;height:18px;font-size:12px;margin-right:6px">${c.tier}</span>${esc(c.name)}</span><button class="btn small" data-load="${c.id}">Laden</button></div>`).join("")}</div>`;
+  if(saved.length)h+=`<h3 style="margin-top:8px">Gespeichert</h3><div class="saved">${saved.map((s,i)=>`<div><span>${esc(s.name)}</span><button class="btn small" data-own="${i}">Laden</button><button class="btn small" data-del="${i}" aria-label="Delete ${esc(s.name)}">×</button></div>`).join("")}</div>`;
   $("#editor").innerHTML=h;
 }
 function placeOne(name,key){
   if(!key){const used=new Set(Object.values(board).map(b=>b.n));const want=(()=>{for(const c of COMPS){if(c.pos[name]&&c.core.includes(name))return c.pos[name]}const u=U[name];return u.t.some(t=>FRONT.has(t))?[0,3]:[3,3]})();
     let best=null,bd=99;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(board[r+"-"+c])continue;const d=Math.abs(r-want[0])*2.2+Math.abs(c-want[1]);if(d<bd){bd=d;best=r+"-"+c}}key=best}
-  if(!key){toast("Board ist voll");return}
+  if(!key){toast("Board is full");return}
   board[key]={n:name,s:1,i:[]};sel=key;renderBoard();
 }
 $("#board").addEventListener("click",e=>{const h=e.target.closest(".hex");if(!h)return;const k=h.dataset.k;
@@ -1176,18 +1176,18 @@ $("#editor").addEventListener("click",e=>{const t=e.target;
   else if(t.dataset.del){const s=store.get("tft19-saved",[]);s.splice(+t.dataset.del,1);store.set("tft19-saved",s);renderEditor()}});
 $("#editor").addEventListener("change",e=>{const t=e.target;if(t.dataset.slot&&sel){const i=board[sel].i.slice();i[+t.dataset.slot]=t.value;board[sel].i=i.filter(Boolean);renderBoard()}});
 $("#bclear").onclick=()=>{board={};sel=null;$("#bname").value="";renderBoard()};
-$("#bitems").onclick=()=>{Object.values(board).forEach(b=>{if(!b.i.length&&BEST[b.n])b.i=BEST[b.n].slice()});renderBoard();toast("Beste Items bei allen Units ohne Items eingesetzt")};
-$("#bsave").onclick=()=>{const name=$("#bname").value.trim()||"Meine Comp "+new Date().toLocaleDateString("de-DE");const s=store.get("tft19-saved",[]);s.push({name,board});toast(store.set("tft19-saved",s)?"Gespeichert":"Speichern geht in diesem Browser nicht");renderEditor()};
+$("#bitems").onclick=()=>{Object.values(board).forEach(b=>{if(!b.i.length&&BEST[b.n])b.i=BEST[b.n].slice()});renderBoard();toast("Best items applied to all units without items")};
+$("#bsave").onclick=()=>{const name=$("#bname").value.trim()||"My comp "+new Date().toLocaleDateString("en-GB");const s=store.get("tft19-saved",[]);s.push({name,board});toast(store.set("tft19-saved",s)?"Gespeichert":"Saving doesn’t work in this browser");renderEditor()};
 $("#bcopy").onclick=async()=>{const txt=($("#bname").value||"Comp")+"\n"+Object.values(board).map(b=>`${b.n} ${"★".repeat(b.s)}${b.i.length?" ("+b.i.join(", ")+")":""}`).join("\n")+"\nTraits: "+traitTiers(traitCountsOf(Object.values(board))).filter(x=>x.lvl).map(x=>x.n+" "+x.t).join(", ");
-  try{await navigator.clipboard.writeText(txt);toast("In die Zwischenablage kopiert")}catch(e){toast("Kopieren ging nicht")}};
-$("#pcost").innerHTML=[0,1,2,3,4,5,7].map(c=>`<button class="chip" data-cost="${c}" aria-pressed="${c===0}">${c?c+" Gold":"Alle"}</button>`).join(" ");
+  try{await navigator.clipboard.writeText(txt);toast("Copied to clipboard")}catch(e){toast("Copy failed")}};
+$("#pcost").innerHTML=[0,1,2,3,4,5,7].map(c=>`<button class="chip" data-cost="${c}" aria-pressed="${c===0}">${c?c+" Gold":"All"}</button>`).join(" ");
 $("#ptrait").innerHTML+=ALLTRAITS.map(t=>`<option>${esc(t)}</option>`).join("");
 const POOL_ORDER=()=>UL.slice().sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n)).map(u=>u.n);
 function renderPool(){
   const q=poolSearch.toLowerCase();
   let list=UL.filter(u=>(!poolCost||u.c===poolCost)&&(!q||u.n.toLowerCase().includes(q))).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
   if(poolTrait)list.sort((a,b)=>(b.t.includes(poolTrait))-(a.t.includes(poolTrait))||a.c-b.c||a.n.localeCompare(b.n));
-  $("#pgrid").innerHTML=list.map(u=>`<button class="ucell${poolTrait&&!u.t.includes(poolTrait)?" dim":""}" draggable="true" data-unit="${esc(u.n)}" aria-label="${esc(u.n)} aufs Board">${tile(u.n)}<div class="unitcap">${esc(u.n)}</div></button>`).join("")||`<p class="muted">Keine Unit gefunden.</p>`;
+  $("#pgrid").innerHTML=list.map(u=>`<button class="ucell${poolTrait&&!u.t.includes(poolTrait)?" dim":""}" draggable="true" data-unit="${esc(u.n)}" aria-label="${esc(u.n)} aufs Board">${tile(u.n)}<div class="unitcap">${esc(u.n)}</div></button>`).join("")||`<p class="muted">No unit found.</p>`;
 }
 $("#pcost").addEventListener("click",e=>{const b=e.target.closest("[data-cost]");if(!b)return;poolCost=+b.dataset.cost;$("#pcost").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPool()});
 $("#ptrait").onchange=e=>{poolTrait="";pickTrait(e.target.value)};
@@ -1204,7 +1204,7 @@ const itemFor=(a,b)=>Object.keys(RECIPES).find(it=>{const r=RK[ikey(it)];return 
 let OWN=store.get("tft19-own",{});
 const ownCount=c=>OWN[ikey(c)]||0;
 function compSel(id){
-  $(id).innerHTML=COMPONENTS.map(c=>{const n=ownCount(c);return `<div class="cs${n?" has":""}">${itemBadge(c)}<span class="nm">${esc(c)}</span><button data-cminus="${esc(c)}" aria-label="${esc(c)} weniger">−</button><b>${n}</b><button data-cplus="${esc(c)}" aria-label="${esc(c)} mehr">+</button></div>`}).join("");
+  $(id).innerHTML=COMPONENTS.map(c=>{const n=ownCount(c);return `<div class="cs${n?" has":""}">${itemBadge(c)}<span class="nm">${esc(c)}</span><button data-cminus="${esc(c)}" aria-label="${esc(c)} less">−</button><b>${n}</b><button data-cplus="${esc(c)}" aria-label="${esc(c)} more">+</button></div>`}).join("");
 }
 function onCompClick(e,after){const p=e.target.closest("[data-cplus]"),m=e.target.closest("[data-cminus]");if(!p&&!m)return;const c=(p||m).dataset[p?"cplus":"cminus"];const k=ikey(c);OWN[k]=Math.max(0,(OWN[k]||0)+(p?1:-1));store.set("tft19-own",OWN);after()}
 function buildable(own){const out=[];const keys=Object.keys(RECIPES);keys.forEach(it=>{const [a,b]=RK[ikey(it)];if(a===b?(own[a]||0)>=2:(own[a]||0)>=1&&(own[b]||0)>=1)out.push(it)});return out}
@@ -1215,9 +1215,9 @@ function renderItems(){
   compSel("#it-comps");
   const own={};COMPONENTS.forEach(c=>own[ikey(c)]=ownCount(c));
   const b=buildable(own).map(it=>({it,users:usersOf(it)})).sort((x,y)=>y.users.length-x.users.length);
-  $("#it-result").innerHTML=!Object.values(own).some(Boolean)?`<div class="notebox">Noch keine Komponenten ausgewählt.</div>`:!b.length?`<div class="notebox">Mit diesen Komponenten lässt sich noch kein fertiges Item bauen.</div>`:
+  $("#it-result").innerHTML=!Object.values(own).some(Boolean)?`<div class="notebox">No components selected yet.</div>`:!b.length?`<div class="notebox">These components can’t build a finished item yet.</div>`:
     `<div class="res">${b.map(x=>`<div class="panel rcard"><div style="display:flex;gap:10px;align-items:center"><span style="display:inline-block;transform:scale(1.7);margin:6px 8px">${itemBadge(x.it)}</span><div><b>${esc(x.it)}</b><div class="muted" style="font-size:12px">${RECIPES[x.it].map(esc).join(" + ")}</div></div></div>
-      <div class="lbl">Wer will das Item (${x.users.length})</div><div class="clist">${x.users.slice(0,6).map(y=>`<button class="crow" data-gocomp="${y.c.id}">${tile(y.u)}<span><span class="nm">${esc(y.u)}${roleTag(y.role)}</span><span class="sub" style="display:block">${esc(y.c.name)}</span></span><span class="av">${num(y.c.avg)}<small>Ø Comp</small></span></button>`).join("")||'<span class="muted" style="font-size:12.5px">Wird in den aktuellen Comps kaum gebaut.</span>'}</div></div>`).join("")}</div>`;
+      <div class="lbl">Who wants the item (${x.users.length})</div><div class="clist">${x.users.slice(0,6).map(y=>`<button class="crow" data-gocomp="${y.c.id}">${tile(y.u)}<span><span class="nm">${esc(y.u)}${roleTag(y.role)}</span><span class="sub" style="display:block">${esc(y.c.name)}</span></span><span class="av">${num(y.c.avg)}<small>Comp avg</small></span></button>`).join("")||'<span class="muted" style="font-size:12.5px">Rarely built in the current comps.</span>'}</div></div>`).join("")}</div>`;
   if(!$("#rtab").innerHTML){$("#rtab").innerHTML=`<tr><th></th>${COMPONENTS.map(c=>`<th title="${esc(c)}">${itemBadge(c)}</th>`).join("")}</tr>`+COMPONENTS.map(a=>`<tr><th style="text-align:left">${itemBadge(a)} ${esc(a)}</th>${COMPONENTS.map(b=>{const it=itemFor(a,b);return `<td>${it?itemBadge(it):""}</td>`}).join("")}</tr>`).join("")}
 }
 $("#it-comps").addEventListener("click",e=>onCompClick(e,renderItems));
@@ -1247,7 +1247,7 @@ function renderAssist(){
   compSel("#as-comps");
   const q=($("#as-uq").value||"").toLowerCase();
   $("#as-ugrid").innerHTML=UL.filter(u=>!q||u.n.toLowerCase().includes(q)).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n)).map(u=>`<button data-asu="${esc(u.n)}" data-unit="${esc(u.n)}" aria-pressed="${ASU.includes(u.n)}" title="${esc(u.n)}">${tile(u.n)}</button>`).join("");
-  $("#as-upicked").innerHTML=ASU.length?ASU.map(n=>`<button class="ucell" data-asu="${esc(n)}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center" title="Entfernen">${tile(n)}<div class="unitcap">${esc(n)} ✕</div></button>`).join(""):'<span class="muted" style="font-size:12.5px">Noch keine Units ausgewählt.</span>';
+  $("#as-upicked").innerHTML=ASU.length?ASU.map(n=>`<button class="ucell" data-asu="${esc(n)}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center" title="Entfernen">${tile(n)}<div class="unitcap">${esc(n)} ✕</div></button>`).join(""):'<span class="muted" style="font-size:12.5px">No units selected yet.</span>';
   if(!$("#as-augs").children.length){$("#auglistdl").innerHTML=AUGS.map(a=>`<option value="${esc(a.n)}">`).join("");
     $("#as-augs").innerHTML=[0,1,2].map(i=>`<div class="aug-in"><input class="inp" list="auglistdl" data-asa="${i}" placeholder="Augment ${i+1}" value="${esc(ASA[i]||"")}" aria-label="Augment ${i+1}"></div>`).join("")}
   const own={};COMPONENTS.forEach(c=>own[ikey(c)]=ownCount(c));
@@ -1258,24 +1258,24 @@ function renderAssist(){
   let augRec="";
   if(augs.length){
     const rows=augs.map(n=>{const a=AUGMAP[n];const fitTop=res.find(r=>r.augBest===n);let basis,score;
-      if(a.st){score=10-a.st.avg;basis=`Ø Platz ${num(a.st.avg)} insgesamt`}else if(fitTop){score=5-res.indexOf(fitTop);basis=`passt zu ${fitTop.c.name}`}else{score=a.c.includes("Items")?1.5:a.c.includes("Gold")?1.2:1;basis="passt zu keiner der Top-Comps, eher allgemein"}
+      if(a.st){score=10-a.st.avg;basis=`Avg place ${num(a.st.avg)} insgesamt`}else if(fitTop){score=5-res.indexOf(fitTop);basis=`fits ${fitTop.c.name}`}else{score=a.c.includes("Items")?1.5:a.c.includes("Gold")?1.2:1;basis="fits none of the top comps, more general"}
       return {a,score,basis}}).sort((x,y)=>y.score-x.score);
-    augRec=`<div class="panel sbox"><h3>Augment-Empfehlung</h3><div class="augrows">${rows.map((r,i)=>`<button class="augrow" data-goaug="${esc(r.a.n)}"><span><b style="font-size:14px">${i===0?"★ ":""}${esc(r.a.n)}</b> <span class="rar ${r.a.r}">${RAR_DE[r.a.r]||r.a.r}</span><span class="ad" style="display:block">${esc(r.basis)}</span></span></button>`).join("")}</div>${augs.some(n=>!AUGMAP[n].st)?'<p class="muted" style="font-size:12px;margin:0">Ohne Augment-Platzierungen bewertet der Assistent danach, wie gut das Augment zu den besten Comps für dich passt.</p>':""}</div>`;
+    augRec=`<div class="panel sbox"><h3>Augment-Empfehlung</h3><div class="augrows">${rows.map((r,i)=>`<button class="augrow" data-goaug="${esc(r.a.n)}"><span><b style="font-size:14px">${i===0?"★ ":""}${esc(r.a.n)}</b> <span class="rar ${r.a.r}">${RAR_DE[r.a.r]||r.a.r}</span><span class="ad" style="display:block">${esc(r.basis)}</span></span></button>`).join("")}</div>${augs.some(n=>!AUGMAP[n].st)?'<p class="muted" style="font-size:12px;margin:0">Without augment placements the assistant rates how well the augment fits the best comps for you.</p>':""}</div>`;
   }
-  $("#as-result").innerHTML=`${!anyInput?'<div class="notebox" style="margin-bottom:12px">Noch nichts eingetragen. Unten stehen die stärksten Comps allgemein. Trag Komponenten, Units oder Augments ein, dann passt der Assistent die Empfehlung an.</div>':""}
+  $("#as-result").innerHTML=`${!anyInput?'<div class="notebox" style="margin-bottom:12px">Nothing entered yet. Below are the strongest comps overall. Enter components, units or augments and the assistant adapts its recommendation.</div>':""}
   <div class="agrid" style="grid-template-columns:minmax(0,2fr) minmax(280px,1fr)"><div class="res">${top.map((r,i)=>{const c=r.c;return `<div class="panel rcard">
-    <div style="display:flex;align-items:center;gap:10px"><span class="rk">${i+1}</span><span class="tier ${c.tier}">${c.tier}</span><div style="flex:1"><b style="font-size:16px">${esc(c.name)}</b><div class="sty">${esc(STYLE_LABEL(c.style))} · Ø ${num(c.avg)}</div></div></div>
-    <div class="why">${r.need?`<span class="${r.used?"":"no"}">${r.used} von ${r.need} benötigten Komponenten für die Carry- und Tank-Items hast du schon</span>`:""}
-      <span class="${r.um.length?"":"no"}">${r.um.length?"Passende Units: "+r.um.map(esc).join(", "):"Keine deiner Units gehört zur Comp"}</span>
-      ${augs.length?`<span class="${r.augBest?"":"no"}">${r.augBest?"Augment passt: "+esc(r.augBest):"Keins der Augments passt direkt"}</span>`:""}</div>
-    ${r.now.length?`<div class="buildnow"><b>Jetzt bauen:</b>${r.now.map(x=>`<span>${itemBadge(x.item)} ${esc(x.item)} → ${esc(x.u)}</span>`).join("")}</div>`:""}
+    <div style="display:flex;align-items:center;gap:10px"><span class="rk">${i+1}</span><span class="tier ${c.tier}">${c.tier}</span><div style="flex:1"><b style="font-size:16px">${esc(c.name)}</b><div class="sty">${esc(STYLE_LABEL(c.style))} · avg ${num(c.avg)}</div></div></div>
+    <div class="why">${r.need?`<span class="${r.used?"":"no"}">${r.used} of ${r.need} of the components needed for the carry and tank items you already have</span>`:""}
+      <span class="${r.um.length?"":"no"}">${r.um.length?"Matching units: "+r.um.map(esc).join(", "):"None of your units belongs to the comp"}</span>
+      ${augs.length?`<span class="${r.augBest?"":"no"}">${r.augBest?"Augment fits: "+esc(r.augBest):"None of the augments fits directly"}</span>`:""}</div>
+    ${r.now.length?`<div class="buildnow"><b>Build now:</b>${r.now.map(x=>`<span>${itemBadge(x.item)} ${esc(x.item)} → ${esc(x.u)}</span>`).join("")}</div>`:""}
     <div class="roles" style="grid-template-columns:1fr">${(c.carry||[]).slice(0,1).map(u=>roleCard(c,u,"carry",0)).join("")}</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" data-gocomp="${c.id}">Comp ansehen</button><button class="btn small" data-asbuild="${c.id}">Im Builder öffnen</button></div></div>`}).join("")}
-    ${rest.length?`<div class="amore"><h3>Alle weiteren Comps, von besser nach schlechter</h3>${rest.map((r,j)=>{const c=r.c;const f=Math.round(100*(r.total-minT)/Math.max(maxT-minT,0.01));return `<div class="panel arow">
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" data-gocomp="${c.id}">View comp</button><button class="btn small" data-asbuild="${c.id}">Open in Builder</button></div></div>`}).join("")}
+    ${rest.length?`<div class="amore"><h3>All other comps, from better to worse</h3>${rest.map((r,j)=>{const c=r.c;const f=Math.round(100*(r.total-minT)/Math.max(maxT-minT,0.01));return `<div class="panel arow">
       <span class="rk">${j+4}</span><span class="tier ${c.tier}">${c.tier}</span>
-      <div style="min-width:0"><span class="an">${esc(c.name)}</span> <span class="sty" style="display:inline">${esc(STYLE_LABEL(c.style))} · Ø ${num(c.avg)}</span>
-        <div class="ai">${r.need?`<span class="${r.used?"":"no"}">${r.used}/${r.need} Komponenten</span>`:""}<span class="${r.um.length?"":"no"}">${r.um.length?r.um.length+" Units: "+r.um.map(esc).join(", "):"keine deiner Units"}</span>${augs.length&&r.augBest?`<span>Augment: ${esc(r.augBest)}</span>`:""}${r.now.length?`<span>Jetzt bauen: ${r.now.map(x=>esc(x.item)).join(", ")}</span>`:""}</div>
-        <div class="fitbar" title="Eignung im Vergleich"><i style="width:${Math.max(4,f)}%"></i></div></div>
+      <div style="min-width:0"><span class="an">${esc(c.name)}</span> <span class="sty" style="display:inline">${esc(STYLE_LABEL(c.style))} · avg ${num(c.avg)}</span>
+        <div class="ai">${r.need?`<span class="${r.used?"":"no"}">${r.used}/${r.need} components</span>`:""}<span class="${r.um.length?"":"no"}">${r.um.length?r.um.length+" Units: "+r.um.map(esc).join(", "):"none of your units"}</span>${augs.length&&r.augBest?`<span>Augment: ${esc(r.augBest)}</span>`:""}${r.now.length?`<span>Build now: ${r.now.map(x=>esc(x.item)).join(", ")}</span>`:""}</div>
+        <div class="fitbar" title="Fit compared"><i style="width:${Math.max(4,f)}%"></i></div></div>
       <div class="ab"><button class="btn small" data-gocomp="${c.id}">Ansehen</button><button class="btn small" data-asbuild="${c.id}">Builder</button></div></div>`}).join("")}</div>`:""}
   </div><div>${augRec}</div></div>`;
 }
@@ -1289,11 +1289,11 @@ $("#as-augs").addEventListener("change",e=>{const i=e.target.dataset.asa;if(i==n
 /* ---------- Unlocks ---------- */
 const ulf={cost:0,sort:"cost"};
 function renderUnlocks(){
-  chipRow("#ul-cost",[["0","Alle"],["1","1"],["2","2"],["3","3"],["4","4"],["5","5"],["7","7"]],String(ulf.cost),"ulcost");
-  chipRow("#ul-sort",[["cost","Kosten"],["avg","Ø Platz"],["lv","Mindest-Level"]],ulf.sort,"ulsort");
+  chipRow("#ul-cost",[["0","All"],["1","1"],["2","2"],["3","3"],["4","4"],["5","5"],["7","7"]],String(ulf.cost),"ulcost");
+  chipRow("#ul-sort",[["cost","Cost"],["avg","Avg place"],["lv","Mindest-Level"]],ulf.sort,"ulsort");
   let list=UL.filter(u=>u.l&&(!ulf.cost||u.c===ulf.cost));
   list.sort((a,b)=>ulf.sort==="avg"?((a.st?a.st.avg:9)-(b.st?b.st.avg:9)):ulf.sort==="lv"?((a.lv||0)-(b.lv||0)||a.c-b.c):(a.c-b.c||a.n.localeCompare(b.n)));
-  $("#ulist").innerHTML=list.map(u=>{const cs=compsWithUnit(u.n);return `<button class="ucard" data-champ="${esc(u.n)}">${tile(u.n)}<span><b>${esc(u.n)}</b> <span class="muted" style="font-size:12px">${u.c} Gold</span><div class="cond">${esc(u.u||"")}</div><div class="meta"><span>${u.lv?"ab Level "+u.lv:"kein Mindest-Level"}</span>${u.st?`<span>Ø ${num(u.st.avg)} · ${pct(u.st.top4)} Top 4</span>`:""}<span>${cs.length?"in "+cs.length+" Comps, z. B. "+esc(cs[0].name):"in keiner Top-Comp"}</span></div></span></button>`}).join("");
+  $("#ulist").innerHTML=list.map(u=>{const cs=compsWithUnit(u.n);return `<button class="ucard" data-champ="${esc(u.n)}">${tile(u.n)}<span><b>${esc(u.n)}</b> <span class="muted" style="font-size:12px">${u.c} Gold</span><div class="cond">${esc(u.u||"")}</div><div class="meta"><span>${u.lv?"from level "+u.lv:"no minimum level"}</span>${u.st?`<span>avg ${num(u.st.avg)} · ${pct(u.st.top4)} Top 4</span>`:""}<span>${cs.length?"in "+cs.length+" Comps, z. B. "+esc(cs[0].name):"in keiner Top-Comp"}</span></div></span></button>`}).join("");
 }
 $("#view-unlocks").addEventListener("click",e=>{const t=e.target.closest("[data-ulcost],[data-ulsort]");if(!t)return;if(t.dataset.ulcost!=null)ulf.cost=+t.dataset.ulcost;if(t.dataset.ulsort)ulf.sort=t.dataset.ulsort;renderUnlocks()});
 
@@ -1304,11 +1304,11 @@ function renderOverlay(){
   sel.innerHTML=ordered.map(c=>`<option value="${c.id}" ${c.id===cur?"selected":""}>${isFav(c)?"★ ":""}${esc(c.tier+" · "+c.name)}</option>`).join("");
   const c=COMPS.find(x=>x.id===sel.value)||COMPS[0];
   const lb=lateBoard(c);const e5=(c.early["5"]||[])[0]||(c.early["4"]||[])[0];const fit=augsForComp(c).list.slice(0,4);
-  $("#ov-body").innerHTML=`<div class="ovc"><div style="display:flex;gap:10px;align-items:center"><span class="tier ${c.tier}">${c.tier}</span><div><h2>${esc(c.name)}</h2><div class="sty">${esc(STYLE_LABEL(c.style))} · Ø ${num(c.avg)} · ${pct(c.top4)} Top 4</div></div></div>
+  $("#ov-body").innerHTML=`<div class="ovc"><div style="display:flex;gap:10px;align-items:center"><span class="tier ${c.tier}">${c.tier}</span><div><h2>${esc(c.name)}</h2><div class="sty">${esc(STYLE_LABEL(c.style))} · avg ${num(c.avg)} · ${pct(c.top4)} Top 4</div></div></div>
    <div class="roles">${(c.carry||[]).map((u,i)=>roleCard(c,u,"carry",i)).join("")}${(c.tank||[]).slice(0,1).map(u=>roleCard(c,u,"tank",0)).join("")}</div>
    <div class="panel sbox"><div class="lbl">Endboard</div>${miniBoard(lb,c,{withItems:true,stars:true})}</div>
    <div class="panel sbox"><div class="lbl">Leveln</div><div class="timeline">${c.lv.map(x=>`<div class="tl"><b>${x.l}</b>${esc(x.s)}</div>`).join("")}</div>
-   ${e5?`<div class="lbl">Früh spielen</div><div class="urow" style="--s:34px;gap:10px 6px">${e5.u.map(n=>ucell(n,{})).join("")}</div>`:""}
+   ${e5?`<div class="lbl">Play early</div><div class="urow" style="--s:34px;gap:10px 6px">${e5.u.map(n=>ucell(n,{})).join("")}</div>`:""}
    ${fit.length?`<div class="lbl">Augments</div><div style="font-size:12.5px">${fit.map(x=>esc(x.a.n)).join(" · ")}</div>`:""}</div></div>`;
 }
 $("#ov-comp").onchange=e=>{store.set("tft19-ov",e.target.value);renderOverlay()};
@@ -1320,15 +1320,15 @@ const rl=store.get("tft19-roll",{lvl:8,unit:"",goal:9,own:0,taken:0,gone:0,gold:
 function renderRoll(){
   const shop=UL.filter(u=>u.c<=5).sort((a,b)=>a.c-b.c||a.n.localeCompare(b.n));
   if(!rl.unit||!U[rl.unit]||U[rl.unit].c>5)rl.unit=(shop.find(u=>u.n==="Kobuko")||shop[0]).n;
-  $("#rl-form").innerHTML=`<label for="rl-lvl">Dein Level</label><select id="rl-lvl">${[3,4,5,6,7,8,9,10,11].map(l=>`<option ${l==rl.lvl?"selected":""}>${l}</option>`).join("")}</select>
-   <label for="rl-unit">Ziel-Unit</label><select id="rl-unit">${shop.map(u=>`<option ${u.n===rl.unit?"selected":""} value="${esc(u.n)}">${esc(u.n)} (${u.c})</option>`).join("")}</select>
-   <label for="rl-goal">Ziel</label><select id="rl-goal"><option value="3" ${rl.goal==3?"selected":""}>2 Sterne (3 Kopien)</option><option value="9" ${rl.goal==9?"selected":""}>3 Sterne (9 Kopien)</option></select>
-   <label for="rl-own">Kopien, die du hast</label><input id="rl-own" type="number" min="0" max="8" value="${rl.own}">
-   <label for="rl-taken">Kopien bei Gegnern</label><input id="rl-taken" type="number" min="0" max="20" value="${rl.taken}">
-   <label for="rl-gone">Andere Units gleicher Kosten weg</label><input id="rl-gone" type="number" min="0" max="200" value="${rl.gone}">
-   <label for="rl-gold">Gold zum Rollen</label><input id="rl-gold" type="number" min="0" max="300" value="${rl.gold}">`;
-  $("#rl-note").textContent="Für Set 19 sind die Shop-Chancen noch nicht bestätigt. Vorausgefüllt sind die Werte von Set 18. Du kannst sie in der Tabelle ändern, sobald die neuen Werte bekannt sind. Pool-Größen kommen aus den Set-19-Daten: "+[1,2,3,4,5].map(c=>`${c} Gold: ${DATA.pool[c]} Kopien × ${DATA.poolN[c]} Units`).join(", ")+".";
-  $("#rl-odds").innerHTML=`<tr><th>Level</th>${[1,2,3,4,5].map(c=>`<th>${c} Gold</th>`).join("")}</tr>`+Object.keys(ODDS).map(l=>`<tr><th>${l}</th>${ODDS[l].map((v,i)=>`<td><input type="number" min="0" max="100" data-odd="${l}-${i}" value="${v}" aria-label="Level ${l}, ${i+1} Gold"></td>`).join("")}</tr>`).join("")+`<tr><td colspan="6"><button class="btn small" id="rl-oddreset">Set-18-Werte wiederherstellen</button></td></tr>`;
+  $("#rl-form").innerHTML=`<label for="rl-lvl">Your level</label><select id="rl-lvl">${[3,4,5,6,7,8,9,10,11].map(l=>`<option ${l==rl.lvl?"selected":""}>${l}</option>`).join("")}</select>
+   <label for="rl-unit">Target unit</label><select id="rl-unit">${shop.map(u=>`<option ${u.n===rl.unit?"selected":""} value="${esc(u.n)}">${esc(u.n)} (${u.c})</option>`).join("")}</select>
+   <label for="rl-goal">Goal</label><select id="rl-goal"><option value="3" ${rl.goal==3?"selected":""}>2 stars (3 copies)</option><option value="9" ${rl.goal==9?"selected":""}>3 stars (9 copies)</option></select>
+   <label for="rl-own">Copies you have</label><input id="rl-own" type="number" min="0" max="8" value="${rl.own}">
+   <label for="rl-taken">Copies held by opponents</label><input id="rl-taken" type="number" min="0" max="20" value="${rl.taken}">
+   <label for="rl-gone">Other units of the same cost taken</label><input id="rl-gone" type="number" min="0" max="200" value="${rl.gone}">
+   <label for="rl-gold">Gold to roll</label><input id="rl-gold" type="number" min="0" max="300" value="${rl.gold}">`;
+  $("#rl-note").textContent="Shop odds for set 19 are not confirmed yet. The table is prefilled with set 18 values. You can change them once the new values are known. Pool sizes come from the set 19 data: "+[1,2,3,4,5].map(c=>`${c} Gold: ${DATA.pool[c]} copies × ${DATA.poolN[c]} Units`).join(", ")+".";
+  $("#rl-odds").innerHTML=`<tr><th>Level</th>${[1,2,3,4,5].map(c=>`<th>${c} Gold</th>`).join("")}</tr>`+Object.keys(ODDS).map(l=>`<tr><th>${l}</th>${ODDS[l].map((v,i)=>`<td><input type="number" min="0" max="100" data-odd="${l}-${i}" value="${v}" aria-label="Level ${l}, ${i+1} Gold"></td>`).join("")}</tr>`).join("")+`<tr><td colspan="6"><button class="btn small" id="rl-oddreset">Restore set 18 values</button></td></tr>`;
 }
 function simRoll(gold,runs){
   const u=U[rl.unit],c=u.c,need=+rl.goal,p=(ODDS[rl.lvl]||ODDS[8])[c-1]/100;
@@ -1341,15 +1341,15 @@ function simRoll(gold,runs){
 }
 function runRoll(){
   const u=U[rl.unit];const pc=(ODDS[rl.lvl]||[])[u.c-1]||0;
-  if(!pc){$("#rl-out").innerHTML=`<div class="notebox">Auf Level ${rl.lvl} gibt es keine ${u.c}-Kosten-Units im Shop.</div>`;return}
-  if(+rl.own>=+rl.goal){$("#rl-out").innerHTML=`<div class="notebox">Du hast schon genug Kopien.</div>`;return}
+  if(!pc){$("#rl-out").innerHTML=`<div class="notebox">At level ${rl.lvl} there are none ${u.c}-cost units in the shop.</div>`;return}
+  if(+rl.own>=+rl.goal){$("#rl-out").innerHTML=`<div class="notebox">You already have enough copies.</div>`;return}
   const r=simRoll(+rl.gold,4000);const th={};
   for(let g=0;g<=300;g+=10){const s=simRoll(g,600).p;[50,80,95].forEach(t=>{if(th[t]==null&&s*100>=t)th[t]=g})}
-  $("#rl-out").innerHTML=`<div style="display:flex;gap:14px;align-items:center">${tile(rl.unit)}<div><div class="big">${Math.round(r.p*100)} %</div><div class="muted" style="font-size:13px">Chance auf ${rl.goal==9?"3":"2"} Sterne ${esc(rl.unit)} mit ${rl.gold} Gold auf Level ${rl.lvl}</div></div></div>
+  $("#rl-out").innerHTML=`<div style="display:flex;gap:14px;align-items:center">${tile(rl.unit)}<div><div class="big">${Math.round(r.p*100)} %</div><div class="muted" style="font-size:13px">Chance for ${rl.goal==9?"3":"2"} stars ${esc(rl.unit)} with ${rl.gold} gold at level ${rl.lvl}</div></div></div>
    <div class="bar" style="margin-top:8px"><i style="width:${Math.round(r.p*100)}%"></i></div>
-   <p style="font-size:13.5px;margin:10px 0 4px">Im Schnitt findest du <b>${num(r.copies.toFixed(1))}</b> Kopien.</p>
-   <div class="lbl">So viel Gold brauchst du</div><div class="statrow" style="grid-template-columns:repeat(3,1fr)">${[50,80,95].map(t=>`<div class="stat"><b>${th[t]!=null?th[t]:"300+"}</b><small>für ${t} %</small></div>`).join("")}</div>
-   <p class="muted" style="font-size:12px;margin:8px 0 0">Gerechnet mit ${pc} % Chance pro Shop-Slot auf ${u.c}-Kosten-Units, 2 Gold pro Reroll und ${u.c} Gold pro Kauf.</p>`;
+   <p style="font-size:13.5px;margin:10px 0 4px">On average you find <b>${num(r.copies.toFixed(1))}</b> copies.</p>
+   <div class="lbl">This much gold you need</div><div class="statrow" style="grid-template-columns:repeat(3,1fr)">${[50,80,95].map(t=>`<div class="stat"><b>${th[t]!=null?th[t]:"300+"}</b><small>for ${t} %</small></div>`).join("")}</div>
+   <p class="muted" style="font-size:12px;margin:8px 0 0">Calculated with ${pc} % chance per shop slot for ${u.c}-cost units, 2 gold per reroll and ${u.c} gold per buy.</p>`;
 }
 $("#rl-form").addEventListener("change",e=>{const id=e.target.id.replace("rl-","");if(id in rl){rl[id]=id==="unit"?e.target.value:+e.target.value;store.set("tft19-roll",rl)}});
 $("#rl-run").onclick=runRoll;
@@ -1360,12 +1360,12 @@ $("#rl-odds").addEventListener("click",e=>{if(e.target.id==="rl-oddreset"){ODDS=
 
 const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
 const NAMES=Object.keys(U).sort((a,b)=>norm(b).length-norm(a).length);
-function iconInfo(){const el=$("#iconinfo");if(!el)return;const n=Object.keys(ICONS).length;el.textContent=n?`${n} von ${Object.keys(U).length} Bildern geladen`:""}
+function iconInfo(){const el=$("#iconinfo");if(!el)return;const n=Object.keys(ICONS).length;el.textContent=n?`${n} of ${Object.keys(U).length} images loaded`:""}
 function shrink(blob){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(img.width,img.height),T=Math.min(s,128);const cv=document.createElement("canvas");cv.width=cv.height=T;const x=cv.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,T,T);URL.revokeObjectURL(img.src);res(cv.toDataURL("image/png"))};img.onerror=rej;img.src=URL.createObjectURL(blob)})}
-async function setIcon(name,blob){if(DATA.site)return false;try{ICONS[name]=await shrink(blob);store.set("tft19-icons",ICONS);iconInfo();rerender();toast(`Bild für ${name} gesetzt`);return true}catch(e){toast("Das Bild konnte nicht gelesen werden");return false}}
+async function setIcon(name,blob){if(DATA.site)return false;try{ICONS[name]=await shrink(blob);store.set("tft19-icons",ICONS);iconInfo();rerender();toast(`Image for ${name} gesetzt`);return true}catch(e){toast("The image could not be read");return false}}
 async function byFilename(files){let ok=0;for(const f of files){if(!f.type.startsWith("image/"))continue;const fn=norm(f.name.replace(/\.[^.]+$/,""));const m=NAMES.find(n=>fn.includes(norm(n)));if(!m)continue;try{ICONS[m]=await shrink(f);ok++}catch(e){}}
   if(!ok&&files.length===1){try{await importSheet(files[0]);return}catch(e){}}
-  store.set("tft19-icons",ICONS);iconInfo();rerender();toast(ok?`${ok} Bilder zugeordnet`:"Kein Dateiname passte zu einer Unit. Zieh das Bild direkt auf die Kachel.");}
+  store.set("tft19-icons",ICONS);iconInfo();rerender();toast(ok?`${ok} images assigned`:"No file name matched a unit. Drag the image straight onto the tile.");}
 $("#iconfile").onchange=async e=>{await byFilename(e.target.files);e.target.value=""};
 $("#iconclear").onclick=()=>{ICONS={};IICONS_RAW={};reIicons();store.set("tft19-icons",ICONS);store.set("tft19-itemicons",IICONS_RAW);iconInfo();rerender()};
 
@@ -1390,13 +1390,13 @@ async function importSheet(file){
   const cells=[];for(let y=y0;y+S<=H;y+=py)for(let x=x0;x+S<=W;x+=pxs){let c=0;for(let yy=y;yy<y+S;yy++)for(let xx=x;xx<x+S;xx++)c+=M[yy*W+xx];if(c/(S*S)>.25)cells.push([x,y])}
   let order=POOL_ORDER();
   if(cells.length===order.length+1){const last5=order.map(n=>U[n].c).lastIndexOf(5);order=[...order.slice(0,last5+1),null,...order.slice(last5+1)]}
-  if(cells.length!==order.length){toast(`${cells.length} Icons erkannt, erwartet ${order.length}. Bitte den kompletten Pool (Filter „Alle“) screenshotten.`);return}
+  if(cells.length!==order.length){toast(`${cells.length} icons detected, expected ${order.length}. Please screenshot the complete pool (filter “All”).`);return}
   const ins=Math.max(1,Math.round(S*.05)),src=S-2*ins,T=Math.min(src,128);const out=document.createElement("canvas");out.width=out.height=T;const ox=out.getContext("2d");ox.imageSmoothingQuality="high";
   cells.forEach(([x,y],i)=>{const n=order[i];if(!n)return;ox.clearRect(0,0,T,T);ox.drawImage(cv,x+ins,y+ins,src,src,0,0,T,T);ICONS[n]=out.toDataURL("image/png")});
-  if(src<60)setTimeout(()=>toast("Tipp: Für schärfere Bilder vorher mit Strg und + auf 200 % zoomen und neu screenshotten"),2600);
-  URL.revokeObjectURL(img.src);store.set("tft19-icons",ICONS);iconInfo();rerender();toast(`${order.filter(Boolean).length} Icons aus dem Screenshot übernommen`);
+  if(src<60)setTimeout(()=>toast("Tip: for sharper images zoom to 200 % with Ctrl and + first and take a new screenshot"),2600);
+  URL.revokeObjectURL(img.src);store.set("tft19-icons",ICONS);iconInfo();rerender();toast(`${order.filter(Boolean).length} Icons taken from the screenshot`);
 }
-$("#sheetfile").onchange=async e=>{const f=e.target.files[0];if(f){try{await importSheet(f)}catch(err){toast("Im Screenshot wurde kein Icon-Raster gefunden")}}e.target.value=""};
+$("#sheetfile").onchange=async e=>{const f=e.target.files[0];if(f){try{await importSheet(f)}catch(err){toast("No icon grid found in the screenshot")}}e.target.value=""};
 
 
 /* Item-Screenshot: erkennt Icons in Gruppen (Tank, Utility, ...) und ordnet sie zeilenweise zu */
@@ -1420,12 +1420,12 @@ async function importItemSheet(file){
     runs(vp,.4,Math.floor(S*.7)).forEach(([a,b])=>{if(b-a<=S*1.3)boxes.push([cx0,Math.max(0,Math.round((a+b)/2-S/2))])})}
   boxes.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);const rowsB=[];boxes.forEach(b=>{const r=rowsB[rowsB.length-1];if(r&&Math.abs(r[0][1]-b[1])<S*.5)r.push(b);else rowsB.push([b])});
   const cells=rowsB.flatMap(r=>r.sort((a,b)=>a[0]-b[0]));
-  if(cells.length!==ITEM_SHEET.length){toast(`${cells.length} Items erkannt, erwartet ${ITEM_SHEET.length}. Bitte die komplette Item-Liste screenshotten.`);return}
+  if(cells.length!==ITEM_SHEET.length){toast(`${cells.length} items detected, expected ${ITEM_SHEET.length}. Please screenshot the complete item list.`);return}
   const ins=Math.max(1,Math.round(S*.05)),src=S-2*ins,T=Math.min(src,96);const out=document.createElement("canvas");out.width=out.height=T;const ox=out.getContext("2d");ox.imageSmoothingQuality="high";
   cells.forEach(([x,y],i)=>{ox.clearRect(0,0,T,T);ox.drawImage(cv,x+ins,y+ins,src,src,0,0,T,T);IICONS_RAW[ITEM_SHEET[i]]=out.toDataURL("image/png")});
-  URL.revokeObjectURL(img.src);store.set("tft19-itemicons",IICONS_RAW);reIicons();rerender();toast(`${ITEM_SHEET.length} Item-Icons übernommen`);
+  URL.revokeObjectURL(img.src);store.set("tft19-itemicons",IICONS_RAW);reIicons();rerender();toast(`${ITEM_SHEET.length} item icons applied`);
 }
-$("#itemsheetfile").onchange=async e=>{const f=e.target.files[0];if(f){try{await importItemSheet(f)}catch(err){toast("Im Screenshot wurde kein Item-Raster gefunden")}}e.target.value=""};
+$("#itemsheetfile").onchange=async e=>{const f=e.target.files[0];if(f){try{await importItemSheet(f)}catch(err){toast("No item grid found in the screenshot")}}e.target.value=""};
 
 /* Welche Unit liegt unter der Maus? */
 let hoverUnit=null;
@@ -1443,7 +1443,7 @@ document.addEventListener("drop",async e=>{
   const target=unitAt(e.target);const f=imgFile(e.dataTransfer);
   if(f&&target){await setIcon(target,f);return}
   if(e.dataTransfer.files.length){await byFilename(e.dataTransfer.files);return}
-  toast("Der Browser gibt das Bild so nicht frei. Rechtsklick → Bild kopieren, dann mit der Maus über die Kachel und Strg+V.");
+  toast("The browser won’t release the image like this. Right-click → Copy image, then hover the tile and press Ctrl+V.");
 },true);
 /* Bild kopieren und mit Strg+V einfügen */
 document.addEventListener("paste",async e=>{
@@ -1451,7 +1451,7 @@ document.addEventListener("paste",async e=>{
   if(e.target.closest&&e.target.closest("input,select,textarea"))return;
   const item=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(!item)return;
   e.preventDefault();const name=hoverUnit||(sel&&board[sel]&&board[sel].n);
-  if(!name){toast("Fahr erst mit der Maus über eine Unit-Kachel, dann Strg+V");return}
+  if(!name){toast("Hover a unit tile first, then press Ctrl+V");return}
   await setIcon(name,item.getAsFile());
 });
 
@@ -1478,8 +1478,8 @@ function qzNext(){
 function qzCheck(){
   if(qz.done){qzNext();return}
   const needT=qz.mode!=="cost",needC=qz.mode!=="traits";
-  if(needC&&!qz.cost){toast("Wähle zuerst die Kosten");return}
-  if(needT&&!qz.tr.size){toast("Wähle mindestens einen Trait");return}
+  if(needC&&!qz.cost){toast("Pick the cost first");return}
+  if(needT&&!qz.tr.size){toast("Pick at least one trait");return}
   const okC=!needC||qz.cost===qz.u.c;
   const right=new Set(qz.u.t);
   const okT=!needT||(qz.tr.size===right.size&&[...qz.tr].every(t=>right.has(t)));
@@ -1491,20 +1491,20 @@ function qzCheck(){
 function renderQuiz(){
   if(!qz.u){qzNext();return}
   const u=qz.u,img=ICONS[u.n]||SITEICONS[u.n];
-  $("#qz-score").innerHTML=`<span><b>${QZS.right}</b>von ${QZS.total} richtig</span><span><b>${QZS.total?Math.round(QZS.right/QZS.total*100):0}%</b>Quote</span><span><b>${QZS.streak}</b>Serie</span><span><b>${QZS.best}</b>Rekord</span>`;
-  chipRow("#qz-set",[["both","Kosten + Traits"],["cost","Nur Kosten"],["traits","Nur Traits"]],qz.mode,"qzmode");
+  $("#qz-score").innerHTML=`<span><b>${QZS.right}</b>of ${QZS.total} correct</span><span><b>${QZS.total?Math.round(QZS.right/QZS.total*100):0}%</b>Quote</span><span><b>${QZS.streak}</b>Serie</span><span><b>${QZS.best}</b>Rekord</span>`;
+  chipRow("#qz-set",[["both","Cost + traits"],["cost","Cost only"],["traits","Traits only"]],qz.mode,"qzmode");
   const showName=true;
   const costBtns=QZ_COSTS.map(c=>{let cls="";if(qz.done){if(c===u.c)cls=qz.cost===c?"ok":"miss";else if(c===qz.cost)cls="wrong"}
     return `<button class="qopt ${cls}" data-qzc="${c}" aria-pressed="${qz.cost===c}" ${qz.done?"disabled":""}>${c} Gold</button>`}).join("");
   const trBtns=qz.opts.map(t=>{const sel=qz.tr.has(t),is=u.t.includes(t);let cls="";if(qz.done){if(is)cls=sel?"ok":"miss";else if(sel)cls="wrong"}
     return `<button class="qopt ${cls}" data-qzt="${esc(t)}" aria-pressed="${sel}" ${qz.done?"disabled":""}>${esc(t)}</button>`}).join("");
-  const res=qz.done?(qz.ok?'<div class="qres ok">Richtig!</div>':`<div class="qres no">Leider falsch</div><div class="muted" style="font-size:13.5px">${esc(u.n)}: ${u.c} Gold, ${u.t.map(esc).join(", ")}</div>`):'<div class="qres"></div>';
+  const res=qz.done?(qz.ok?'<div class="qres ok">Correct!</div>':`<div class="qres no">Wrong</div><div class="muted" style="font-size:13.5px">${esc(u.n)}: ${u.c} Gold, ${u.t.map(esc).join(", ")}</div>`):'<div class="qres"></div>';
   $("#qz-card").innerHTML=`${img?`<img class="qimg c${qz.done?u.c:0}" src="${img}" alt="${esc(u.n)}" draggable="false">`:`<div class="qimg c${qz.done?u.c:0}">?</div>`}
-    <div class="qname">${showName?esc(u.n):"Wer ist das?"}</div>
-    ${qz.mode!=="traits"?`<div class="qq"><div class="flabel" style="text-align:center">Kosten</div><div class="qopts">${costBtns}</div></div>`:""}
-    ${qz.mode!=="cost"?`<div class="qq"><div class="flabel" style="text-align:center">Traits (alle richtigen anklicken)</div><div class="qopts">${trBtns}</div></div>`:""}
+    <div class="qname">${showName?esc(u.n):"Who is this?"}</div>
+    ${qz.mode!=="traits"?`<div class="qq"><div class="flabel" style="text-align:center">Cost</div><div class="qopts">${costBtns}</div></div>`:""}
+    ${qz.mode!=="cost"?`<div class="qq"><div class="flabel" style="text-align:center">Traits (click all correct ones)</div><div class="qopts">${trBtns}</div></div>`:""}
     ${res}
-    <div class="qact"><button class="btn primary" id="qz-go">${qz.done?"Weiter":"Prüfen"}</button>${qz.done?`<button class="btn" data-qzchamp="${esc(u.n)}">Champion ansehen</button>`:""}<button class="btn" id="qz-reset">Punkte zurücksetzen</button></div>`;
+    <div class="qact"><button class="btn primary" id="qz-go">${qz.done?"Next":"Check"}</button>${qz.done?`<button class="btn" data-qzchamp="${esc(u.n)}">View champion</button>`:""}<button class="btn" id="qz-reset">Reset points</button></div>`;
 }
 $("#view-quiz").addEventListener("click",e=>{
   const m=e.target.closest("[data-qzmode]");if(m){qz.mode=m.dataset.qzmode;store.set("tft19-qzmode",qz.mode);qzNext();return}
@@ -1526,31 +1526,31 @@ const TRAIT_HUE={"Hyperpop":320,"Heartsteel":350,"K/DA":285,"Renegade":20,"Swift
 function mainTrait(c){const ts=Object.keys(TB).sort((a,b)=>b.length-a.length);return ts.find(t=>c.name.startsWith(t+" "))||""}
 function traitColor(c){const t=mainTrait(c);let h=TRAIT_HUE[t];if(h==null){h=0;for(const ch of (t||c.name))h=(h*31+ch.charCodeAt(0))%360}return `hsl(${h} 72% 58%)`}
 
-/* ===== Start: Was spiele ich jetzt? ===== */
+/* ===== Start: What should I play? ===== */
 function openComp(id){st.comp=id;if(location.hash.startsWith("#comps"))route();else location.hash="comps"}
 function renderStart(){
   const best=g=>COMPS.filter(c=>STYLE_GROUP(c.style)===g).sort((a,b)=>a.avg-b.avg)[0];
-  const lbl={reroll:"Bester Reroll",standard:"Bestes Standard",fast:"Beste schnell auf 8/9"};
+  const lbl={reroll:"Best reroll",standard:"Best standard",fast:"Best fast 8/9"};
   const hero=["reroll","standard","fast"].map(g=>{const c=best(g);if(!c)return"";const car=(c.carry||[])[0]||c.core[0];const lbo=["9","8","10","7","6","5"].map(L=>c.opts&&c.opts[L]&&c.opts[L][0]).find(Boolean);const lb=lbo?lbo.u:c.core;
     return `<button class="hcard" data-open="${esc(c.id)}" style="--tc:${traitColor(c)}"><span class="hk">${lbl[g]}</span>
       <div class="hrow">${tile(car)}<div><div class="hn">${esc(c.name)}</div><small class="muted">${esc(STYLE_LABEL(c.style))}</small></div><span class="tier ${c.tier}" style="margin-left:auto">${c.tier}</span></div>
-      <div class="kp"><div><b>${num(c.avg)}${trendHtml(c.tr)}</b><small>Ø Platz</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div><div><b>${pct(c.win)}</b><small>Win Rate</small></div></div>
+      <div class="kp"><div><b>${num(c.avg)}${trendHtml(c.tr)}</b><small>Avg place</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div><div><b>${pct(c.win)}</b><small>Win Rate</small></div></div>
       <div class="urow" style="--s:30px">${lb.slice(0,9).map(n=>tile(n)).join("")}</div></button>`}).join("");
   const withTr=COMPS.filter(c=>c.tr!=null&&Math.abs(c.tr)>=0.03);
   const up=withTr.slice().sort((a,b)=>a.tr-b.tr).filter(c=>c.tr<0).slice(0,4),down=withTr.slice().sort((a,b)=>b.tr-a.tr).filter(c=>c.tr>0).slice(0,4);
   const mv=c=>`<div class="mv" data-open="${esc(c.id)}" role="button" tabindex="0">${tile((c.carry||[])[0]||c.core[0])}<b>${esc(c.name)}</b><span class="tier ${c.tier}">${c.tier}</span><span>${num(c.avg)}${trendHtml(c.tr)}</span></div>`;
   const tiers=["S","A","B","C"].map(t=>{const l=COMPS.filter(c=>c.tier===t).sort((a,b)=>a.avg-b.avg);if(!l.length)return"";
-    return `<div class="trow"><div class="tl ${t}">${t}</div><div class="tcs">${l.map(c=>{const car=(c.carry||[])[0]||c.core[0];return `<button class="tc" data-open="${esc(c.id)}" style="--tc:${traitColor(c)}" title="${esc(c.name)} · Ø ${num(c.avg)}">${tile(car)}<small>${esc(c.name)}</small><em>Ø ${num(c.avg)}</em></button>`}).join("")}</div></div>`}).join("");
+    return `<div class="trow"><div class="tl ${t}">${t}</div><div class="tcs">${l.map(c=>{const car=(c.carry||[])[0]||c.core[0];return `<button class="tc" data-open="${esc(c.id)}" style="--tc:${traitColor(c)}" title="${esc(c.name)} · avg ${num(c.avg)}">${tile(car)}<small>${esc(c.name)}</small><em>avg ${num(c.avg)}</em></button>`}).join("")}</div></div>`}).join("");
   const favs=COMPS.filter(isFav);
-  $("#start-root").innerHTML=`<div class="shead"><h2>Was spiele ich jetzt?</h2><small>Die stärkste Comp je Spielweise, Stand ${esc(String(DATA.updated).replace("T"," ").slice(0,16))} UTC</small></div>
+  $("#start-root").innerHTML=`<div class="shead"><h2>What should I play?</h2><small>The strongest comp per playstyle, as of ${esc(String(DATA.updated).replace("T"," ").slice(0,16))} UTC</small></div>
     <div class="hero">${hero}</div>
-    ${favs.length?`<div class="shead"><h2>Deine Favoriten</h2></div><div class="movers"><div class="panel">${favs.map(mv).join("")}</div></div>`:""}
-    <div class="shead"><h2>Trend</h2><small>Veränderung Ø Platz in den letzten ${DATA.trendH||24} Std.</small></div>
-    <div class="movers"><div class="panel"><div class="lbl" style="margin-bottom:6px">Im Aufwind</div>${up.map(mv).join("")||'<div class="empty">Gerade keine großen Gewinner.</div>'}</div>
-    <div class="panel"><div class="lbl" style="margin-bottom:6px">Abwärts</div>${down.map(mv).join("")||'<div class="empty">Gerade keine großen Verlierer.</div>'}</div></div>
-    <div class="shead"><h2>Items, die gerade alle bauen</h2><small>In wie vielen Comps das Item auf Carry oder Tank landet</small></div>
-    <div class="irank">${itemRanking().slice(0,12).map(r=>`<div class="ir" title="${esc([...r.comps].join(", "))}">${itemBadge(r.i)}<div><b>${esc(r.i)}</b><small>${r.comps.size} Comps · ${r.role.carry>=r.role.tank?"Carry":"Tank"} · Ø ${num(r.avg.toFixed(2))}</small></div></div>`).join("")}</div>
-    <div class="shead"><h2>Tier-Liste</h2><small>S bis Ø 4,25 · A bis 4,60 · B bis 4,90</small></div>
+    ${favs.length?`<div class="shead"><h2>Your favorites</h2></div><div class="movers"><div class="panel">${favs.map(mv).join("")}</div></div>`:""}
+    <div class="shead"><h2>Trend</h2><small>Change in avg place over the last ${DATA.trendH||24} h</small></div>
+    <div class="movers"><div class="panel"><div class="lbl" style="margin-bottom:6px">Trending up</div>${up.map(mv).join("")||'<div class="empty">No big winners right now.</div>'}</div>
+    <div class="panel"><div class="lbl" style="margin-bottom:6px">Trending down</div>${down.map(mv).join("")||'<div class="empty">No big losers right now.</div>'}</div></div>
+    <div class="shead"><h2>Items everyone is building right now</h2><small>In how many comps the item ends up on the carry or tank</small></div>
+    <div class="irank">${itemRanking().slice(0,12).map(r=>`<div class="ir" title="${esc([...r.comps].join(", "))}">${itemBadge(r.i)}<div><b>${esc(r.i)}</b><small>${r.comps.size} comps · ${r.role.carry>=r.role.tank?"Carry":"Tank"} · avg ${num(r.avg.toFixed(2))}</small></div></div>`).join("")}</div>
+    <div class="shead"><h2>Tier list</h2><small>S up to avg 4.25 · A up to 4.60 · B up to 4.90</small></div>
     <div class="tierlist">${tiers}</div>`;
 }
 $("#start-root").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openComp(b.dataset.open)});
@@ -1571,7 +1571,7 @@ function doSearch(){
   res.sort((a,b)=>a.s-b.s||a.tie-b.tie);qHits=res.slice(0,12);qSel=0;
   const lab={comp:"Comp",champ:"Champion",item:"Item",aug:"Augment"};
   box.innerHTML=qHits.map((r,i)=>{const ic=r.k==="champ"?tile(r.n):r.k==="comp"?tile((COMPS.find(c=>c.id===r.id).carry||[])[0]||COMPS.find(c=>c.id===r.id).core[0]):r.k==="item"?`<span class="ib">${itemBadge(r.n)}</span>`:`<span class="ib">✦</span>`;
-    return `<button class="qi${i===qSel?" on":""}" data-qi="${i}" role="option">${ic}<span>${esc(r.n)}</span><small>${lab[r.k]}</small></button>`}).join("")||'<div class="empty" style="padding:8px">Nichts gefunden.</div>';
+    return `<button class="qi${i===qSel?" on":""}" data-qi="${i}" role="option">${ic}<span>${esc(r.n)}</span><small>${lab[r.k]}</small></button>`}).join("")||'<div class="empty" style="padding:8px">Nothing found.</div>';
   box.classList.remove("hidden");
 }
 function goHit(r){if(!r)return;$("#q").value="";$("#qres").classList.add("hidden");$("#q").blur();
@@ -1592,7 +1592,7 @@ function compPrio(c){
   const R=DATA.recipes||{};const cnt={};const H=[...holders(c)];
   H.forEach((u,ui)=>{const x=c.items[u];if(!x)return;const w=roleIn(c,u)==="carry"?(ui===0?1.5:1.1):1;x.i.forEach(i=>{const k=Object.keys(R).find(k=>ikey(k)===ikey(i));if(!k)return;R[k].forEach(cp=>{cnt[cp]=cnt[cp]||{n:0,w:0};cnt[cp].n++;cnt[cp].w+=w})})});
   const l=Object.entries(cnt).sort((a,b)=>b[1].w-a[1].w);if(!l.length)return"";
-  return `<h3 style="margin-top:16px;font-size:17px">Komponenten, die du sammeln solltest</h3><p class="muted" style="font-size:12.5px;margin:4px 0 0">So oft steckt jede Komponente in den Items oben. Diese am Karussell und bei Orbs bevorzugen, die ersten zuerst.</p>
+  return `<h3 style="margin-top:16px;font-size:17px">Components you should collect</h3><p class="muted" style="font-size:12.5px;margin:4px 0 0">How often each component appears in the items above. Prioritize these on carousel and from orbs, the first ones first.</p>
   <div class="cprio">${l.map(([cp,v],i)=>`<div class="cpi${i<2?" lead":""}">${itemBadge(cp)}<b>${v.n}×</b><small>${esc(cp)}</small></div>`).join("")}</div>`;
 }
 /* ===== Unit-Info beim Drüberfahren ===== */
@@ -1602,13 +1602,13 @@ function compPrio(c){
     const comp=el.closest("#detail,#cards,.hero,#start-root")?COMPS.find(c=>c.id===st.comp):null;
     const inComp=el.closest("#detail")&&comp&&comp.items[n]&&holders(comp).has(n);
     const it=inComp?comp.items[n].i:(BEST[n]||[]);
-    const ab=clean(u.abdde||u.abd);const s=u.st||{};
+    const ab=clean(u.abd);const s=u.st||{};
     return `<div class="uh">${tile(n)}<div><b>${esc(n)}</b><small>${u.c} Gold${u.role&&u.role.label?" · "+esc(u.role.label):""}</small></div></div>
       <div class="tr">${u.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
       ${u.ab?`<div class="ab"><b>${esc(u.ab)}</b><p>${esc(ab.length>240?ab.slice(0,237)+"…":ab)}</p></div>`:""}
-      ${it.length?`<div class="lbl" style="margin-bottom:4px">${inComp?"Items in dieser Comp":"Beste Items"}</div><div class="ui">${it.map(itemBadge).join("")}</div>`:""}
-      ${s.avg?`<div class="us"><span>Ø <b>${num(s.avg)}</b></span><span>Top 4 <b>${pct(s.top4)}</b></span><span>${(s.n||0).toLocaleString("de-DE")} Spiele</span></div>`:""}
-      ${u.l&&u.u?`<div class="ul">🔒 Freischalten: ${esc(u.u)}</div>`:""}`}
+      ${it.length?`<div class="lbl" style="margin-bottom:4px">${inComp?"Items in this comp":"Best items"}</div><div class="ui">${it.map(itemBadge).join("")}</div>`:""}
+      ${s.avg?`<div class="us"><span>Avg <b>${num(s.avg)}</b></span><span>Top 4 <b>${pct(s.top4)}</b></span><span>${(s.n||0).toLocaleString("en-GB")} games</span></div>`:""}
+      ${u.l&&u.u?`<div class="ul">🔒 Unlock: ${esc(u.u)}</div>`:""}`}
   function place(el){const r=el.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;let x=r.right+10,y=r.top-4;if(x+w>innerWidth-8)x=r.left-w-10;if(x<8)x=Math.min(innerWidth-w-8,Math.max(8,r.left));if(y+h>innerHeight-8)y=innerHeight-h-8;if(y<8)y=8;tip.style.left=x+"px";tip.style.top=y+"px"}
   document.addEventListener("mouseover",e=>{const el=e.target.closest(".tile[data-u]");if(el===cur)return;if(!el||el.closest("#utip")){if(!e.target.closest("#utip")){cur=null;tip.classList.remove("on")}return}
     cur=el;const n=el.dataset.u;tip.style.setProperty("--cc",`var(--c${(U[n]||{c:1}).c})`);tip.innerHTML=html(n,el);if(!tip.innerHTML){tip.classList.remove("on");return}place(el);tip.classList.add("on")});
@@ -1618,30 +1618,30 @@ function compPrio(c){
   document.addEventListener("mousedown",()=>{cur=null;tip.classList.remove("on")});
 })();
 
-/* ===== Positionierungs-Tipps aus dem angezeigten Board ===== */
-const ROWN=["in die vorderste Reihe","in die zweite Reihe","in die dritte Reihe","in die hinterste Reihe"];
-const sideOf=c=>c<=1?"links":c>=5?"rechts":"in der Mitte";
+/* ===== Positionings-Tipps aus dem angezeigten Board ===== */
+const ROWN=["in the front row","in the second row","in the third row","in the back row"];
+const sideOf=c=>c<=1?"left":c>=5?"right":"in the middle";
 function posTips(c,names){
   const P=placeUnits(names,c);const car=(c.carry||[]).find(u=>P[u]);const tk=(c.tank||[]).find(u=>P[u]);const out=[];
-  if(car){const [r,col]=P[car];const ranged=/Schütze|Caster/.test((U[car].role||{}).label||"");
-    if(r===3&&(col===0||col===6))out.push(`<b>${esc(car)}</b> in die hintere Ecke ${sideOf(col)}. Da kommen Gegner als Letztes an.`);
-    else if(r>=2)out.push(`<b>${esc(car)}</b> ${ROWN[r]}, ${sideOf(col)}. ${ranged?"Mit Reichweite trifft er von dort alles, steht aber hinter den Tanks sicher.":"So springt er schnell rein, sobald die Tanks Schaden fressen."}`);
-    else out.push(`<b>${esc(car)}</b> kämpft vorne mit (${ROWN[r].replace("in die ","")}, ${sideOf(col)}). Gib ihm Items mit Heilung oder Lebensraub.`);}
+  if(car){const [r,col]=P[car];const ranged=/Marksman|Caster/.test((U[car].role||{}).label||"");
+    if(r===3&&(col===0||col===6))out.push(`<b>${esc(car)}</b> in the back corner ${sideOf(col)}. Enemies reach it last there.`);
+    else if(r>=2)out.push(`<b>${esc(car)}</b> ${ROWN[r]}, ${sideOf(col)}. ${ranged?"With range it hits everything from there while staying safe behind the tanks.":"That way it dives in quickly once the tanks soak damage."}`);
+    else out.push(`<b>${esc(car)}</b> fights up front (${ROWN[r].replace("in the ","")}, ${sideOf(col)}). Give it items with healing or lifesteal.`);}
   if(tk){const [r,col]=P[tk];
-    out.push(`<b>${esc(tk)}</b> ${ROWN[r]}, ${sideOf(col)}. ${r===0?"Er soll den ersten Schaden fressen.":"Er schützt die Units dahinter."}${car&&P[car]&&Math.abs(P[car][1]-col)<=2&&r===0?` Steht auf der Seite von ${esc(car)} und hält ihm den Rücken frei.`:""}`)}
+    out.push(`<b>${esc(tk)}</b> ${ROWN[r]}, ${sideOf(col)}. ${r===0?"It should soak the first damage.":"It protects the units behind it."}${car&&P[car]&&Math.abs(P[car][1]-col)<=2&&r===0?` Stands on the same side as ${esc(car)} and covers it.`:""}`)}
   const front=names.filter(n=>P[n]&&P[n][0]===0).length;
-  if(front<2)out.push(`Nur ${front} Unit vorne. Fehlt dir ein Tank, stell lieber eine zweite Unit nach vorne als den Carry ungeschützt zu lassen.`);
-  else out.push(`${front} Units vorne als Frontlinie, der Rest dahinter.`);
-  if(car&&P[car]&&P[car][0]===3)out.push(`<span>Spielt ein Gegner Evelynn oder andere Units, die hinter die Reihen springen: ${esc(car)} eine Spalte nach innen ziehen und eine robuste Unit direkt daneben stellen.</span>`);
-  out.push("Gegen Gegner, deren Carry in einer Ecke steht: Tank auf dieselbe Seite schieben, damit er schneller dort ankommt.");
-  return `<div class="ptips"><h4>Positionierung</h4><ul>${out.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
+  if(front<2)out.push(`Only ${front} unit in front. If you’re missing a tank, put a second unit up front rather than leaving your carry exposed.`);
+  else out.push(`${front} units in front as the frontline, the rest behind.`);
+  if(car&&P[car]&&P[car][0]===3)out.push(`<span>If an opponent plays Evelynn or other units that jump to the backline: ${esc(car)} one column inward and put a sturdy unit right next to it.</span>`);
+  out.push("Against opponents whose carry sits in a corner: move your tank to that side so it gets there faster.");
+  return `<div class="ptips"><h4>Positioning</h4><ul>${out.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
 }
 
 /* Item-Ranking: welche Items die Carries und Tanks der Comps gerade tragen */
 function itemRanking(){const m={};COMPS.forEach(c=>{holders(c).forEach(u=>{const x=c.items[u];if(!x)return;const role=roleIn(c,u);new Set(x.i).forEach(i=>{if(!(DATA.recipes||{})[i]&&!Object.keys(DATA.recipes||{}).some(k=>ikey(k)===ikey(i)))return;const r=m[i]=m[i]||{i,n:0,w:0,s:0,comps:new Set(),role:{carry:0,tank:0}};r.n+=x.n;r.s+=x.avg*x.n;r.comps.add(c.name);if(role)r.role[role]++})})});
   return Object.values(m).filter(r=>r.comps.size>=2).map(r=>({...r,avg:r.s/r.n})).sort((a,b)=>b.comps.size-a.comps.size||a.avg-b.avg)}
 
-/* ===== Lobby-Check: was ist in deiner Lobby noch frei? ===== */
+/* ===== Lobby Check: was ist in deiner Lobby noch frei? ===== */
 let LOB=store.get("tft19-lobby",{u:{},c:[]});
 const saveLob=()=>store.set("tft19-lobby",LOB);
 function lobbyCounts(){const m={...LOB.u};LOB.c.forEach(id=>{const c=COMPS.find(x=>x.id===id);if(!c)return;lateBoard(c).forEach(u=>{m[u]=(m[u]||0)+1})});Object.keys(m).forEach(k=>{m[k]=Math.min(3,m[k]);if(!m[k])delete m[k]});return m}
@@ -1651,19 +1651,19 @@ function renderLobby(){
   const m=lobbyCounts();const anyIn=Object.keys(m).length>0;
   const byCost=[1,2,3,4,5,7].map(k=>[k,UL.filter(u=>u.c===k).sort((a,b)=>a.n.localeCompare(b.n))]).filter(x=>x[1].length);
   const res=COMPS.map(c=>{const {sc,hit}=contest(c,m);return {c,sc,hit,adj:c.avg+Math.min(0.9,sc*0.07)}}).sort((a,b)=>a.adj-b.adj);
-  const pill=sc=>sc===0?'<span class="pill free">frei</span>':sc<=3?'<span class="pill mid">leicht umkämpft</span>':'<span class="pill hot">umkämpft</span>';
-  $("#lobby-root").innerHTML=`<div class="shead" style="margin-top:4px"><h2>Lobby-Check</h2><small>Trag ein, was deine Gegner spielen. Die Seite zeigt dir, welche Comp noch frei ist.</small></div>
+  const pill=sc=>sc===0?'<span class="pill free">open</span>':sc<=3?'<span class="pill mid">slightly contested</span>':'<span class="pill hot">contested</span>';
+  $("#lobby-root").innerHTML=`<div class="shead" style="margin-top:4px"><h2>Lobby Check</h2><small>Enter what your opponents are playing. The page shows you which comp is still open.</small></div>
   <div class="lob"><div class="panel">
-    <h3>Gegner spielen diese Comps</h3><p class="muted" style="font-size:12.5px;margin:0">Antippen, wenn du beim Scouten eine Comp erkennst.</p>
+    <h3>Opponents are playing these comps</h3><p class="muted" style="font-size:12.5px;margin:0">Tap when you recognize a comp while scouting.</p>
     <div class="lcomps">${COMPS.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<button class="chip" data-lc="${esc(c.id)}" aria-pressed="${LOB.c.includes(c.id)}" style="--tc:${traitColor(c)}">${esc(c.name)}</button>`).join("")}</div>
-    <h3>Oder einzelne Champions</h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">Jeder Klick zählt einen Gegner mehr (bis 3), beim vierten Klick wieder 0. Rechtsklick nimmt einen weg.</p>
-    ${byCost.map(([k,l])=>`<div class="lcost"><span class="cl">${k} Gold</span>${l.map(u=>{const n=LOB.u[u.n]||0;const tot=m[u.n]||0;return `<button class="lu${tot?" on":""}" data-lu="${esc(u.n)}" aria-label="${esc(u.n)}: ${tot} Gegner">${tile(u.n)}${tot?`<span class="cnt">${tot}</span>`:""}</button>`}).join("")}</div>`).join("")}
-    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="lobreset">Alles zurücksetzen</button></div>
+    <h3>Or single champions</h3><p class="muted" style="font-size:12.5px;margin:0 0 8px">Each click adds one opponent (up to 3), the fourth click resets to 0. Right-click removes one.</p>
+    ${byCost.map(([k,l])=>`<div class="lcost"><span class="cl">${k} Gold</span>${l.map(u=>{const n=LOB.u[u.n]||0;const tot=m[u.n]||0;return `<button class="lu${tot?" on":""}" data-lu="${esc(u.n)}" aria-label="${esc(u.n)}: ${tot} opponents">${tile(u.n)}${tot?`<span class="cnt">${tot}</span>`:""}</button>`}).join("")}</div>`).join("")}
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="lobreset">Reset everything</button></div>
   </div>
-  <div class="lres">${anyIn?"":`<div class="panel muted" style="font-size:13px">Noch nichts eingetragen. Die Liste zeigt gerade einfach die besten Comps.</div>`}
+  <div class="lres">${anyIn?"":`<div class="panel muted" style="font-size:13px">Nothing entered yet. The list just shows the best comps.</div>`}
     ${res.map(r=>`<button class="lr" data-open="${esc(r.c.id)}" style="--tc:${traitColor(r.c)}"><span class="tier ${r.c.tier}">${r.c.tier}</span>
       <div><span class="nm">${esc(r.c.name)}</span>${anyIn?pill(r.sc):""}<div class="urow">${lateBoard(r.c).map(u=>r.hit.includes(u)?tile(u).replace('class="tile"','class="tile hit"'):anyIn?tile(u).replace('class="tile"','class="tile dimu"'):tile(u)).join("")}</div></div>
-      <div class="num">${anyIn&&r.sc?`<b>~${num(r.adj.toFixed(2))}</b>Ø geschätzt<br><s>${num(r.c.avg)}</s>`:`<b>${num(r.c.avg)}</b>Ø Platz`}</div></button>`).join("")}
+      <div class="num">${anyIn&&r.sc?`<b>~${num(r.adj.toFixed(2))}</b>est. avg<br><s>${num(r.c.avg)}</s>`:`<b>${num(r.c.avg)}</b>Avg place`}</div></button>`).join("")}
   </div></div>`;
 }
 $("#lobby-root").addEventListener("click",e=>{
@@ -1673,28 +1673,28 @@ $("#lobby-root").addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");if(o)openComp(o.dataset.open)});
 $("#lobby-root").addEventListener("contextmenu",e=>{const lu=e.target.closest("[data-lu]");if(!lu)return;e.preventDefault();const n=lu.dataset.lu;LOB.u[n]=Math.max(0,(LOB.u[n]||0)-1);saveLob();renderLobby()});
 
-/* ===== Vergleich zweier Comps ===== */
+/* ===== Compare zweier Comps ===== */
 let VS=store.get("tft19-vs",null);
 function renderVs(){
   const sorted=COMPS.slice().sort((a,b)=>a.avg-b.avg);
   if(!VS||!COMPS.some(c=>c.id===VS[0])||!COMPS.some(c=>c.id===VS[1]))VS=[sorted[0].id,sorted[1].id];
   const A=COMPS.find(c=>c.id===VS[0]),B=COMPS.find(c=>c.id===VS[1]);
-  const sel=(i,cur)=>`<select data-vs="${i}">${sorted.map(c=>`<option value="${esc(c.id)}"${c.id===cur?" selected":""}>${c.tier} · ${esc(c.name)} (Ø ${num(c.avg)})</option>`).join("")}</select>`;
+  const sel=(i,cur)=>`<select data-vs="${i}">${sorted.map(c=>`<option value="${esc(c.id)}"${c.id===cur?" selected":""}>${c.tier} · ${esc(c.name)} (avg ${num(c.avg)})</option>`).join("")}</select>`;
   const better=(a,b,low)=>low?a<b:a>b;
   const shared=lateBoard(A).filter(u=>lateBoard(B).includes(u));
   const col=(c,o)=>{const car=(c.carry||[])[0],tk=(c.tank||[])[0];const ag=augsForComp(c).list.slice(0,3);
     return `<div class="vsc" style="--tc:${traitColor(c)}">
-    <div style="display:flex;align-items:center;gap:10px"><span class="tier ${c.tier}" style="min-width:38px;height:38px;font-size:22px">${c.tier}</span><div><h2>${esc(c.name)}</h2><small class="muted">${esc(STYLE_LABEL(c.style))}</small></div><button class="btn small" data-open="${esc(c.id)}" style="margin-left:auto">Öffnen</button></div>
-    <div class="k"><div><b class="${better(c.avg,o.avg,1)?"better":""}">${num(c.avg)}${trendHtml(c.tr)}</b><small>Ø Platz</small></div><div><b class="${better(c.top4,o.top4)?"better":""}">${pct(c.top4)}</b><small>Top 4</small></div><div><b class="${better(c.win,o.win)?"better":""}">${pct(c.win)}</b><small>Win Rate</small></div><div><b>${num(c.pick)}</b><small>pro Lobby</small></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><span class="tier ${c.tier}" style="min-width:38px;height:38px;font-size:22px">${c.tier}</span><div><h2>${esc(c.name)}</h2><small class="muted">${esc(STYLE_LABEL(c.style))}</small></div><button class="btn small" data-open="${esc(c.id)}" style="margin-left:auto">Open</button></div>
+    <div class="k"><div><b class="${better(c.avg,o.avg,1)?"better":""}">${num(c.avg)}${trendHtml(c.tr)}</b><small>Avg place</small></div><div><b class="${better(c.top4,o.top4)?"better":""}">${pct(c.top4)}</b><small>Top 4</small></div><div><b class="${better(c.win,o.win)?"better":""}">${pct(c.win)}</b><small>Win Rate</small></div><div><b>${num(c.pick)}</b><small>per lobby</small></div></div>
     <div class="mbw">${miniBoard(lateBoard(c),c,{withItems:true,stars:true})}</div>
-    <div><div class="lbl2">Carry und Tank</div><div class="ilist" style="margin-top:6px">${[car,tk].filter(Boolean).map(u=>`<div class="irow"><span>${tile(u)} <b>${esc(u)}</b> ${(c.items[u]?c.items[u].i:[]).map(itemBadge).join("")}</span></div>`).join("")}</div></div>
-    <div><div class="lbl2">Wann leveln</div><div class="timeline" style="margin-top:6px">${c.lv.map(x=>`<div class="tl"><b>Level ${x.l}</b>${esc(x.s)}</div>`).join("")}</div></div>
+    <div><div class="lbl2">Carry and tank</div><div class="ilist" style="margin-top:6px">${[car,tk].filter(Boolean).map(u=>`<div class="irow"><span>${tile(u)} <b>${esc(u)}</b> ${(c.items[u]?c.items[u].i:[]).map(itemBadge).join("")}</span></div>`).join("")}</div></div>
+    <div><div class="lbl2">When to level</div><div class="timeline" style="margin-top:6px">${c.lv.map(x=>`<div class="tl"><b>Level ${x.l}</b>${esc(x.s)}</div>`).join("")}</div></div>
     ${ag.length?`<div><div class="lbl2">Augments</div><div style="margin-top:4px;font-size:13px">${ag.map(x=>esc(x.a.n)).join(" · ")}</div></div>`:""}
   </div>`};
-  $("#vs-root").innerHTML=`<div class="shead" style="margin-top:4px"><h2>Comps vergleichen</h2><small>Grün = besser als die andere</small></div>
-  <div class="vsbar">${sel(0,A.id)}<span class="muted">gegen</span>${sel(1,B.id)}<button class="btn small" id="vsswap">⇄ tauschen</button></div>
+  $("#vs-root").innerHTML=`<div class="shead" style="margin-top:4px"><h2>Compare comps</h2><small>Green = better than the other</small></div>
+  <div class="vsbar">${sel(0,A.id)}<span class="muted">gegen</span>${sel(1,B.id)}<button class="btn small" id="vsswap">⇄ swap</button></div>
   <div class="vsg">${col(A,B)}${col(B,A)}</div>
-  <div class="panel vshare"><b>${shared.length} gemeinsame Units</b>${shared.length?`: ${shared.map(esc).join(", ")}. ${shared.length>=3?"Gut, um zwischen beiden zu pivoten.":""}`:". Die beiden Comps kommen sich nicht in die Quere."}</div>`;
+  <div class="panel vshare"><b>${shared.length} shared units</b>${shared.length?`: ${shared.map(esc).join(", ")}. ${shared.length>=3?"Good for pivoting between them.":""}`:". The two comps don’t get in each other’s way."}</div>`;
 }
 $("#vs-root").addEventListener("change",e=>{const s=e.target.closest("[data-vs]");if(!s)return;VS[+s.dataset.vs]=s.value;store.set("tft19-vs",VS);renderVs()});
 $("#vs-root").addEventListener("click",e=>{if(e.target.closest("#vsswap")){VS=[VS[1],VS[0]];store.set("tft19-vs",VS);renderVs();return}const o=e.target.closest("[data-open]");if(o)openComp(o.dataset.open)});
@@ -1704,44 +1704,44 @@ const EUW=DATA.euw||null;
 const EUWC=EUW?EUW.comps.map(c=>({...c,tier:c.avg<=3.3?"S":c.avg<=3.8?"A":c.avg<=4.3?"B":"C",opts:{},core:c.final,lv:[]})):[];
 function renderEuw(){
   const root=$("#euw-root");
-  if(!EUW||!EUWC.length){root.innerHTML='<div class="empty">Noch keine EUW-Daten. Der nächste Update-Lauf holt sie.</div>';return}
+  if(!EUW||!EUWC.length){root.innerHTML='<div class="empty">No EUW data yet. The next update run fetches it.</div>';return}
   if(!st.euw||!EUWC.some(c=>c.id===st.euw))st.euw=EUWC[0].id;
   const c=EUWC.find(x=>x.id===st.euw);
   const cut=EUW.cut||{};const tc=traitColor({name:c.trait+" "});
   const fmtR=x=>`${esc(x.tier?x.tier[0]+x.tier.slice(1).toLowerCase():"")} ${esc(x.rank||"")}`;
   const list=EUWC.map((x,i)=>`<button class="ec" role="tab" data-euw="${esc(x.id)}" aria-selected="${x.id===c.id}" style="--tc:${traitColor({name:x.trait+" "})}"><span class="rk">${i+1}</span>
      <div><div class="nm">${esc(x.name)}</div><small>${x.n} Boards · Level ${num(x.lvl)}</small><div class="urow">${x.final.slice(0,9).map(u=>tile(u)).join("")}</div></div>
-     <div class="num"><b>${num(x.avg)}</b>Ø Platz<br>${pct(x.top4)} Top 4</div></button>`).join("");
+     <div class="num"><b>${num(x.avg)}</b>Avg place<br>${pct(x.top4)} Top 4</div></button>`).join("");
   const H=holders(c);
   const hold=[...H].filter(u=>c.items[u]);
   const others=Object.keys(c.items).filter(u=>!H.has(u));
   const iRow=u=>{const x=c.items[u];const r=roleIn(c,u);return `<div class="eitr">${tile(u,{stars:c.stars[u]||0})}<div><b>${esc(u)}</b>${roleTag(r)}
       <div class="ii">${x.i.map(i=>`<span>${itemBadge(i)}${esc(i)}${recipeHtml(i)}</span>`).join("")}</div>
-      <small>Hat Items in ${Math.round(100*x.n/c.n)} % der Boards${x.avgBest?` · mit mind. 2 dieser Items Ø ${num(x.avgBest)}`:""}${x.alt&&x.alt.length?` · auch gut: ${x.alt.map(esc).join(", ")}`:""}</small></div></div>`};
-  root.innerHTML=`<div class="euwhead"><h2>EUW Live</h2><span class="src">Was die Top ${EUW.players} auf EU West gerade spielen · ${EUW.games} Ranked-Spiele, ${EUW.boards.toLocaleString("de-DE")} Boards · Patch ${esc(EUW.patch||"")} · Stand ${esc(String(EUW.updated||DATA.updated).replace("T"," ").slice(0,16))} UTC</span></div>
-  <div class="euwnote">Nur die Top-Spieler auf EUW. Quelle sind die letzten Ranked-Spiele der Top ${EUW.players} im EUW-Leaderboard (Platz ${EUW.players}: ${fmtR(cut)} ${cut.lp!=null?cut.lp+" LP":""}) und alle Boards aus ihren Lobbys. Ein Board zählt zu einer Comp, wenn sein stärkster Trait passt und der Carry 3 Items hat. Riot speichert keine Positionen, die Aufstellung kommt deshalb aus den Comps der Seite.</div>
-  ${EUW.topTraits&&EUW.topTraits.length?`<div class="euwtr"><span class="muted" style="border:0;background:none;padding-left:0">Das spielen die Top ${EUW.players} selbst:</span>${EUW.topTraits.slice(0,8).map(t=>`<span>${esc(t.t)} <b>${t.n}×</b> · Ø ${num(t.avg)}</span>`).join("")}</div>`:""}
+      <small>Has items in ${Math.round(100*x.n/c.n)} % of boards${x.avgBest?` · with at least 2 of these items avg ${num(x.avgBest)}`:""}${x.alt&&x.alt.length?` · also good: ${x.alt.map(esc).join(", ")}`:""}</small></div></div>`};
+  root.innerHTML=`<div class="euwhead"><h2>EUW Live</h2><span class="src">What the top ${EUW.players} are playing on EU West right now · ${EUW.games} ranked games, ${EUW.boards.toLocaleString("en-GB")} boards · patch ${esc(EUW.patch||"")} · as of ${esc(String(EUW.updated||DATA.updated).replace("T"," ").slice(0,16))} UTC</span></div>
+  <div class="euwnote">Top players on EUW only. Source: the latest ranked games of the top ${EUW.players} in the EUW leaderboard (rank ${EUW.players}: ${fmtR(cut)} ${cut.lp!=null?cut.lp+" LP":""}) and all boards from their lobbies. A board counts toward a comp if its strongest trait matches and the carry has 3 items. Riot doesn’t store positions, so the positioning comes from the comps on this site.</div>
+  ${EUW.topTraits&&EUW.topTraits.length?`<div class="euwtr"><span class="muted" style="border:0;background:none;padding-left:0">What the top ${EUW.players} play themselves:</span>${EUW.topTraits.slice(0,8).map(t=>`<span>${esc(t.t)} <b>${t.n}×</b> · avg ${num(t.avg)}</span>`).join("")}</div>`:""}
   <div class="euwg"><div class="euwl" role="tablist" aria-label="EUW Comps">${list}</div>
   <div class="ed" style="--tc:${tc}">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="tier ${c.tier}" style="min-width:42px;height:42px;font-size:24px">${c.tier}</span><div><h2 style="margin:0">${esc(c.name)}</h2><small class="muted">EUW Live · Ø Level ${num(c.lvl)} am Ende</small></div><button class="btn" data-share style="margin-left:auto">🔗 Teilen</button></div>
-    <div class="k"><div><b>${num(c.avg)}</b><small>Ø Platz</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div><div><b>${pct(c.win)}</b><small>Sieg</small></div><div><b>${c.n}</b><small>Boards</small></div>${c.topN?`<div><b>${num(c.topAvg)}</b><small>Ø der Top ${EUW.players} (${c.topN}×)</small></div>`:""}</div>
-    <div class="edb"><div><div class="lbl" style="margin-bottom:6px">Aufstellung (oben = vorne)</div>${miniBoard(c.final,c,{withItems:true,stars:true,lg:true})}</div>
-      <div><div class="lbl" style="margin-bottom:6px">Wie oft jede Unit drin ist</div><div class="efreq">${c.final.map(u=>`<div>${tile(u,{stars:c.stars[u]||0})}${Math.round(100*(c.freq[u]||0))} %</div>`).join("")}</div>
-      ${c.flex&&c.flex.length?`<div class="lbl" style="margin:12px 0 6px">Oft auch dabei</div><div class="efreq">${c.flex.map(u=>`<div>${tile(u)}${esc(u)}</div>`).join("")}</div>`:""}
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="tier ${c.tier}" style="min-width:42px;height:42px;font-size:24px">${c.tier}</span><div><h2 style="margin:0">${esc(c.name)}</h2><small class="muted">EUW Live · avg level ${num(c.lvl)} at the end</small></div><button class="btn" data-share style="margin-left:auto">🔗 Share</button></div>
+    <div class="k"><div><b>${num(c.avg)}</b><small>Avg place</small></div><div><b>${pct(c.top4)}</b><small>Top 4</small></div><div><b>${pct(c.win)}</b><small>Win</small></div><div><b>${c.n}</b><small>Boards</small></div>${c.topN?`<div><b>${num(c.topAvg)}</b><small>avg of the top ${EUW.players} (${c.topN}×)</small></div>`:""}</div>
+    <div class="edb"><div><div class="lbl" style="margin-bottom:6px">Positioning (top = front)</div>${miniBoard(c.final,c,{withItems:true,stars:true,lg:true})}</div>
+      <div><div class="lbl" style="margin-bottom:6px">How often each unit is in it</div><div class="efreq">${c.final.map(u=>`<div>${tile(u,{stars:c.stars[u]||0})}${Math.round(100*(c.freq[u]||0))} %</div>`).join("")}</div>
+      ${c.flex&&c.flex.length?`<div class="lbl" style="margin:12px 0 6px">Often included too</div><div class="efreq">${c.flex.map(u=>`<div>${tile(u)}${esc(u)}</div>`).join("")}</div>`:""}
       <div class="lbl" style="margin:12px 0 6px">Traits</div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${traitChips(c.final.map(n=>({n,s:c.stars[n]||1})))}</div></div></div>
     ${posTips(c,c.final)}
-    <div><h3 style="margin:0 0 8px">Beste Items</h3><div class="eit">${hold.map(iRow).join("")}</div>${compPrio(c)}</div>
-    ${others.length?`<div><div class="lbl" style="margin-bottom:6px">Items auf den anderen Units</div><div class="eother">${others.map(u=>`<div>${tile(u)}${c.items[u].i.map(itemBadge).join("")}</div>`).join("")}</div></div>`:""}
+    <div><h3 style="margin:0 0 8px">Best items</h3><div class="eit">${hold.map(iRow).join("")}</div>${compPrio(c)}</div>
+    ${others.length?`<div><div class="lbl" style="margin-bottom:6px">Items on the other units</div><div class="eother">${others.map(u=>`<div>${tile(u)}${c.items[u].i.map(itemBadge).join("")}</div>`).join("")}</div></div>`:""}
   </div></div>`;
 }
 $("#euw-root").addEventListener("click",e=>{const b=e.target.closest("[data-euw]");if(b){st.euw=b.dataset.euw;syncHash();renderEuw();if(innerWidth<1001)document.querySelector(".ed").scrollIntoView({behavior:"smooth"})}});
 
 /* ===== Champion- und Item-Statistiken (udata.json, wird bei Bedarf geladen) ===== */
 let UD=null,UDP=null;
-const CATL={all:"Alle",craft:"Standard",artifact:"Artefakte",radiant:"Strahlend",emblem:"Embleme",other:"Sonstige"};
+const CATL={all:"All",craft:"Standard",artifact:"Artifacts",radiant:"Radiant",emblem:"Emblems",other:"Other"};
 function loadUD(){if(UD)return Promise.resolve(UD);if(!UDP)UDP=fetch("udata.json?v="+encodeURIComponent(DATA.udata||DATA.updated)).then(r=>r.json()).then(d=>{UD=d;Object.entries(d.items||{}).forEach(([n,x])=>{const k=ikey(n);ICAT[k]=x.c;if(x.icon)MTI[k]=mtIcon(x.icon)});return d}).catch(()=>{UDP=null;return null});return UDP}
 const dlt=(v,base)=>{const d=v-base;const c=d<=-0.05?"g":d>=0.05?"b":"";return `<span class="dl ${c}">${d>0?"+":""}${num(d.toFixed(2))}</span>`};
-const nfmt=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1).replace(".",",")+"k":n.toLocaleString("de-DE");
+const nfmt=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1)+"k":n.toLocaleString("en-GB");
 const catTag=c=>c&&c!=="craft"?`<span class="cat ${c}">${CATL[c]||c}</span>`:"";
 function sortRows(rows,key){const f={avg:(a,b)=>a.avg-b.avg,top4:(a,b)=>b.top4-a.top4,win:(a,b)=>b.win-a.win,n:(a,b)=>b.n-a.n,d:(a,b)=>(a.avg-a.base)-(b.avg-b.base)}[key]||((a,b)=>a.avg-b.avg);return rows.slice().sort(f)}
 const th=(k,l,cur,attr,cls="n")=>`<th class="${cls}${cur===k?" on":""}" data-${attr}="${k}">${l}</th>`;
@@ -1751,47 +1751,47 @@ function renderChampPage(){
   const box=$("#chpage");if(!box)return;
   const n=st.champ||(UL.slice().sort((a,b)=>(a.st?a.st.avg:9)-(b.st?b.st.avg:9))[0]||{}).n;if(!n)return;st.champ=n;
   const u=U[n];
-  if(!UD){box.innerHTML='<div class="cp loading">Lade Champion-Statistiken …</div>';loadUD().then(d=>{if(d)renderChamps();else box.innerHTML='<div class="cp">Statistiken konnten nicht geladen werden.</div>'});return}
+  if(!UD){box.innerHTML='<div class="cp loading">Loading champion stats …</div>';loadUD().then(d=>{if(d)renderChamps();else box.innerHTML='<div class="cp">Stats could not be loaded.</div>'});return}
   const x=UD.units[n];
   const comps=compsWithUnit(n);const heroAugs=AUGS.filter(a=>a.h.includes(n));const trAugs=AUGS.filter(a=>a.t.some(t=>u.t.includes(t))&&a.c.includes("Trait")).slice(0,8);
-  const head=`<div class="ch1">${tile(n)}<div><h2>${esc(n)}</h2><small>${u.c} Gold${u.role?" · "+esc(u.role.label):""}</small><div class="tchips" style="margin-top:6px">${u.t.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div></div><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-share>🔗 Teilen</button><button class="btn" data-addb="${esc(n)}">In den Builder</button></div></div>
-    ${u.l?`<div class="unlocktxt">Freischalten: ${esc(u.u||"muss freigeschaltet werden")}</div>`:""}
-    ${u.ab?`<details><summary style="cursor:pointer"><b>${esc(u.ab)}</b> <span class="muted" style="font-size:12px">Fähigkeit anzeigen</span></summary><div class="abil">${esc(u.abdde||de(u.abd||""))}</div></details>`:""}`;
-  if(!x){box.innerHTML=`<div class="cp" style="--cc:var(--c${u.c})">${head}<div class="notebox">Für ${esc(n)} gibt es gerade keine Live-Daten.</div></div>`;return}
+  const head=`<div class="ch1">${tile(n)}<div><h2>${esc(n)}</h2><small>${u.c} Gold${u.role?" · "+esc(u.role.label):""}</small><div class="tchips" style="margin-top:6px">${u.t.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div></div><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-share>🔗 Share</button><button class="btn" data-addb="${esc(n)}">To the Builder</button></div></div>
+    ${u.l?`<div class="unlocktxt">Unlock: ${esc(u.u||"must be unlocked")}</div>`:""}
+    ${u.ab?`<details><summary style="cursor:pointer"><b>${esc(u.ab)}</b> <span class="muted" style="font-size:12px">Show ability</span></summary><div class="abil">${esc(u.abd||"")}</div></details>`:""}`;
+  if(!x){box.innerHTML=`<div class="cp" style="--cc:var(--c${u.c})">${head}<div class="notebox">For ${esc(n)} there is no live data right now.</div></div>`;return}
   const base=x.avg;
-  const kp=`<div class="ckpi"><div><b>${num(x.avg.toFixed(2))}</b><small>Ø Platz</small></div><div><b>${pct(x.top4)}</b><small>Top 4</small></div><div><b>${pct(x.win)}</b><small>Sieg</small></div><div><b>${nfmt(x.n)}</b><small>Spiele (3 Tage)</small></div><div><b>${num(x.pick.toFixed(2))}</b><small>pro Lobby</small></div></div>`;
-  const vcard=(label,v,all,hint)=>{if(!v)return"";return `<div class="${v.best?"best":""}"><span class="vl">${label}</span><b>${num(v.avg.toFixed(2))}</b> ${dlt(v.avg,base)}<small>${pct(v.top4)} Top 4 · ${nfmt(v.n)} Spiele${hint?" · "+hint:""}</small><div class="bar"><i style="width:${Math.round(100*v.n/all)}%"></i></div></div>`};
+  const kp=`<div class="ckpi"><div><b>${num(x.avg.toFixed(2))}</b><small>Avg place</small></div><div><b>${pct(x.top4)}</b><small>Top 4</small></div><div><b>${pct(x.win)}</b><small>Win</small></div><div><b>${nfmt(x.n)}</b><small>Games (3 days)</small></div><div><b>${num(x.pick.toFixed(2))}</b><small>per lobby</small></div></div>`;
+  const vcard=(label,v,all,hint)=>{if(!v)return"";return `<div class="${v.best?"best":""}"><span class="vl">${label}</span><b>${num(v.avg.toFixed(2))}</b> ${dlt(v.avg,base)}<small>${pct(v.top4)} Top 4 · ${nfmt(v.n)} games${hint?" · "+hint:""}</small><div class="bar"><i style="width:${Math.round(100*v.n/all)}%"></i></div></div>`};
   const starsArr=["1","2","3"].map(k=>x.stars[k]).filter(Boolean);const sall=starsArr.reduce((a,v)=>a+v.n,0)||1;
   const bestStar=starsArr.filter(v=>v.n>200).sort((a,b)=>a.avg-b.avg)[0];if(bestStar)bestStar.best=1;
-  const stars=["1","2","3"].map(k=>vcard("★".repeat(+k)+" Sterne",x.stars[k],sall,"")).join("");
+  const stars=["1","2","3"].map(k=>vcard("★".repeat(+k)+" stars",x.stars[k],sall,"")).join("");
   if(bestStar)delete bestStar.best;
   const nis=["0","1","2","3"].map(k=>x.nitems[k]).filter(Boolean);const nall=nis.reduce((a,v)=>a+v.n,0)||1;
-  const nitems=["0","1","2","3"].map(k=>vcard(k==="0"?"Ohne Items":k==="1"?"1 Item":k+" Items",x.nitems[k],nall,"")).join("");
+  const nitems=["0","1","2","3"].map(k=>vcard(k==="0"?"No items":k==="1"?"1 item":k+" items",x.nitems[k],nall,"")).join("");
   const cats=["all","craft","artifact","radiant","emblem","other"].filter(c=>c==="all"||x.items.some(i=>i.c===c));
   const cnt=c=>c==="all"?x.items.length:x.items.filter(i=>i.c===c).length;
   const minDef=Math.max(200,Math.round(x.n*0.003));const minN=chp.min||minDef;
   let body="";
   if(chp.tab==="builds"){
     const rows=sortRows(x.builds.map(b=>({...b,base})),chp.bsort);
-    body=`<div class="fbar">Sortieren: ${[["n","Beliebt"],["avg","Ø Platz"],["top4","Top 4"],["d","Verbesserung"]].map(([k,l])=>`<button class="chip" data-bsort="${k}" aria-pressed="${chp.bsort===k}">${l}</button>`).join("")}<span>Komplette 3-Item-Builds, ab ${nfmt(Math.max(100,Math.round(x.n*0.002)))} Spielen</span></div>
-    ${rows.length?`<div class="tw"><table class="st"><thead><tr><th>Build</th>${th("avg","Ø Platz",chp.bsort,"bsort")}${th("d","Δ zu "+esc(n),chp.bsort,"bsort")}${th("top4","Top 4",chp.bsort,"bsort")}<th class="n">Sieg</th>${th("n","Spiele",chp.bsort,"bsort")}</tr></thead><tbody>
-    ${rows.map(b=>`<tr><td><div class="its">${b.i.map(itemBadge).join("")}<span class="muted" style="font-size:11.5px;margin-left:6px">${b.i.map(esc).join(", ")}</span></div></td><td class="n">${num(b.avg.toFixed(2))}</td><td class="n">${dlt(b.avg,base)}</td><td class="n">${pct(b.top4)}</td><td class="n">${pct(b.win)}</td><td class="n">${nfmt(b.n)}<span class="pbar"><i style="width:${Math.round(100*b.n/rows.reduce((m,r)=>Math.max(m,r.n),1))}%"></i></span></td></tr>`).join("")}</tbody></table></div>`:'<div class="notebox">Für diesen Champion gibt es zu wenige komplette 3-Item-Builds. Schau unter „Einzelne Items“.</div>'}`;
+    body=`<div class="fbar">Sort: ${[["n","Popular"],["avg","Avg place"],["top4","Top 4"],["d","Improvement"]].map(([k,l])=>`<button class="chip" data-bsort="${k}" aria-pressed="${chp.bsort===k}">${l}</button>`).join("")}<span>Complete 3-item builds, from ${nfmt(Math.max(100,Math.round(x.n*0.002)))} games</span></div>
+    ${rows.length?`<div class="tw"><table class="st"><thead><tr><th>Build</th>${th("avg","Avg place",chp.bsort,"bsort")}${th("d","Δ vs "+esc(n),chp.bsort,"bsort")}${th("top4","Top 4",chp.bsort,"bsort")}<th class="n">Win</th>${th("n","Games",chp.bsort,"bsort")}</tr></thead><tbody>
+    ${rows.map(b=>`<tr><td><div class="its">${b.i.map(itemBadge).join("")}<span class="muted" style="font-size:11.5px;margin-left:6px">${b.i.map(esc).join(", ")}</span></div></td><td class="n">${num(b.avg.toFixed(2))}</td><td class="n">${dlt(b.avg,base)}</td><td class="n">${pct(b.top4)}</td><td class="n">${pct(b.win)}</td><td class="n">${nfmt(b.n)}<span class="pbar"><i style="width:${Math.round(100*b.n/rows.reduce((m,r)=>Math.max(m,r.n),1))}%"></i></span></td></tr>`).join("")}</tbody></table></div>`:'<div class="notebox">Too few complete 3-item builds for this champion. Check “Single items”.</div>'}`;
   }else if(chp.tab==="items"){
     const rows=sortRows(x.items.filter(i=>(chp.cat==="all"||i.c===chp.cat)&&i.n>=minN).map(i=>({...i,base})),chp.sort);
     body=`<div class="fbar">${cats.map(c=>`<button class="chip" data-ccat="${c}" aria-pressed="${chp.cat===c}">${CATL[c]} <small>${cnt(c)}</small></button>`).join("")}
-      <label>ab <select data-cmin>${[50,200,500,1000,5000,20000].concat([minDef]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b).map(v=>`<option value="${v}"${v===minN?" selected":""}>${nfmt(v)}</option>`).join("")}</select> Spielen</label></div>
-      ${rows.length?`<div class="tw"><table class="st"><thead><tr><th>Item</th>${th("avg","Ø Platz",chp.sort,"csort")}${th("d","Δ zu "+esc(n),chp.sort,"csort")}${th("top4","Top 4",chp.sort,"csort")}${th("win","Sieg",chp.sort,"csort")}${th("n","Spiele",chp.sort,"csort")}</tr></thead><tbody>
-      ${rows.map(i=>`<tr><td><div class="inm">${itemBadge(i.i)}<span>${esc(i.i)}</span>${catTag(i.c)}</div></td><td class="n">${num(i.avg.toFixed(2))}</td><td class="n">${dlt(i.avg,base)}</td><td class="n">${pct(i.top4)}</td><td class="n">${pct(i.win)}</td><td class="n">${nfmt(i.n)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="notebox">Keine Items mit so vielen Spielen. Stell die Mindestzahl niedriger.</div>'}
-      <p class="muted" style="font-size:12px;margin:0">Δ = wie viel besser (grün) oder schlechter (rot) ${esc(n)} mit diesem Item abschneidet als im Schnitt (Ø ${num(base.toFixed(2))}). Bei wenigen Spielen schwanken die Werte stark.</p>`;
+      <label>ab <select data-cmin>${[50,200,500,1000,5000,20000].concat([minDef]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b).map(v=>`<option value="${v}"${v===minN?" selected":""}>${nfmt(v)}</option>`).join("")}</select> games</label></div>
+      ${rows.length?`<div class="tw"><table class="st"><thead><tr><th>Item</th>${th("avg","Avg place",chp.sort,"csort")}${th("d","Δ vs "+esc(n),chp.sort,"csort")}${th("top4","Top 4",chp.sort,"csort")}${th("win","Win",chp.sort,"csort")}${th("n","Games",chp.sort,"csort")}</tr></thead><tbody>
+      ${rows.map(i=>`<tr><td><div class="inm">${itemBadge(i.i)}<span>${esc(i.i)}</span>${catTag(i.c)}</div></td><td class="n">${num(i.avg.toFixed(2))}</td><td class="n">${dlt(i.avg,base)}</td><td class="n">${pct(i.top4)}</td><td class="n">${pct(i.win)}</td><td class="n">${nfmt(i.n)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="notebox">No items with that many games. Lower the minimum.</div>'}
+      <p class="muted" style="font-size:12px;margin:0">Δ = how much better (green) or worse (red) ${esc(n)} does with this item than on average (avg ${num(base.toFixed(2))}). Values swing a lot with few games.</p>`;
   }else if(chp.tab==="comps"){
-    body=`<div class="clist">${comps.map(c=>compRow(c,roleTag(roleIn(c,n)))).join("")||'<span class="muted">In keiner der aktuellen Comps.</span>'}</div>`;
+    body=`<div class="clist">${comps.map(c=>compRow(c,roleTag(roleIn(c,n)))).join("")||'<span class="muted">Not in any of the current comps.</span>'}</div>`;
   }else{
-    body=heroAugs.length||trAugs.length?`<div class="augrows">${[...heroAugs,...trAugs].map(a=>`<button class="augrow" data-goaug="${esc(a.n)}"><span><b style="font-size:13px">${esc(a.n)}</b> <span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span>${a.st?` <span class="muted" style="font-size:12px">Ø ${num(a.st.avg)}</span>`:""}<span class="ad" style="display:block">${esc(de(a.d)).slice(0,160)}</span></span></button>`).join("")}</div>`:'<span class="muted">Keine passenden Augments.</span>';
+    body=heroAugs.length||trAugs.length?`<div class="augrows">${[...heroAugs,...trAugs].map(a=>`<button class="augrow" data-goaug="${esc(a.n)}"><span><b style="font-size:13px">${esc(a.n)}</b> <span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span>${a.st?` <span class="muted" style="font-size:12px">avg ${num(a.st.avg)}</span>`:""}<span class="ad" style="display:block">${esc(de(a.d)).slice(0,160)}</span></span></button>`).join("")}</div>`:'<span class="muted">No matching augments.</span>';
   }
-  const tabs=[["builds","Item-Builds",x.builds.length],["items","Einzelne Items",x.items.length],["comps","Comps",comps.length],["augs","Augments",heroAugs.length+trAugs.length]];
+  const tabs=[["builds","Item-Builds",x.builds.length],["items","Single items",x.items.length],["comps","Comps",comps.length],["augs","Augments",heroAugs.length+trAugs.length]];
   box.innerHTML=`<div class="cp" style="--cc:var(--c${u.c})">${head}${kp}
-    <div><div class="lbl" style="margin-bottom:6px">Varianten nach Sternen</div><div class="vgrid">${stars}</div></div>
-    <div><div class="lbl" style="margin-bottom:6px">Nach Anzahl Items</div><div class="vgrid">${nitems}</div></div>
+    <div><div class="lbl" style="margin-bottom:6px">Variants by stars</div><div class="vgrid">${stars}</div></div>
+    <div><div class="lbl" style="margin-bottom:6px">By number of items</div><div class="vgrid">${nitems}</div></div>
     <div class="ctabs" role="tablist">${tabs.map(([k,l,c])=>`<button role="tab" data-ctab="${k}" aria-selected="${chp.tab===k}">${l}<small>${c}</small></button>`).join("")}</div>
     ${body}</div>`;
 }
@@ -1799,12 +1799,12 @@ $("#chpage")&&$("#chpage").addEventListener("click",e=>{const t=e.target.closest
   if(t.dataset.ctab)chp.tab=t.dataset.ctab;if(t.dataset.ccat)chp.cat=t.dataset.ccat;if(t.dataset.csort)chp.sort=t.dataset.csort;if(t.dataset.bsort)chp.bsort=t.dataset.bsort;renderChampPage()});
 $("#chpage")&&$("#chpage").addEventListener("change",e=>{if(e.target.matches("[data-cmin]")){chp.min=+e.target.value;renderChampPage()}});
 
-/* ===== Items & Artefakte: welches Item auf welchem Champion ===== */
+/* ===== Items & Artifacts: welches Item auf welchem Champion ===== */
 const ixf={cat:"artifact",q:"",cost:0,trait:"",min:300,mode:"item",sort:"avg",item:"",show:{}};
 function ixPairs(){const out=[];Object.entries(UD.units).forEach(([n,x])=>{const u=U[n];if(!u)return;x.items.forEach(i=>out.push({...i,u:n,base:x.avg,c0:u.c,t:u.t}))});return out}
 function renderItemx(){
   const root=$("#itemx-root");
-  if(!UD){root.innerHTML='<div class="loading">Lade Item-Statistiken …</div>';loadUD().then(d=>{if(d)renderItemx();else root.innerHTML='<div class="empty">Statistiken konnten nicht geladen werden.</div>'});return}
+  if(!UD){root.innerHTML='<div class="loading">Loading item stats …</div>';loadUD().then(d=>{if(d)renderItemx();else root.innerHTML='<div class="empty">Stats could not be loaded.</div>'});return}
   const q=ixf.q.toLowerCase();
   const pairs=ixPairs().filter(p=>(ixf.cat==="all"||p.c===ixf.cat)&&p.n>=ixf.min&&(!ixf.cost||p.c0===ixf.cost)&&(!ixf.trait||p.t.includes(ixf.trait))&&(!q||p.i.toLowerCase().includes(q)||p.u.toLowerCase().includes(q))&&(!ixf.item||p.i===ixf.item));
   const traits=[...new Set(UL.flatMap(u=>u.t))].sort((a,b)=>a.localeCompare(b));
@@ -1814,25 +1814,25 @@ function renderItemx(){
   if(ixf.mode==="item"){
     const by={};pairs.forEach(p=>(by[p.i]=by[p.i]||[]).push(p));
     const items=Object.entries(by).map(([i,l])=>({i,l:sortRows(l,ixf.sort),g:UD.items[i]||{}})).sort((a,b)=>(a.l[0][ixf.sort==="n"?"n":"avg"]-b.l[0][ixf.sort==="n"?"n":"avg"])*(ixf.sort==="n"?-1:1));
-    body=items.length?`<div class="ixgrid">${items.map(it=>{const lim=ixf.show[it.i]?20:6;return `<div class="ixc"><div class="ih">${itemBadge(it.i)}<div><b>${esc(it.i)}</b><small>${catTag(it.g.c)} ${it.g.avg?`Ø ${num(it.g.avg.toFixed(2))} gesamt · ${nfmt(it.g.n)} Mal gebaut`:""}</small></div></div>
+    body=items.length?`<div class="ixgrid">${items.map(it=>{const lim=ixf.show[it.i]?20:6;return `<div class="ixc"><div class="ih">${itemBadge(it.i)}<div><b>${esc(it.i)}</b><small>${catTag(it.g.c)} ${it.g.avg?`avg ${num(it.g.avg.toFixed(2))} overall · ${nfmt(it.g.n)} times built`:""}</small></div></div>
       ${it.l.slice(0,lim).map(p=>`<button class="cr" data-champ="${esc(p.u)}" data-ixgo="1">${tile(p.u)}<span><b>${esc(p.u)}</b> <span class="muted" style="font-size:11px">${p.c0} Gold</span></span><span>${num(p.avg.toFixed(2))} ${dlt(p.avg,p.base)}</span><span class="n">${pct(p.top4)}<br>${nfmt(p.n)}</span></button>`).join("")}
-      ${it.l.length>6?`<button class="more" data-ixmore="${esc(it.i)}">${ixf.show[it.i]?"Weniger":"Alle "+it.l.length+" Champions"}</button>`:""}</div>`}).join("")}</div>`:'<div class="empty">Nichts gefunden. Probier weniger Mindestspiele oder eine andere Kategorie.</div>';
+      ${it.l.length>6?`<button class="more" data-ixmore="${esc(it.i)}">${ixf.show[it.i]?"Less":"All "+it.l.length+" champions"}</button>`:""}</div>`}).join("")}</div>`:'<div class="empty">Nothing found. Try fewer minimum games or another category.</div>';
   }else{
     const rows=sortRows(pairs,ixf.sort).slice(0,250);
-    body=rows.length?`<div class="tw"><table class="st"><thead><tr><th>Item</th><th>Champion</th>${th("avg","Ø Platz",ixf.sort,"ixsort")}${th("d","Δ zum Champion",ixf.sort,"ixsort")}${th("top4","Top 4",ixf.sort,"ixsort")}${th("win","Sieg",ixf.sort,"ixsort")}${th("n","Spiele",ixf.sort,"ixsort")}</tr></thead><tbody>
-      ${rows.map(p=>`<tr><td><div class="inm">${itemBadge(p.i)}<span>${esc(p.i)}</span>${catTag(p.c)}</div></td><td><button class="inm" data-champ="${esc(p.u)}" data-ixgo="1" style="all:unset;cursor:pointer;display:flex;gap:8px;align-items:center">${tile(p.u)}<span>${esc(p.u)}</span></button></td><td class="n">${num(p.avg.toFixed(2))}</td><td class="n">${dlt(p.avg,p.base)}</td><td class="n">${pct(p.top4)}</td><td class="n">${pct(p.win)}</td><td class="n">${nfmt(p.n)}</td></tr>`).join("")}</tbody></table></div>${pairs.length>250?`<p class="muted" style="font-size:12px">Die besten 250 von ${pairs.length} Kombinationen. Filter enger, um mehr zu sehen.</p>`:""}`:'<div class="empty">Nichts gefunden.</div>';
+    body=rows.length?`<div class="tw"><table class="st"><thead><tr><th>Item</th><th>Champion</th>${th("avg","Avg place",ixf.sort,"ixsort")}${th("d","Δ vs champion",ixf.sort,"ixsort")}${th("top4","Top 4",ixf.sort,"ixsort")}${th("win","Win",ixf.sort,"ixsort")}${th("n","Games",ixf.sort,"ixsort")}</tr></thead><tbody>
+      ${rows.map(p=>`<tr><td><div class="inm">${itemBadge(p.i)}<span>${esc(p.i)}</span>${catTag(p.c)}</div></td><td><button class="inm" data-champ="${esc(p.u)}" data-ixgo="1" style="all:unset;cursor:pointer;display:flex;gap:8px;align-items:center">${tile(p.u)}<span>${esc(p.u)}</span></button></td><td class="n">${num(p.avg.toFixed(2))}</td><td class="n">${dlt(p.avg,p.base)}</td><td class="n">${pct(p.top4)}</td><td class="n">${pct(p.win)}</td><td class="n">${nfmt(p.n)}</td></tr>`).join("")}</tbody></table></div>${pairs.length>250?`<p class="muted" style="font-size:12px">The best 250 of ${pairs.length} combinations. Narrow the filters to see more.</p>`:""}`:'<div class="empty">Nothing found.</div>';
   }
-  root.innerHTML=`<div class="ixhead"><h2>Items &amp; Artefakte</h2><span class="muted" style="font-size:12.5px">Welches Item auf welchem Champion am besten ist · MetaTFT Live Ranked, letzte 3 Tage, ${nfmt(UD.games)} Spiele</span></div>
+  root.innerHTML=`<div class="ixhead"><h2>Items &amp; Artifacts</h2><span class="muted" style="font-size:12.5px">Which item is best on which champion · MetaTFT Live Ranked, last 3 days, ${nfmt(UD.games)} games</span></div>
   <div class="ixpanel">
-    <div class="fbar"><b style="color:var(--ink)">Kategorie</b>${cats.map(c=>`<button class="chip" data-ixcat="${c}" aria-pressed="${ixf.cat===c}">${CATL[c]} <small>${ccount(c)}</small></button>`).join("")}</div>
-    <div class="fbar"><b style="color:var(--ink)">Kosten</b>${[0,1,2,3,4,5,7].map(c=>`<button class="chip" data-ixcost="${c}" aria-pressed="${ixf.cost===c}">${c||"Alle"}</button>`).join("")}
-      <select data-ixtrait><option value="">Alle Traits</option>${traits.map(t=>`<option${t===ixf.trait?" selected":""}>${esc(t)}</option>`).join("")}</select>
-      <input type="search" data-ixq placeholder="Item oder Champion suchen" value="${esc(ixf.q)}">
-      <label>ab <select data-ixmin>${[50,100,300,1000,3000,10000].map(v=>`<option value="${v}"${v===ixf.min?" selected":""}>${nfmt(v)}</option>`).join("")}</select> Spielen</label></div>
-    <div class="fbar"><b style="color:var(--ink)">Ansicht</b><button class="chip" data-ixmode="item" aria-pressed="${ixf.mode==="item"}">Pro Item</button><button class="chip" data-ixmode="table" aria-pressed="${ixf.mode==="table"}">Alle Kombinationen</button>
-      <b style="color:var(--ink);margin-left:8px">Sortieren</b>${[["avg","Ø Platz"],["d","Verbesserung"],["top4","Top 4"],["n","Spiele"]].map(([k,l])=>`<button class="chip" data-ixsort="${k}" aria-pressed="${ixf.sort===k}">${l}</button>`).join("")}
+    <div class="fbar"><b style="color:var(--ink)">Category</b>${cats.map(c=>`<button class="chip" data-ixcat="${c}" aria-pressed="${ixf.cat===c}">${CATL[c]} <small>${ccount(c)}</small></button>`).join("")}</div>
+    <div class="fbar"><b style="color:var(--ink)">Cost</b>${[0,1,2,3,4,5,7].map(c=>`<button class="chip" data-ixcost="${c}" aria-pressed="${ixf.cost===c}">${c||"All"}</button>`).join("")}
+      <select data-ixtrait><option value="">All traits</option>${traits.map(t=>`<option${t===ixf.trait?" selected":""}>${esc(t)}</option>`).join("")}</select>
+      <input type="search" data-ixq placeholder="Search item or champion" value="${esc(ixf.q)}">
+      <label>ab <select data-ixmin>${[50,100,300,1000,3000,10000].map(v=>`<option value="${v}"${v===ixf.min?" selected":""}>${nfmt(v)}</option>`).join("")}</select> games</label></div>
+    <div class="fbar"><b style="color:var(--ink)">View</b><button class="chip" data-ixmode="item" aria-pressed="${ixf.mode==="item"}">Per item</button><button class="chip" data-ixmode="table" aria-pressed="${ixf.mode==="table"}">All combinations</button>
+      <b style="color:var(--ink);margin-left:8px">Sort</b>${[["avg","Avg place"],["d","Improvement"],["top4","Top 4"],["n","Games"]].map(([k,l])=>`<button class="chip" data-ixsort="${k}" aria-pressed="${ixf.sort===k}">${l}</button>`).join("")}
       ${ixf.item?`<button class="chip" data-ixclear aria-pressed="true">${esc(ixf.item)} ✕</button>`:""}</div>
-    <p class="muted" style="margin:0;font-size:12px">Δ zeigt, wie viel besser (grün) der Champion mit dem Item abschneidet als in seinem Schnitt. „Verbesserung“ sortiert danach, das ist oft aussagekräftiger als der reine Ø Platz, weil starke Champions sowieso gut platzieren.</p>
+    <p class="muted" style="margin:0;font-size:12px">Δ shows how much better (green) the champion does with the item than its own average. “Improvement” sorts by it, which often tells you more than raw avg place because strong champions place well anyway.</p>
   </div>${body}`;
 }
 $("#itemx-root").addEventListener("click",e=>{const t=e.target.closest("[data-ixcat],[data-ixcost],[data-ixmode],[data-ixsort],[data-ixmore],[data-ixclear],[data-ixgo]");if(!t)return;
@@ -1881,9 +1881,9 @@ function route(){
 }
 /* Teilbare Links: #comps/<id>, #champs/<Name>, #augs/<Name> */
 function syncHash(){const v=st.view;const sub=v==="comps"?st.comp:v==="champs"?st.champ:v==="augs"?st.aug:v==="euw"?st.euw:v==="itemx"?(ixf.item||""):"";const want="#"+v+(sub?"/"+encodeURIComponent(sub):"");if(location.hash!==want)history.replaceState(null,"",want)}
-function shareLink(){const url=location.href;const done=()=>toast("Link kopiert, schick ihn deinen Freunden");
+function shareLink(){const url=location.href;const done=()=>toast("Link copied, send it to your friends");
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:document.title,url}).catch(()=>{});return}
-  if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,()=>prompt("Link kopieren:",url));else prompt("Link kopieren:",url)}
+  if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,()=>prompt("Copy link:",url));else prompt("Copy link:",url)}
 window.addEventListener("hashchange",route);
 document.addEventListener("click",e=>{if(e.target.closest("[data-share]")){e.preventDefault();shareLink()}});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -1891,7 +1891,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")openSide(false)});
 document.addEventListener("click",e=>{if(document.body.classList.contains("sideopen")&&!e.target.closest("#side")&&!e.target.closest("[data-champ]")&&!e.target.closest("[data-goaug]")&&!e.target.closest(".sidebtn"))openSide(false)},true);
 addEventListener("scroll",()=>$("#totop").classList.toggle("on",scrollY>600),{passive:true});
 $("#totop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-$("#meta").innerHTML=DATA.site?"by meloo - wird alle 30 Minuten aktualisiert":`Live Ranked · Patch 19.1 · Stand ${new Date(DATA.updated).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})} Uhr · ${DATA.site?"wird alle 30 Minuten aktualisiert":"wird stündlich aktualisiert"} · ${COMPS.length} Comps · ${UL.length} Champions · ${AUGS.length} Augments · Daten: MetaTFT`;
+$("#meta").innerHTML=DATA.site?"by meloo - updated every 30 minutes":`Live Ranked · Patch 19.1 · as of ${new Date(DATA.updated).toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"})} · ${DATA.site?"updated every 30 minutes":"updated hourly"} · ${COMPS.length} comps · ${UL.length} champions · ${AUGS.length} augments · Data: MetaTFT`;
 if(!Object.keys(board).length){const c=COMPS[0];loadBoard(lateBoard(c),c,c.name)}
 if(DATA.site){$("#ownimg").remove();$("#ownimghelp").remove()}
 iconInfo();route();

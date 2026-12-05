@@ -177,10 +177,10 @@ def clean_desc(desc,cv=None,ct=None,av=None,stars=3):
     t=re.sub(r'%i:[a-zA-Z]+%','',t)
     t=re.sub(r'[ \t]+',' ',t);t=re.sub(r'\n{3,}','\n\n',t)
     return t.strip()
-ROLE_DE={'Tank':'Tank','Fighter':'Fighter','Marksman':'Schütze','Caster':'Caster','Assassin':'Assassine','Specialist':'Spezialist'}
+ROLE_DE={'Tank':'Tank','Fighter':'Fighter','Marksman':'Marksman','Caster':'Caster','Assassin':'Assassin','Specialist':'Specialist'}
 def role_of(x):
     r=(x.get('role') or '').replace('DA_Role_','')
-    dmg='Magie' if r.startswith('Magic') else ('Angriff' if r.startswith('Attack') else '')
+    dmg='Magic' if r.startswith('Magic') else ('Attack' if r.startswith('Attack') else '')
     kind=re.sub(r'^(Magic|Attack|Hybrid)','',r)
     return {'raw':r,'tank':'Tank' in r,'label':(ROLE_DE.get(kind,kind) + (f' ({dmg})' if dmg else '')).strip()}
 # Deutsche Fähigkeitstexte: Zahlen kommen immer frisch aus den Daten, nur der Text ist übersetzt.
@@ -231,7 +231,7 @@ try:
         if s_>=100: augstats[a]={'avg':round(sum((i+1)*v for i,v in enumerate(p))/s_,2),'top4':round(sum(p[:4])/s_,3),'win':round(p[0]/s_,3),'n':s_}
 except Exception as e: print('aug stats fehlgeschlagen',e)
 trapi={t['apiName']:t['name'] for t in z['traits']}
-CAT_DE={'Economic':'Gold','GrantsItems':'Items','Trait':'Trait','RandomAugment':'Zufall','Reroll':'Reroll','Hero':'Hero','GrantsEmblem':'Embleme','Positioning':'Positionierung','NoLowHealth':'Sonstiges'}
+CAT_DE={'Economic':'Gold','GrantsItems':'Items','Trait':'Trait','RandomAugment':'Random','Reroll':'Reroll','Hero':'Hero','GrantsEmblem':'Emblems','Positioning':'Positioning','NoLowHealth':'Other'}
 AUG=[]
 unames=sorted([u['n'] for u in UN],key=len,reverse=True)
 for a in z['augments']:
@@ -240,7 +240,7 @@ for a in z['augments']:
         if t.startswith('Augment.Category.'):
             c=t.split('.')[2];c=CAT_DE.get(c,c)
             if c not in cats: cats.append(c)
-    if not cats: cats=['Kampf' if 'combat' in a.get('manual_tags',[]) else 'Sonstiges']
+    if not cats: cats=['Combat' if 'combat' in a.get('manual_tags',[]) else 'Other']
     desc=clean_desc(a.get('desc',''),a.get('curveValues'),a.get('curveTable'),None,1)
     tr_=[trapi.get(t,t) for t in a.get('associatedTraits',[])]
     hero=[n for n in unames if 'Hero' in cats and re.search(r'\b'+re.escape(n)+r'\b',desc)][:1]
@@ -362,7 +362,7 @@ t=open(TPL).read()
 assert '__DATA__' in t
 t=t.replace('const DATA=__DATA__;','const DATA='+open('data.json').read()+';')
 _st=[c['name'] for c in sorted(comps,key=lambda c:c['avg']) if c['tier']=='S'][:4]
-_og=('S-Tier gerade: '+', '.join(_st)+'. ' if _st else '')+'Comps, Boards, Items, Artefakte und Augments für TFT Set 19 (Live Ranked), alle 30 Minuten neu.'
+_og=('S tier right now: '+', '.join(_st)+'. ' if _st else '')+'Comps, boards, items, artifacts and augments for TFT Set 19 (Live Ranked), updated every 30 minutes.'
 t=t.replace('__OGDESC__',_og.replace('"','&quot;'))
 open(OUT,'w').write(t)
 print('OK comps',len(comps),'size',len(t))
