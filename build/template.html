@@ -894,7 +894,7 @@ function roleCard(c,u,kind,i){const it=c.items[u]?c.items[u].i:(BEST[u]||[]);
   return `<div class="rolecard ${kind}"><button data-champ="${esc(u)}" title="Infos zu ${esc(u)}">${tile(u)}</button><div><span class="rl">${kind==="carry"?(i?"Zweiter Carry":"Main Carry"):"Main Tank"}</span><b>${esc(u)}</b><div class="ilist">${it.map(x=>`<span>${itemBadge(x)}${esc(x)}</span>`).join("")}</div></div></div>`}
 function augSection(c){const r=augsForComp(c);
   if(!r.list.length)return '<p class="muted" style="font-size:13px;margin:0">Keine passenden Augments gefunden.</p>';
-  return `${r.real?"":'<p class="muted" style="font-size:12.5px;margin:0 0 8px">Auf dem PBE gibt es noch keine Augment-Platzierungen. Hier stehen Augments, die über Trait oder Champion zu dieser Comp passen. Mit echten Daten werden sie automatisch nach Platzierung sortiert.</p>'}
+  return `${r.real?"":'<p class="muted" style="font-size:12.5px;margin:0 0 8px">Für diese Comp gibt es noch keine Augment-Platzierungen. Hier stehen Augments, die über Trait oder Champion zu dieser Comp passen. Mit echten Daten werden sie automatisch nach Platzierung sortiert.</p>'}
   <div class="auglist" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${r.list.map(x=>`<button class="aug" data-goaug="${esc(x.a.n)}"><span class="an"><span>${esc(x.a.n)}</span><span class="rar ${x.a.r}">${RAR_DE[x.a.r]||x.a.r}</span></span><span class="ad">${esc(de(x.a.d||""))}</span>${x.avg!=null?`<span class="am"><span>Ø ${num(x.avg)} in dieser Comp · ${x.n.toLocaleString("de-DE")} Spiele</span></span>`:""}</button>`).join("")}</div>`}
 function renderDetail(){if(typeof syncHash==="function")syncHash();
   const c=COMPS.find(x=>x.id===st.comp);const d=$("#detail");
@@ -1000,7 +1000,7 @@ function augDetail(a){
     ${a.t.length?`<div class="lbl">Trait</div><div class="tchips">${a.t.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div>`:""}
     ${a.h.length?`<div class="lbl">Champion</div><button class="crow" data-champ="${esc(a.h[0])}" style="grid-template-columns:auto 1fr">${tile(a.h[0])}<span class="nm">${esc(a.h[0])}</span></button>`:""}
     <div class="lbl">Platzierung</div>
-    ${a.st?statLine(a.st):`<div class="notebox">Für Augments liefert MetaTFT auf dem PBE noch keine Platzierungen. Sobald Daten da sind, erscheinen sie hier automatisch.</div>`}
+    ${a.st?statLine(a.st):`<div class="notebox">Für dieses Augment gibt es noch keine Platzierungen. Sobald Daten da sind, erscheinen sie hier automatisch.</div>`}
     <div class="lbl">${r.real?"Beste Comps mit diesem Augment":"Passende Comps (über Trait oder Champion)"}</div>
     <div class="clist">${r.list.slice(0,10).map(x=>compRow(x.c,x.s?` <span class="muted" style="font-size:11.5px">· mit Augment Ø ${num(x.s.avg)}</span>`:"")).join("")||'<span class="muted" style="font-size:12.5px">Passt zu keiner bestimmten Comp, ist eher allgemein nutzbar.</span>'}</div>
   </div>`;
@@ -1055,7 +1055,7 @@ $("#ch-trait").onchange=e=>{chf.trait=e.target.value;renderChamps()};
 const auf={rar:"alle",cat:"alle",q:""};
 const AUGCATS=[...new Set(AUGS.flatMap(a=>a.c))].sort((a,b)=>a.localeCompare(b));
 function renderAugs(){if(typeof syncHash==="function")syncHash();
-  $("#aug-intro").textContent=`Alle ${AUGS.length} Augments aus Set 19. ${DATA.augstats?"Mit Platzierungen von MetaTFT.":"Auf dem PBE liefert MetaTFT noch keine Augment-Platzierungen. Sie erscheinen hier automatisch, sobald es Daten gibt. Bis dahin siehst du, welche Comps über Trait oder Champion zum Augment passen."} Die Beschreibungen stammen aus den offiziellen Set-Daten und sind auf Englisch. Klick ein Augment an und dann „Auf Deutsch übersetzen“, die Übersetzung bleibt in deinem Browser gespeichert.`;
+  $("#aug-intro").textContent=`Alle ${AUGS.length} Augments aus Set 19. ${DATA.augstats?"Mit Platzierungen von MetaTFT.":"MetaTFT liefert gerade keine Augment-Platzierungen. Sie erscheinen hier automatisch, sobald es Daten gibt. Bis dahin siehst du, welche Comps über Trait oder Champion zum Augment passen."} Die Beschreibungen stammen aus den offiziellen Set-Daten und sind auf Englisch. Klick ein Augment an und dann „Auf Deutsch übersetzen“, die Übersetzung bleibt in deinem Browser gespeichert.`;
   chipRow("#au-rar",[["alle","Alle"],["Silver","Silber"],["Gold","Gold"],["Prismatic","Prismatisch"]],auf.rar,"aurar");
   chipRow("#au-cat",[["alle","Alle"],...AUGCATS.map(c=>[c,c])],auf.cat,"aucat");
   const q=auf.q.toLowerCase();
@@ -1260,7 +1260,7 @@ function renderAssist(){
     const rows=augs.map(n=>{const a=AUGMAP[n];const fitTop=res.find(r=>r.augBest===n);let basis,score;
       if(a.st){score=10-a.st.avg;basis=`Ø Platz ${num(a.st.avg)} insgesamt`}else if(fitTop){score=5-res.indexOf(fitTop);basis=`passt zu ${fitTop.c.name}`}else{score=a.c.includes("Items")?1.5:a.c.includes("Gold")?1.2:1;basis="passt zu keiner der Top-Comps, eher allgemein"}
       return {a,score,basis}}).sort((x,y)=>y.score-x.score);
-    augRec=`<div class="panel sbox"><h3>Augment-Empfehlung</h3><div class="augrows">${rows.map((r,i)=>`<button class="augrow" data-goaug="${esc(r.a.n)}"><span><b style="font-size:14px">${i===0?"★ ":""}${esc(r.a.n)}</b> <span class="rar ${r.a.r}">${RAR_DE[r.a.r]||r.a.r}</span><span class="ad" style="display:block">${esc(r.basis)}</span></span></button>`).join("")}</div>${augs.some(n=>!AUGMAP[n].st)?'<p class="muted" style="font-size:12px;margin:0">Ohne Augment-Platzierungen (PBE) bewertet der Assistent danach, wie gut das Augment zu den besten Comps für dich passt.</p>':""}</div>`;
+    augRec=`<div class="panel sbox"><h3>Augment-Empfehlung</h3><div class="augrows">${rows.map((r,i)=>`<button class="augrow" data-goaug="${esc(r.a.n)}"><span><b style="font-size:14px">${i===0?"★ ":""}${esc(r.a.n)}</b> <span class="rar ${r.a.r}">${RAR_DE[r.a.r]||r.a.r}</span><span class="ad" style="display:block">${esc(r.basis)}</span></span></button>`).join("")}</div>${augs.some(n=>!AUGMAP[n].st)?'<p class="muted" style="font-size:12px;margin:0">Ohne Augment-Platzierungen bewertet der Assistent danach, wie gut das Augment zu den besten Comps für dich passt.</p>':""}</div>`;
   }
   $("#as-result").innerHTML=`${!anyInput?'<div class="notebox" style="margin-bottom:12px">Noch nichts eingetragen. Unten stehen die stärksten Comps allgemein. Trag Komponenten, Units oder Augments ein, dann passt der Assistent die Empfehlung an.</div>':""}
   <div class="agrid" style="grid-template-columns:minmax(0,2fr) minmax(280px,1fr)"><div class="res">${top.map((r,i)=>{const c=r.c;return `<div class="panel rcard">
@@ -1719,7 +1719,7 @@ function renderEuw(){
       <div class="ii">${x.i.map(i=>`<span>${itemBadge(i)}${esc(i)}${recipeHtml(i)}</span>`).join("")}</div>
       <small>Hat Items in ${Math.round(100*x.n/c.n)} % der Boards${x.avgBest?` · mit mind. 2 dieser Items Ø ${num(x.avgBest)}`:""}${x.alt&&x.alt.length?` · auch gut: ${x.alt.map(esc).join(", ")}`:""}</small></div></div>`};
   root.innerHTML=`<div class="euwhead"><h2>EUW Live</h2><span class="src">Was die Top ${EUW.players} auf EU West gerade spielen · ${EUW.games} Ranked-Spiele, ${EUW.boards.toLocaleString("de-DE")} Boards · Patch ${esc(EUW.patch||"")} · Stand ${esc(String(EUW.updated||DATA.updated).replace("T"," ").slice(0,16))} UTC</span></div>
-  <div class="euwnote">Nur die Top-Spieler auf EUW. Quelle sind die letzten Ranked-Spiele der Top ${EUW.players} im EUW-Leaderboard (Platz ${EUW.players}: ${fmtR(cut)} ${cut.lp!=null?cut.lp+" LP":""}) und alle Boards aus ihren Lobbys. Ein Board zählt zu einer Comp, wenn sein stärkster Trait passt und der Carry 3 Items hat. Riot speichert keine Positionen, die Aufstellung kommt deshalb aus den PBE-Comps der Seite.</div>
+  <div class="euwnote">Nur die Top-Spieler auf EUW. Quelle sind die letzten Ranked-Spiele der Top ${EUW.players} im EUW-Leaderboard (Platz ${EUW.players}: ${fmtR(cut)} ${cut.lp!=null?cut.lp+" LP":""}) und alle Boards aus ihren Lobbys. Ein Board zählt zu einer Comp, wenn sein stärkster Trait passt und der Carry 3 Items hat. Riot speichert keine Positionen, die Aufstellung kommt deshalb aus den Comps der Seite.</div>
   ${EUW.topTraits&&EUW.topTraits.length?`<div class="euwtr"><span class="muted" style="border:0;background:none;padding-left:0">Das spielen die Top ${EUW.players} selbst:</span>${EUW.topTraits.slice(0,8).map(t=>`<span>${esc(t.t)} <b>${t.n}×</b> · Ø ${num(t.avg)}</span>`).join("")}</div>`:""}
   <div class="euwg"><div class="euwl" role="tablist" aria-label="EUW Comps">${list}</div>
   <div class="ed" style="--tc:${tc}">
@@ -1891,7 +1891,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")openSide(false)});
 document.addEventListener("click",e=>{if(document.body.classList.contains("sideopen")&&!e.target.closest("#side")&&!e.target.closest("[data-champ]")&&!e.target.closest("[data-goaug]")&&!e.target.closest(".sidebtn"))openSide(false)},true);
 addEventListener("scroll",()=>$("#totop").classList.toggle("on",scrollY>600),{passive:true});
 $("#totop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-$("#meta").innerHTML=DATA.site?"by meloo - wird alle 30 Minuten aktualisiert":`Prismatic Tour · PBE 19.1 · Stand ${new Date(DATA.updated).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})} Uhr · ${DATA.site?"wird alle 30 Minuten aktualisiert":"wird stündlich aktualisiert"} · ${COMPS.length} Comps · ${UL.length} Champions · ${AUGS.length} Augments · Daten: MetaTFT`;
+$("#meta").innerHTML=DATA.site?"by meloo - wird alle 30 Minuten aktualisiert":`Live Ranked · Patch 19.1 · Stand ${new Date(DATA.updated).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})} Uhr · ${DATA.site?"wird alle 30 Minuten aktualisiert":"wird stündlich aktualisiert"} · ${COMPS.length} Comps · ${UL.length} Champions · ${AUGS.length} Augments · Daten: MetaTFT`;
 if(!Object.keys(board).length){const c=COMPS[0];loadBoard(lateBoard(c),c,c.name)}
 if(DATA.site){$("#ownimg").remove();$("#ownimghelp").remove()}
 iconInfo();route();

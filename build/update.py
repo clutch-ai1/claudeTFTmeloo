@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# Holt die aktuellen Live-Ranked-Daten von MetaTFT (QUEUE=PBE für den PBE) und baut index.html aus template.html neu.
+# Holt die aktuellen Live-Ranked-Daten von MetaTFT und baut index.html aus template.html neu.
 # Aufruf: python3 update.py <arbeitsordner> <template.html> <ausgabe index.html>
 import json,re,glob,os,sys,collections,datetime,urllib.request,concurrent.futures as cf
 W=sys.argv[1];TPL=os.path.abspath(sys.argv[2]);OUT=os.path.abspath(sys.argv[3]);HIST=os.path.abspath(sys.argv[4]) if len(sys.argv)>4 else None
 HERE=os.path.dirname(os.path.abspath(__file__))
-QUEUE=os.environ.get('QUEUE','1100')  # 1100 = Live Ranked, 'PBE' = PBE
+QUEUE=os.environ.get('QUEUE','1100')  # 1100 = Live Ranked
 SHEETS=os.path.abspath(os.environ['SHEETS']) if os.environ.get('SHEETS') else None
 DOCS=os.path.abspath(os.environ['DOCS']) if os.environ.get('DOCS') else None
 os.makedirs(W,exist_ok=True);os.chdir(W)
