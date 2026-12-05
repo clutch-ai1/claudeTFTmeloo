@@ -560,6 +560,59 @@ body.sideopen .layout.drawer .lside{transform:none}
 .eother>div{display:flex;align-items:center;gap:6px;background:var(--panel-2);border-radius:10px;padding:5px 8px;font-size:12px}
 .eother .tile{--s:30px}.eother .it{width:20px;height:20px}
 .efreq{display:flex;flex-wrap:wrap;gap:8px}.efreq>div{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;font-size:11px;color:var(--muted)}.efreq .tile{--s:40px}
+
+/* ===== Champion-Seite ===== */
+.chx>*{min-width:0}#view-champs{overflow-x:hidden}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){table.st .its .muted{display:none}.cp{padding:12px}.cp .ch1 h2{font-size:24px}.cp .ch1>div:last-child{margin-left:0}}
+.chx{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media (max-width:1000px){.chx{grid-template-columns:minmax(0,1fr)}.chx #chpage{order:-1}}
+.chx .chgrid{display:flex;flex-direction:column;gap:6px}
+@media (min-width:1001px){.chx .chgrid{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}}
+@media (max-width:1000px){.chx .chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.chcard .cst{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);flex:none}.chcard .cst b{display:inline;font-size:14px;color:var(--ink)}
+.cp{border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:14px;background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:16px}
+.cp .ch1{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.cp .ch1 .tile{--s:72px}
+.cp .ch1 h2{margin:0;font-size:30px}.cp .ch1 small{color:var(--muted)}
+.ckpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.ckpi>div{background:var(--panel-2);border-radius:10px;padding:8px 10px;text-align:left}.ckpi b{display:block;font-size:20px}.ckpi small{color:var(--muted);font-size:11.5px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.vgrid>div{background:var(--panel-2);border-radius:10px;padding:8px 10px;border:1px solid transparent}
+.vgrid>div.best{border-color:var(--good)}
+.vgrid b{font-size:17px}.vgrid .vl{font-size:12px;color:var(--muted);display:block}.vgrid small{display:block;font-size:11px;color:var(--muted)}
+.vgrid .bar{height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}.vgrid .bar i{display:block;height:100%;background:var(--gold)}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.ctabs button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.ctabs button[aria-selected="true"]{background:var(--gold);color:#1a1420;border-color:var(--gold);font-weight:700}
+.ctabs button small{opacity:.7;margin-left:4px}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12.5px;color:var(--muted)}
+.fbar .chip{font-size:12px}
+.fbar select,.fbar input{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:12.5px}
+table.st{width:100%;border-collapse:collapse;font-size:13px}
+table.st th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+table.st th.on{color:var(--gold)}table.st th.on::after{content:" ▾"}
+table.st td{padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);vertical-align:middle}
+table.st tr:hover td{background:var(--panel-2)}
+table.st td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.st th.n{text-align:right}
+table.st .its{display:flex;gap:3px;align-items:center}table.st .it{width:28px;height:28px}
+table.st .inm{display:flex;align-items:center;gap:8px}
+table.st .tile{--s:30px}
+.dl{font-weight:700}.dl.g{color:var(--good)}.dl.b{color:var(--bad)}
+.cat{font-size:10.5px;border-radius:6px;padding:1px 6px;background:var(--panel-2);color:var(--muted);white-space:nowrap}
+.cat.artifact{background:#3a2a12;color:#ffc46b}.cat.radiant{background:#3a3412;color:#ffe680}.cat.emblem{background:#22213d;color:#b5b0ff}.cat.other{background:#123a32;color:#7fe6c8}
+.it.rad{box-shadow:0 0 0 2px #ffd85a,0 0 8px #ffd85a88}
+.it.art{box-shadow:0 0 0 2px #ff9f43}
+.pbar{display:inline-block;width:56px;height:6px;background:var(--line);border-radius:3px;vertical-align:middle;margin-left:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--gold)}
+.loading{padding:30px;text-align:center;color:var(--muted)}
+/* ===== Item-Explorer ===== */
+.ixgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ixc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ixc .ih{display:flex;align-items:center;gap:10px}.ixc .ih .it{width:40px;height:40px}.ixc .ih b{font-size:15px;display:block}.ixc .ih small{color:var(--muted);font-size:11.5px}
+.ixc .cr{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;font-size:12.5px;padding:3px 4px;border-radius:8px;cursor:pointer;background:none;border:0;color:inherit;text-align:left;width:100%}
+.ixc .cr:hover{background:var(--panel-2)}.ixc .cr .tile{--s:28px}.ixc .cr .n{text-align:right;color:var(--muted);font-size:11px}
+.ixc .more{font-size:12px;color:var(--gold);background:none;border:0;cursor:pointer;text-align:left;padding:2px 4px}
+.ixhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;margin:4px 0 10px}.ixhead h2{margin:0}
+.ixpanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
 </style>
 </head>
 <body>
@@ -578,6 +631,7 @@ body.sideopen .layout.drawer .lside{transform:none}
       <a href="#mid" data-v="mid">Mid Game</a>
       <a href="#late" data-v="late">Late Game</a>
       <a href="#champs" data-v="champs">Champions</a>
+      <a href="#itemx" data-v="itemx">Items &amp; Artefakte</a>
       <a href="#augs" data-v="augs">Augments</a>
       <a href="#unlocks" data-v="unlocks">Unlocks</a>
       <a href="#assist" data-v="assist">Assistent</a>
@@ -623,7 +677,7 @@ body.sideopen .layout.drawer .lside{transform:none}
       <div class="frow"><span class="flabel">Rolle</span><span id="ch-role"></span></div>
       <div class="frow"><span class="flabel">Suchen</span><input id="ch-search" class="inp" placeholder="Name oder Trait" aria-label="Champion suchen"><select id="ch-trait" class="inp" aria-label="Trait"><option value="">Alle Traits</option></select><span class="flabel" style="min-width:auto;margin-left:10px">Sortieren</span><span id="ch-sort"></span></div>
     </div>
-    <div class="chgrid" id="chgrid"></div>
+    <div class="chx"><div class="chgrid" id="chgrid"></div><div id="chpage"></div></div>
   </section>
   <section id="view-augs" class="hidden">
     <p class="intro" id="aug-intro"></p>
@@ -666,6 +720,7 @@ body.sideopen .layout.drawer .lside{transform:none}
       <div class="panel sbox"><h3>Shop-Chancen pro Level</h3><div class="notebox" id="rl-note"></div><div style="overflow-x:auto"><table class="rtab odds" id="rl-odds"></table></div></div>
     </div>
   </section>
+  <section id="view-itemx" class="hidden"><div id="itemx-root"></div></section>
   <section id="view-euw" class="hidden"><div id="euw-root"></div></section>
   <section id="view-lobby" class="hidden"><div id="lobby-root"></div></section>
   <section id="view-vs" class="hidden"><div id="vs-root"></div></section>
@@ -726,7 +781,7 @@ body.sideopen .layout.drawer .lside{transform:none}
     </div>
     <div id="ownimghelp">Bilder einzeln: Rechtsklick auf ein Icon → „Bild kopieren“, hier mit der Maus über die Kachel und Strg+V. Oder Bilddatei direkt auf eine Kachel ziehen. Die Bilder bleiben nur in deinem Browser.</div>
     <div>Dieser Planer ist ein privates Fan-Projekt und wird nicht von Riot Games unterstützt oder befürwortet. Teamfight Tactics und alle zugehörigen Inhalte gehören Riot Games, Inc.</div>
-    <div>Alle Zahlen: MetaTFT, PBE Patch 19.1, letzte 3 Tage. Positionen sind die Felder, auf denen die Unit in dieser Comp am häufigsten steht. Items sind der Build mit dem besten Ergebnis bei genug Spielen. Unit-Daten und Unlock-Bedingungen aus den offiziellen Set-Daten. <a href="https://www.metatft.com/pbe-comps">MetaTFT PBE Comps</a></div>
+    <div>Alle Zahlen: MetaTFT, Live Ranked (alle Ränge), Patch 19.1, letzte 3 Tage. Positionen sind die Felder, auf denen die Unit in dieser Comp am häufigsten steht. Items sind der Build mit dem besten Ergebnis bei genug Spielen. Unit-Daten und Unlock-Bedingungen aus den offiziellen Set-Daten. <a href="https://www.metatft.com/pbe-comps">MetaTFT Comps</a></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -766,7 +821,10 @@ let IICONS_RAW=DATA.site?{}:store.get("tft19-itemicons",{});let IICONS={};const 
 function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",2200)}
 function initials(n){const w=n.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean);return w.length>1?(w[0][0]+w[1][0]):n.slice(0,2)}
 function iab(n){const w=n.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean);return (w.length>1?w.map(x=>x[0]).join(""):w[0].slice(0,2)).slice(0,3).toUpperCase()}
-function itemBadge(i){const im=IICONS[ikey(i)]||SITEITEMS[ikey(i)];const k=IKIND[ikey(i)]||(/emblem/i.test(i)?"util":"comp");return im?`<img class="it img" src="${im}" alt="${esc(i)}" title="${esc(i)}" draggable="false">`:`<span class="it ${k}" title="${esc(i)}">${iab(i)}</span>`}
+const MTI={};const ICAT={};
+const mtIcon=ic=>ic?`https://cdn.metatft.com/file/metatft/items/${String(ic).toLowerCase()}.png`:"";
+function itemBadge(i){const k=ikey(i);if(ICAT[k]==="radiant"||ICAT[k]==="artifact"){const im=MTI[k];if(im)return `<img class="it img ${ICAT[k]==="radiant"?"rad":"art"}" src="${im}" alt="${esc(i)}" title="${esc(i)}" draggable="false" loading="lazy">`}
+  const im=IICONS[k]||SITEITEMS[k]||MTI[k];const kd=IKIND[k]||(/emblem/i.test(i)?"util":"comp");return im?`<img class="it img" src="${im}" alt="${esc(i)}" title="${esc(i)}" draggable="false" loading="lazy">`:`<span class="it ${kd}" title="${esc(i)}">${iab(i)}</span>`}
 const LOCK=`<span class="lock" title="Muss freigeschaltet werden"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="#c9c6ff"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="#c9c6ff" stroke-width="1.8"/></svg></span>`;
 function tile(name,{stars=0,items=[]}={}){
   const u=U[name]||{c:1,l:0,t:[]};const img=ICONS[name]||SITEICONS[name];
@@ -925,7 +983,7 @@ function champDetail(n){
     <div class="chead">${tile(n)}<div><h3>${esc(n)}</h3><small>${u.c} Gold${u.role?" · "+esc(u.role.label):""}</small></div></div>
     <div class="tchips">${u.t.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div>
     ${u.l?`<div class="unlocktxt">Freischalten: ${esc(u.u||"muss freigeschaltet werden")}</div>`:""}
-    ${u.st?`<div class="lbl">Stats (PBE, letzte 3 Tage) ${trendHtml(u.st.tr)}</div>${statLine(u.st)}`:""}
+    ${u.st?`<div class="lbl">Stats (Live Ranked, letzte 3 Tage) ${trendHtml(u.st.tr)}</div>${statLine(u.st)}`:""}
     ${u.ab?`<div class="abil"><b>${esc(u.ab)}</b>${esc(u.abdde||de(u.abd||""))}</div>${u.abdde?"":trBtn(u.abd)}`:""}
     ${best.length?`<div class="lbl">Beste Items</div><div class="ilist">${best.map(i=>`<span>${itemBadge(i)}${esc(i)}</span>`).join("")}</div>`:""}
     <div class="lbl">Comps mit ${esc(n)} (${comps.length})</div>
@@ -982,7 +1040,11 @@ function renderChamps(){
   let list=UL.filter(u=>(!chf.cost||u.c===chf.cost)&&(!chf.trait||u.t.includes(chf.trait))&&(!q||u.n.toLowerCase().includes(q)||u.t.some(t=>t.toLowerCase().includes(q)))
     &&(chf.role==="alle"||(chf.role==="tank"&&u.role&&u.role.tank)||(chf.role==="carry"&&u.role&&!u.role.tank)||(chf.role==="unlock"&&u.l)));
   const k=chf.sort;list.sort((a,b)=>k==="avg"?((a.st?a.st.avg:9)-(b.st?b.st.avg:9)):k==="freq"?((b.st?b.st.freq:0)-(a.st?a.st.freq:0)):k==="cost"?(a.c-b.c||a.n.localeCompare(b.n)):a.n.localeCompare(b.n));
-  $("#chgrid").innerHTML=list.map(u=>`<button class="chcard" data-champ="${esc(u.n)}" data-unit="${esc(u.n)}" aria-pressed="${st.champ===u.n}">${tile(u.n)}<span><b>${esc(u.n)}</b><small>${u.c} Gold · ${esc(u.role?u.role.label:"")}</small><small>${u.st?"Ø "+num(u.st.avg)+trendHtml(u.st.tr)+" · "+pct(u.st.top4)+" Top 4":"noch keine Stats"}</small></span></button>`).join("")||`<div class="empty">Kein Champion passt zu diesen Filtern.</div>`;
+  const LS=n=>UD&&UD.units[n];
+  if(UD&&chf.sort!=="cost"&&chf.sort!=="name")list.sort((a,b)=>chf.sort==="freq"?((LS(b.n)||{n:0}).n-(LS(a.n)||{n:0}).n):((LS(a.n)||{avg:9}).avg-(LS(b.n)||{avg:9}).avg));
+  $("#chgrid").innerHTML=list.map(u=>{const x=LS(u.n);return `<button class="chcard" data-champ="${esc(u.n)}" data-unit="${esc(u.n)}" aria-pressed="${st.champ===u.n}">${tile(u.n)}<span><b>${esc(u.n)}</b><small>${u.c} Gold · ${esc(u.role?u.role.label:"")}</small></span><span class="cst">${x?`<b>${num(x.avg.toFixed(2))}</b><br>${pct(x.top4)}`:u.st?`<b>${num(u.st.avg)}</b>`:""}</span></button>`}).join("");
+  renderChampPage();
+  if(!UD)loadUD().then(d=>{if(d&&st.view==="champs")renderChamps()});
 }
 $("#view-champs").addEventListener("click",e=>{const t=e.target.closest("[data-chcost],[data-chrole],[data-chsort]");if(!t)return;
   if(t.dataset.chcost!=null)chf.cost=+t.dataset.chcost;if(t.dataset.chrole)chf.role=t.dataset.chrole;if(t.dataset.chsort)chf.sort=t.dataset.chsort;renderChamps()});
@@ -1657,7 +1719,7 @@ function renderEuw(){
       <div class="ii">${x.i.map(i=>`<span>${itemBadge(i)}${esc(i)}${recipeHtml(i)}</span>`).join("")}</div>
       <small>Hat Items in ${Math.round(100*x.n/c.n)} % der Boards${x.avgBest?` · mit mind. 2 dieser Items Ø ${num(x.avgBest)}`:""}${x.alt&&x.alt.length?` · auch gut: ${x.alt.map(esc).join(", ")}`:""}</small></div></div>`};
   root.innerHTML=`<div class="euwhead"><h2>EUW Live</h2><span class="src">Was die Top ${EUW.players} auf EU West gerade spielen · ${EUW.games} Ranked-Spiele, ${EUW.boards.toLocaleString("de-DE")} Boards · Patch ${esc(EUW.patch||"")} · Stand ${esc(String(EUW.updated||DATA.updated).replace("T"," ").slice(0,16))} UTC</span></div>
-  <div class="euwnote">Live-Server, nicht PBE. Quelle sind die letzten Ranked-Spiele der Top ${EUW.players} im EUW-Leaderboard (Platz ${EUW.players}: ${fmtR(cut)} ${cut.lp!=null?cut.lp+" LP":""}) und alle Boards aus ihren Lobbys. Ein Board zählt zu einer Comp, wenn sein stärkster Trait passt und der Carry 3 Items hat. Riot speichert keine Positionen, die Aufstellung kommt deshalb aus den PBE-Comps der Seite.</div>
+  <div class="euwnote">Nur die Top-Spieler auf EUW. Quelle sind die letzten Ranked-Spiele der Top ${EUW.players} im EUW-Leaderboard (Platz ${EUW.players}: ${fmtR(cut)} ${cut.lp!=null?cut.lp+" LP":""}) und alle Boards aus ihren Lobbys. Ein Board zählt zu einer Comp, wenn sein stärkster Trait passt und der Carry 3 Items hat. Riot speichert keine Positionen, die Aufstellung kommt deshalb aus den PBE-Comps der Seite.</div>
   ${EUW.topTraits&&EUW.topTraits.length?`<div class="euwtr"><span class="muted" style="border:0;background:none;padding-left:0">Das spielen die Top ${EUW.players} selbst:</span>${EUW.topTraits.slice(0,8).map(t=>`<span>${esc(t.t)} <b>${t.n}×</b> · Ø ${num(t.avg)}</span>`).join("")}</div>`:""}
   <div class="euwg"><div class="euwl" role="tablist" aria-label="EUW Comps">${list}</div>
   <div class="ed" style="--tc:${tc}">
@@ -1674,8 +1736,115 @@ function renderEuw(){
 }
 $("#euw-root").addEventListener("click",e=>{const b=e.target.closest("[data-euw]");if(b){st.euw=b.dataset.euw;syncHash();renderEuw();if(innerWidth<1001)document.querySelector(".ed").scrollIntoView({behavior:"smooth"})}});
 
-const VIEWS=["start","euw","lobby","vs","comps","early","mid","late","champs","augs","unlocks","assist","items","roll","builder","overlay","quiz"];
-const FULL=new Set(["start","euw","lobby","vs","assist","items","roll","overlay","quiz"]);
+/* ===== Champion- und Item-Statistiken (udata.json, wird bei Bedarf geladen) ===== */
+let UD=null,UDP=null;
+const CATL={all:"Alle",craft:"Standard",artifact:"Artefakte",radiant:"Strahlend",emblem:"Embleme",other:"Sonstige"};
+function loadUD(){if(UD)return Promise.resolve(UD);if(!UDP)UDP=fetch("udata.json?v="+encodeURIComponent(DATA.udata||DATA.updated)).then(r=>r.json()).then(d=>{UD=d;Object.entries(d.items||{}).forEach(([n,x])=>{const k=ikey(n);ICAT[k]=x.c;if(x.icon)MTI[k]=mtIcon(x.icon)});return d}).catch(()=>{UDP=null;return null});return UDP}
+const dlt=(v,base)=>{const d=v-base;const c=d<=-0.05?"g":d>=0.05?"b":"";return `<span class="dl ${c}">${d>0?"+":""}${num(d.toFixed(2))}</span>`};
+const nfmt=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1).replace(".",",")+"k":n.toLocaleString("de-DE");
+const catTag=c=>c&&c!=="craft"?`<span class="cat ${c}">${CATL[c]||c}</span>`:"";
+function sortRows(rows,key){const f={avg:(a,b)=>a.avg-b.avg,top4:(a,b)=>b.top4-a.top4,win:(a,b)=>b.win-a.win,n:(a,b)=>b.n-a.n,d:(a,b)=>(a.avg-a.base)-(b.avg-b.base)}[key]||((a,b)=>a.avg-b.avg);return rows.slice().sort(f)}
+const th=(k,l,cur,attr,cls="n")=>`<th class="${cls}${cur===k?" on":""}" data-${attr}="${k}">${l}</th>`;
+
+const chp={tab:"builds",cat:"all",sort:"avg",min:0,bsort:"n"};
+function renderChampPage(){
+  const box=$("#chpage");if(!box)return;
+  const n=st.champ||(UL.slice().sort((a,b)=>(a.st?a.st.avg:9)-(b.st?b.st.avg:9))[0]||{}).n;if(!n)return;st.champ=n;
+  const u=U[n];
+  if(!UD){box.innerHTML='<div class="cp loading">Lade Champion-Statistiken …</div>';loadUD().then(d=>{if(d)renderChamps();else box.innerHTML='<div class="cp">Statistiken konnten nicht geladen werden.</div>'});return}
+  const x=UD.units[n];
+  const comps=compsWithUnit(n);const heroAugs=AUGS.filter(a=>a.h.includes(n));const trAugs=AUGS.filter(a=>a.t.some(t=>u.t.includes(t))&&a.c.includes("Trait")).slice(0,8);
+  const head=`<div class="ch1">${tile(n)}<div><h2>${esc(n)}</h2><small>${u.c} Gold${u.role?" · "+esc(u.role.label):""}</small><div class="tchips" style="margin-top:6px">${u.t.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div></div><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-share>🔗 Teilen</button><button class="btn" data-addb="${esc(n)}">In den Builder</button></div></div>
+    ${u.l?`<div class="unlocktxt">Freischalten: ${esc(u.u||"muss freigeschaltet werden")}</div>`:""}
+    ${u.ab?`<details><summary style="cursor:pointer"><b>${esc(u.ab)}</b> <span class="muted" style="font-size:12px">Fähigkeit anzeigen</span></summary><div class="abil">${esc(u.abdde||de(u.abd||""))}</div></details>`:""}`;
+  if(!x){box.innerHTML=`<div class="cp" style="--cc:var(--c${u.c})">${head}<div class="notebox">Für ${esc(n)} gibt es gerade keine Live-Daten.</div></div>`;return}
+  const base=x.avg;
+  const kp=`<div class="ckpi"><div><b>${num(x.avg.toFixed(2))}</b><small>Ø Platz</small></div><div><b>${pct(x.top4)}</b><small>Top 4</small></div><div><b>${pct(x.win)}</b><small>Sieg</small></div><div><b>${nfmt(x.n)}</b><small>Spiele (3 Tage)</small></div><div><b>${num(x.pick.toFixed(2))}</b><small>pro Lobby</small></div></div>`;
+  const vcard=(label,v,all,hint)=>{if(!v)return"";return `<div class="${v.best?"best":""}"><span class="vl">${label}</span><b>${num(v.avg.toFixed(2))}</b> ${dlt(v.avg,base)}<small>${pct(v.top4)} Top 4 · ${nfmt(v.n)} Spiele${hint?" · "+hint:""}</small><div class="bar"><i style="width:${Math.round(100*v.n/all)}%"></i></div></div>`};
+  const starsArr=["1","2","3"].map(k=>x.stars[k]).filter(Boolean);const sall=starsArr.reduce((a,v)=>a+v.n,0)||1;
+  const bestStar=starsArr.filter(v=>v.n>200).sort((a,b)=>a.avg-b.avg)[0];if(bestStar)bestStar.best=1;
+  const stars=["1","2","3"].map(k=>vcard("★".repeat(+k)+" Sterne",x.stars[k],sall,"")).join("");
+  if(bestStar)delete bestStar.best;
+  const nis=["0","1","2","3"].map(k=>x.nitems[k]).filter(Boolean);const nall=nis.reduce((a,v)=>a+v.n,0)||1;
+  const nitems=["0","1","2","3"].map(k=>vcard(k==="0"?"Ohne Items":k==="1"?"1 Item":k+" Items",x.nitems[k],nall,"")).join("");
+  const cats=["all","craft","artifact","radiant","emblem","other"].filter(c=>c==="all"||x.items.some(i=>i.c===c));
+  const cnt=c=>c==="all"?x.items.length:x.items.filter(i=>i.c===c).length;
+  const minDef=Math.max(200,Math.round(x.n*0.003));const minN=chp.min||minDef;
+  let body="";
+  if(chp.tab==="builds"){
+    const rows=sortRows(x.builds.map(b=>({...b,base})),chp.bsort);
+    body=`<div class="fbar">Sortieren: ${[["n","Beliebt"],["avg","Ø Platz"],["top4","Top 4"],["d","Verbesserung"]].map(([k,l])=>`<button class="chip" data-bsort="${k}" aria-pressed="${chp.bsort===k}">${l}</button>`).join("")}<span>Komplette 3-Item-Builds, ab ${nfmt(Math.max(100,Math.round(x.n*0.002)))} Spielen</span></div>
+    ${rows.length?`<div class="tw"><table class="st"><thead><tr><th>Build</th>${th("avg","Ø Platz",chp.bsort,"bsort")}${th("d","Δ zu "+esc(n),chp.bsort,"bsort")}${th("top4","Top 4",chp.bsort,"bsort")}<th class="n">Sieg</th>${th("n","Spiele",chp.bsort,"bsort")}</tr></thead><tbody>
+    ${rows.map(b=>`<tr><td><div class="its">${b.i.map(itemBadge).join("")}<span class="muted" style="font-size:11.5px;margin-left:6px">${b.i.map(esc).join(", ")}</span></div></td><td class="n">${num(b.avg.toFixed(2))}</td><td class="n">${dlt(b.avg,base)}</td><td class="n">${pct(b.top4)}</td><td class="n">${pct(b.win)}</td><td class="n">${nfmt(b.n)}<span class="pbar"><i style="width:${Math.round(100*b.n/rows.reduce((m,r)=>Math.max(m,r.n),1))}%"></i></span></td></tr>`).join("")}</tbody></table></div>`:'<div class="notebox">Für diesen Champion gibt es zu wenige komplette 3-Item-Builds. Schau unter „Einzelne Items“.</div>'}`;
+  }else if(chp.tab==="items"){
+    const rows=sortRows(x.items.filter(i=>(chp.cat==="all"||i.c===chp.cat)&&i.n>=minN).map(i=>({...i,base})),chp.sort);
+    body=`<div class="fbar">${cats.map(c=>`<button class="chip" data-ccat="${c}" aria-pressed="${chp.cat===c}">${CATL[c]} <small>${cnt(c)}</small></button>`).join("")}
+      <label>ab <select data-cmin>${[50,200,500,1000,5000,20000].concat([minDef]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b).map(v=>`<option value="${v}"${v===minN?" selected":""}>${nfmt(v)}</option>`).join("")}</select> Spielen</label></div>
+      ${rows.length?`<div class="tw"><table class="st"><thead><tr><th>Item</th>${th("avg","Ø Platz",chp.sort,"csort")}${th("d","Δ zu "+esc(n),chp.sort,"csort")}${th("top4","Top 4",chp.sort,"csort")}${th("win","Sieg",chp.sort,"csort")}${th("n","Spiele",chp.sort,"csort")}</tr></thead><tbody>
+      ${rows.map(i=>`<tr><td><div class="inm">${itemBadge(i.i)}<span>${esc(i.i)}</span>${catTag(i.c)}</div></td><td class="n">${num(i.avg.toFixed(2))}</td><td class="n">${dlt(i.avg,base)}</td><td class="n">${pct(i.top4)}</td><td class="n">${pct(i.win)}</td><td class="n">${nfmt(i.n)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="notebox">Keine Items mit so vielen Spielen. Stell die Mindestzahl niedriger.</div>'}
+      <p class="muted" style="font-size:12px;margin:0">Δ = wie viel besser (grün) oder schlechter (rot) ${esc(n)} mit diesem Item abschneidet als im Schnitt (Ø ${num(base.toFixed(2))}). Bei wenigen Spielen schwanken die Werte stark.</p>`;
+  }else if(chp.tab==="comps"){
+    body=`<div class="clist">${comps.map(c=>compRow(c,roleTag(roleIn(c,n)))).join("")||'<span class="muted">In keiner der aktuellen Comps.</span>'}</div>`;
+  }else{
+    body=heroAugs.length||trAugs.length?`<div class="augrows">${[...heroAugs,...trAugs].map(a=>`<button class="augrow" data-goaug="${esc(a.n)}"><span><b style="font-size:13px">${esc(a.n)}</b> <span class="rar ${a.r}">${RAR_DE[a.r]||a.r}</span>${a.st?` <span class="muted" style="font-size:12px">Ø ${num(a.st.avg)}</span>`:""}<span class="ad" style="display:block">${esc(de(a.d)).slice(0,160)}</span></span></button>`).join("")}</div>`:'<span class="muted">Keine passenden Augments.</span>';
+  }
+  const tabs=[["builds","Item-Builds",x.builds.length],["items","Einzelne Items",x.items.length],["comps","Comps",comps.length],["augs","Augments",heroAugs.length+trAugs.length]];
+  box.innerHTML=`<div class="cp" style="--cc:var(--c${u.c})">${head}${kp}
+    <div><div class="lbl" style="margin-bottom:6px">Varianten nach Sternen</div><div class="vgrid">${stars}</div></div>
+    <div><div class="lbl" style="margin-bottom:6px">Nach Anzahl Items</div><div class="vgrid">${nitems}</div></div>
+    <div class="ctabs" role="tablist">${tabs.map(([k,l,c])=>`<button role="tab" data-ctab="${k}" aria-selected="${chp.tab===k}">${l}<small>${c}</small></button>`).join("")}</div>
+    ${body}</div>`;
+}
+$("#chpage")&&$("#chpage").addEventListener("click",e=>{const t=e.target.closest("[data-ctab],[data-ccat],[data-csort],[data-bsort]");if(!t)return;
+  if(t.dataset.ctab)chp.tab=t.dataset.ctab;if(t.dataset.ccat)chp.cat=t.dataset.ccat;if(t.dataset.csort)chp.sort=t.dataset.csort;if(t.dataset.bsort)chp.bsort=t.dataset.bsort;renderChampPage()});
+$("#chpage")&&$("#chpage").addEventListener("change",e=>{if(e.target.matches("[data-cmin]")){chp.min=+e.target.value;renderChampPage()}});
+
+/* ===== Items & Artefakte: welches Item auf welchem Champion ===== */
+const ixf={cat:"artifact",q:"",cost:0,trait:"",min:300,mode:"item",sort:"avg",item:"",show:{}};
+function ixPairs(){const out=[];Object.entries(UD.units).forEach(([n,x])=>{const u=U[n];if(!u)return;x.items.forEach(i=>out.push({...i,u:n,base:x.avg,c0:u.c,t:u.t}))});return out}
+function renderItemx(){
+  const root=$("#itemx-root");
+  if(!UD){root.innerHTML='<div class="loading">Lade Item-Statistiken …</div>';loadUD().then(d=>{if(d)renderItemx();else root.innerHTML='<div class="empty">Statistiken konnten nicht geladen werden.</div>'});return}
+  const q=ixf.q.toLowerCase();
+  const pairs=ixPairs().filter(p=>(ixf.cat==="all"||p.c===ixf.cat)&&p.n>=ixf.min&&(!ixf.cost||p.c0===ixf.cost)&&(!ixf.trait||p.t.includes(ixf.trait))&&(!q||p.i.toLowerCase().includes(q)||p.u.toLowerCase().includes(q))&&(!ixf.item||p.i===ixf.item));
+  const traits=[...new Set(UL.flatMap(u=>u.t))].sort((a,b)=>a.localeCompare(b));
+  const cats=["all","craft","artifact","radiant","emblem","other"];
+  const ccount=c=>Object.values(UD.items).filter(x=>c==="all"||x.c===c).length;
+  let body="";
+  if(ixf.mode==="item"){
+    const by={};pairs.forEach(p=>(by[p.i]=by[p.i]||[]).push(p));
+    const items=Object.entries(by).map(([i,l])=>({i,l:sortRows(l,ixf.sort),g:UD.items[i]||{}})).sort((a,b)=>(a.l[0][ixf.sort==="n"?"n":"avg"]-b.l[0][ixf.sort==="n"?"n":"avg"])*(ixf.sort==="n"?-1:1));
+    body=items.length?`<div class="ixgrid">${items.map(it=>{const lim=ixf.show[it.i]?20:6;return `<div class="ixc"><div class="ih">${itemBadge(it.i)}<div><b>${esc(it.i)}</b><small>${catTag(it.g.c)} ${it.g.avg?`Ø ${num(it.g.avg.toFixed(2))} gesamt · ${nfmt(it.g.n)} Mal gebaut`:""}</small></div></div>
+      ${it.l.slice(0,lim).map(p=>`<button class="cr" data-champ="${esc(p.u)}" data-ixgo="1">${tile(p.u)}<span><b>${esc(p.u)}</b> <span class="muted" style="font-size:11px">${p.c0} Gold</span></span><span>${num(p.avg.toFixed(2))} ${dlt(p.avg,p.base)}</span><span class="n">${pct(p.top4)}<br>${nfmt(p.n)}</span></button>`).join("")}
+      ${it.l.length>6?`<button class="more" data-ixmore="${esc(it.i)}">${ixf.show[it.i]?"Weniger":"Alle "+it.l.length+" Champions"}</button>`:""}</div>`}).join("")}</div>`:'<div class="empty">Nichts gefunden. Probier weniger Mindestspiele oder eine andere Kategorie.</div>';
+  }else{
+    const rows=sortRows(pairs,ixf.sort).slice(0,250);
+    body=rows.length?`<div class="tw"><table class="st"><thead><tr><th>Item</th><th>Champion</th>${th("avg","Ø Platz",ixf.sort,"ixsort")}${th("d","Δ zum Champion",ixf.sort,"ixsort")}${th("top4","Top 4",ixf.sort,"ixsort")}${th("win","Sieg",ixf.sort,"ixsort")}${th("n","Spiele",ixf.sort,"ixsort")}</tr></thead><tbody>
+      ${rows.map(p=>`<tr><td><div class="inm">${itemBadge(p.i)}<span>${esc(p.i)}</span>${catTag(p.c)}</div></td><td><button class="inm" data-champ="${esc(p.u)}" data-ixgo="1" style="all:unset;cursor:pointer;display:flex;gap:8px;align-items:center">${tile(p.u)}<span>${esc(p.u)}</span></button></td><td class="n">${num(p.avg.toFixed(2))}</td><td class="n">${dlt(p.avg,p.base)}</td><td class="n">${pct(p.top4)}</td><td class="n">${pct(p.win)}</td><td class="n">${nfmt(p.n)}</td></tr>`).join("")}</tbody></table></div>${pairs.length>250?`<p class="muted" style="font-size:12px">Die besten 250 von ${pairs.length} Kombinationen. Filter enger, um mehr zu sehen.</p>`:""}`:'<div class="empty">Nichts gefunden.</div>';
+  }
+  root.innerHTML=`<div class="ixhead"><h2>Items &amp; Artefakte</h2><span class="muted" style="font-size:12.5px">Welches Item auf welchem Champion am besten ist · MetaTFT Live Ranked, letzte 3 Tage, ${nfmt(UD.games)} Spiele</span></div>
+  <div class="ixpanel">
+    <div class="fbar"><b style="color:var(--ink)">Kategorie</b>${cats.map(c=>`<button class="chip" data-ixcat="${c}" aria-pressed="${ixf.cat===c}">${CATL[c]} <small>${ccount(c)}</small></button>`).join("")}</div>
+    <div class="fbar"><b style="color:var(--ink)">Kosten</b>${[0,1,2,3,4,5,7].map(c=>`<button class="chip" data-ixcost="${c}" aria-pressed="${ixf.cost===c}">${c||"Alle"}</button>`).join("")}
+      <select data-ixtrait><option value="">Alle Traits</option>${traits.map(t=>`<option${t===ixf.trait?" selected":""}>${esc(t)}</option>`).join("")}</select>
+      <input type="search" data-ixq placeholder="Item oder Champion suchen" value="${esc(ixf.q)}">
+      <label>ab <select data-ixmin>${[50,100,300,1000,3000,10000].map(v=>`<option value="${v}"${v===ixf.min?" selected":""}>${nfmt(v)}</option>`).join("")}</select> Spielen</label></div>
+    <div class="fbar"><b style="color:var(--ink)">Ansicht</b><button class="chip" data-ixmode="item" aria-pressed="${ixf.mode==="item"}">Pro Item</button><button class="chip" data-ixmode="table" aria-pressed="${ixf.mode==="table"}">Alle Kombinationen</button>
+      <b style="color:var(--ink);margin-left:8px">Sortieren</b>${[["avg","Ø Platz"],["d","Verbesserung"],["top4","Top 4"],["n","Spiele"]].map(([k,l])=>`<button class="chip" data-ixsort="${k}" aria-pressed="${ixf.sort===k}">${l}</button>`).join("")}
+      ${ixf.item?`<button class="chip" data-ixclear aria-pressed="true">${esc(ixf.item)} ✕</button>`:""}</div>
+    <p class="muted" style="margin:0;font-size:12px">Δ zeigt, wie viel besser (grün) der Champion mit dem Item abschneidet als in seinem Schnitt. „Verbesserung“ sortiert danach, das ist oft aussagekräftiger als der reine Ø Platz, weil starke Champions sowieso gut platzieren.</p>
+  </div>${body}`;
+}
+$("#itemx-root").addEventListener("click",e=>{const t=e.target.closest("[data-ixcat],[data-ixcost],[data-ixmode],[data-ixsort],[data-ixmore],[data-ixclear],[data-ixgo]");if(!t)return;
+  if(t.dataset.ixgo){setTimeout(()=>{chp.tab="items";if(!location.hash.startsWith("#champs"))location.hash="champs/"+encodeURIComponent(st.champ)},0);return}
+  if(t.dataset.ixcat)ixf.cat=t.dataset.ixcat;if(t.dataset.ixcost!=null)ixf.cost=+t.dataset.ixcost;if(t.dataset.ixmode)ixf.mode=t.dataset.ixmode;if(t.dataset.ixsort)ixf.sort=t.dataset.ixsort;
+  if(t.dataset.ixmore!=null)ixf.show[t.dataset.ixmore]=!ixf.show[t.dataset.ixmore];if(t.hasAttribute("data-ixclear"))ixf.item="";renderItemx()});
+$("#itemx-root").addEventListener("change",e=>{if(e.target.matches("[data-ixtrait]"))ixf.trait=e.target.value;if(e.target.matches("[data-ixmin]"))ixf.min=+e.target.value;renderItemx()});
+$("#itemx-root").addEventListener("input",e=>{if(e.target.matches("[data-ixq]")){ixf.q=e.target.value;clearTimeout(window.__ixt);window.__ixt=setTimeout(()=>{renderItemx();const f=document.querySelector("[data-ixq]");if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}},250)}});
+loadUD();
+
+const VIEWS=["start","euw","itemx","lobby","vs","comps","early","mid","late","champs","augs","unlocks","assist","items","roll","builder","overlay","quiz"];
+const FULL=new Set(["start","champs","itemx","euw","lobby","vs","assist","items","roll","overlay","quiz"]);
 const DRAWER=new Set(["comps","early","mid","late"]);
 function openSide(on){document.body.classList.toggle("sideopen",on)}
 function renderView(h){
@@ -1692,6 +1861,7 @@ function renderView(h){
   if(h==="quiz")renderQuiz();
   if(h==="lobby")renderLobby();
   if(h==="euw")renderEuw();
+  if(h==="itemx")renderItemx();
   if(h==="vs")renderVs();
   if(h==="builder"){renderBoard();renderPool()}
   if(h!=="builder"&&!FULL.has(h))renderSide();
@@ -1699,18 +1869,18 @@ function renderView(h){
 function rerender(){renderView(st.view||"comps")}
 function route(){
   let [h,sub]=(location.hash.slice(1)||"start").split("/");sub=sub?decodeURIComponent(sub):"";if(!VIEWS.includes(h))h="start";st.view=h;
-  if(sub){if(h==="comps"&&COMPS.some(c=>c.id===sub)){if(st.comp!==sub){st.comp=sub;detailPick={lvl:null,i:0}}}else if(h==="champs"&&U[sub])st.champ=sub;else if(h==="augs"&&AUGMAP[sub])st.aug=sub;else if(h==="euw")st.euw=sub}
+  if(sub){if(h==="comps"&&COMPS.some(c=>c.id===sub)){if(st.comp!==sub){st.comp=sub;detailPick={lvl:null,i:0}}}else if(h==="champs"&&U[sub])st.champ=sub;else if(h==="augs"&&AUGMAP[sub])st.aug=sub;else if(h==="euw")st.euw=sub;else if(h==="itemx")ixf.item=sub}
   document.querySelectorAll(".views a").forEach(a=>a.dataset.v===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   const show=(id,on)=>$(id).classList.toggle("hidden",!on);
   show("#view-comps",h==="comps");show("#view-start",h==="start");show("#view-phase",h in PH);show("#view-builder",h==="builder");show("#view-champs",h==="champs");show("#view-augs",h==="augs");
-  show("#view-unlocks",h==="unlocks");show("#view-assist",h==="assist");show("#view-items",h==="items");show("#view-roll",h==="roll");show("#view-overlay",h==="overlay");show("#view-quiz",h==="quiz");show("#view-lobby",h==="lobby");show("#view-euw",h==="euw");show("#view-vs",h==="vs");
+  show("#view-unlocks",h==="unlocks");show("#view-assist",h==="assist");show("#view-items",h==="items");show("#view-roll",h==="roll");show("#view-overlay",h==="overlay");show("#view-quiz",h==="quiz");show("#view-lobby",h==="lobby");show("#view-euw",h==="euw");show("#view-itemx",h==="itemx");show("#view-vs",h==="vs");
   $("#layout").classList.toggle("hidden",h==="builder");$("#layout").classList.toggle("full",FULL.has(h));$("#layout").classList.toggle("drawer",DRAWER.has(h));openSide(false);
   document.body.classList.toggle("ov",h==="overlay");
   renderView(h);syncHash();
   window.scrollTo(0,0);
 }
 /* Teilbare Links: #comps/<id>, #champs/<Name>, #augs/<Name> */
-function syncHash(){const v=st.view;const sub=v==="comps"?st.comp:v==="champs"?st.champ:v==="augs"?st.aug:v==="euw"?st.euw:"";const want="#"+v+(sub?"/"+encodeURIComponent(sub):"");if(location.hash!==want)history.replaceState(null,"",want)}
+function syncHash(){const v=st.view;const sub=v==="comps"?st.comp:v==="champs"?st.champ:v==="augs"?st.aug:v==="euw"?st.euw:v==="itemx"?(ixf.item||""):"";const want="#"+v+(sub?"/"+encodeURIComponent(sub):"");if(location.hash!==want)history.replaceState(null,"",want)}
 function shareLink(){const url=location.href;const done=()=>toast("Link kopiert, schick ihn deinen Freunden");
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:document.title,url}).catch(()=>{});return}
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,()=>prompt("Link kopieren:",url));else prompt("Link kopieren:",url)}

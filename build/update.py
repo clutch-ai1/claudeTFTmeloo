@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-# Holt die aktuellen PBE-Daten von MetaTFT und baut index.html aus template.html neu.
+# Holt die aktuellen Live-Ranked-Daten von MetaTFT (QUEUE=PBE für den PBE) und baut index.html aus template.html neu.
 # Aufruf: python3 update.py <arbeitsordner> <template.html> <ausgabe index.html>
 import json,re,glob,os,sys,collections,datetime,urllib.request,concurrent.futures as cf
 W=sys.argv[1];TPL=os.path.abspath(sys.argv[2]);OUT=os.path.abspath(sys.argv[3]);HIST=os.path.abspath(sys.argv[4]) if len(sys.argv)>4 else None
 HERE=os.path.dirname(os.path.abspath(__file__))
+QUEUE=os.environ.get('QUEUE','1100')  # 1100 = Live Ranked, 'PBE' = PBE
 SHEETS=os.path.abspath(os.environ['SHEETS']) if os.environ.get('SHEETS') else None
 DOCS=os.path.abspath(os.environ['DOCS']) if os.environ.get('DOCS') else None
 os.makedirs(W,exist_ok=True);os.chdir(W)
 def dl(url,fn):
     req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
     data=urllib.request.urlopen(req,timeout=60).read();open(fn,'wb').write(data)
-dl('https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json','set19.json')
-dl('https://api-hc.metatft.com/tft-comps-api/comps_data?queue=PBE','comps_data.json')
-dl('https://api-hc.metatft.com/tft-comps-api/comps_stats?queue=PBE&patch=current&days=3&permit_filter_adjustment=true','comps_stats.json')
+dl('https://data.metatft.com/lookups/TFTSet19_latest_en_us.json','set19.json')
+dl(f'https://api-hc.metatft.com/tft-comps-api/comps_data?queue={QUEUE}','comps_data.json')
+dl(f'https://api-hc.metatft.com/tft-comps-api/comps_stats?queue={QUEUE}&patch=current&days=3&permit_filter_adjustment=true','comps_stats.json')
 for f in glob.glob('cd_*.json'): os.remove(f)
 ids=list(json.load(open('comps_data.json'))['results']['data']['cluster_details'])
 # Die Cluster-Nummer steckt in der Comp-ID (429000 -> 429). MetaTFT ändert sie bei jeder Neuberechnung.
-def g(c): dl(f'https://api-hc.metatft.com/tft-comps-api/comp_details?comp={c}&cluster_id={int(c)//1000}&queue=PBE',f'cd_{c}.json')
+def g(c): dl(f'https://api-hc.metatft.com/tft-comps-api/comp_details?comp={c}&cluster_id={int(c)//1000}&queue={QUEUE}',f'cd_{c}.json')
 with cf.ThreadPoolExecutor(8) as ex: list(ex.map(g,ids))
 z=json.load(open('set19.json'))
 units=[x for x in z['units'] if x.get('cost') and x['apiName'].startswith('DA_') and x.get('traits')]
@@ -204,7 +205,7 @@ for x in units:
 # Champion-Stats (units_distribution)
 ustats={}
 try:
-    dl('https://api-hc.metatft.com/tft-stat-api/units_distribution?queue=PBE&patch=current&days=3','units_dist.json')
+    dl(f'https://api-hc.metatft.com/tft-stat-api/units_distribution?queue={QUEUE}&patch=current&days=3','units_dist.json')
     ud=json.load(open('units_dist.json'))
     agg=collections.defaultdict(lambda:[0]*8)
     for r in ud['results']:
@@ -222,7 +223,7 @@ for u in UN:
 # Augments
 augstats={}
 try:
-    dl('https://api-hc.metatft.com/tft-explorer-api/augments?formatnoarray=true&compact=true&queue=PBE&patch=current&days=3&permit_filter_adjustment=true','aug_stats.json')
+    dl(f'https://api-hc.metatft.com/tft-explorer-api/augments?formatnoarray=true&compact=true&queue={QUEUE}&patch=current&days=3&permit_filter_adjustment=true','aug_stats.json')
     for r in json.load(open('aug_stats.json')).get('data',[]):
         a=r.get('augments')
         if not a: continue
@@ -326,6 +327,17 @@ if SHEETS and DOCS:
     um,imap=build_icons(SHEETS,DOCS,order)
     out['siteIcons']=um;out['siteItems']=imap;out['site']=True
     print('Icons:',len(um),'Units,',len(imap),'Items')
+# ===== Champion- und Item-Statistiken (eigene Datei, wird von der Seite bei Bedarf geladen) =====
+try:
+    sys.path.insert(0,HERE)
+    import unitstats
+    us=unitstats.build(z,uname,QUEUE);us['updated']=out['updated']
+    json.dump(us,open('udata.json','w'),ensure_ascii=False,separators=(',',':'))
+    if DOCS: import shutil;shutil.copy('udata.json',os.path.join(DOCS,'udata.json'))
+    out['udata']=out['updated']
+    print('Unit-Stats:',len(us['units']),'Champions,',len(us['items']),'Items,',os.path.getsize('udata.json'),'Bytes')
+except Exception as e:
+    print('Unit-Stats fehlgeschlagen:',e)
 # ===== EUW Live: was die Top-Spieler auf EU West spielen (lolchess / dakgg) =====
 try:
     sys.path.insert(0,HERE)
@@ -350,7 +362,7 @@ t=open(TPL).read()
 assert '__DATA__' in t
 t=t.replace('const DATA=__DATA__;','const DATA='+open('data.json').read()+';')
 _st=[c['name'] for c in sorted(comps,key=lambda c:c['avg']) if c['tier']=='S'][:4]
-_og=('S-Tier gerade: '+', '.join(_st)+'. ' if _st else '')+'Comps, Boards, Items und Augments für TFT Set 19 auf dem PBE, alle 30 Minuten neu.'
+_og=('S-Tier gerade: '+', '.join(_st)+'. ' if _st else '')+'Comps, Boards, Items, Artefakte und Augments für TFT Set 19 (Live Ranked), alle 30 Minuten neu.'
 t=t.replace('__OGDESC__',_og.replace('"','&quot;'))
 open(OUT,'w').write(t)
 print('OK comps',len(comps),'size',len(t))
